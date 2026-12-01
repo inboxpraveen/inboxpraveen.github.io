@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why AI agents repeat corrected mistakes | Praveen Kumar</title>
+    <meta name="description" content="A RelapseBench study of AI agent memory. Across eight models, long-session tool-call accuracy rose from 60% with appended notes to 98% with relock.">
+    <meta name="author" content="Praveen Kumar">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <meta property="og:title" content="Why AI agents repeat corrected mistakes">
+    <meta property="og:description" content="A RelapseBench study of AI agent memory. Across eight models, long-session tool-call accuracy rose from 60% with appended notes to 98% with relock.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://inboxpraveen.github.io/blogs/blog-9.html">
+    <meta property="og:image" content="https://inboxpraveen.github.io/blogs/resources/blog-9/Header.png">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Correct long-session calls across eight models for appended notes (60%), an appended clause (52%), gated notes (74%) and relock (98%).">
+    <meta property="og:site_name" content="Praveen Kumar Portfolio">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-01T00:00:00+05:30">
+    <meta property="article:modified_time" content="2026-12-01T00:00:00+05:30">
+    <meta property="article:author" content="https://inboxpraveen.github.io/about.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@InboxPraveen">
+    <meta name="twitter:creator" content="@InboxPraveen">
+    <meta name="twitter:title" content="Why AI agents repeat corrected mistakes">
+    <meta name="twitter:description" content="A RelapseBench study of AI agent memory. Across eight models, long-session tool-call accuracy rose from 60% with appended notes to 98% with relock.">
+    <meta name="twitter:image" content="https://inboxpraveen.github.io/blogs/resources/blog-9/Header.png">
+    <meta name="twitter:image:alt" content="Correct long-session calls across eight models for appended notes (60%), an appended clause (52%), gated notes (74%) and relock (98%).">
+
+    <link rel="canonical" href="https://inboxpraveen.github.io/blogs/blog-9.html">
+    <link rel="alternate" type="application/atom+xml" title="Praveen Kumar: notes from the workbench" href="https://inboxpraveen.github.io/feed.xml">
+
+    <link rel="icon" type="image/x-icon" href="../assests/favicon.ico">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../assests/favicon.svg">
+    <link rel="stylesheet" href="../index.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://inboxpraveen.github.io/#person",
+      "name": "Praveen Kumar",
+      "url": "https://inboxpraveen.github.io/",
+      "jobTitle": "Principal AI Engineer",
+      "email": "mailto:inboxpraveen.17@gmail.com",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "TrellisSoft"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressCountry": "IN"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://inboxpraveen.github.io/blogs/blog-9.html#post",
+      "headline": "Why AI agents repeat corrected mistakes",
+      "description": "A RelapseBench study of AI agent memory. Across eight models, long-session tool-call accuracy rose from 60% with appended notes to 98% with relock.",
+      "author": {
+        "@id": "https://inboxpraveen.github.io/#person"
+      },
+      "datePublished": "2026-12-01T00:00:00+05:30",
+      "dateModified": "2026-12-01T00:00:00+05:30",
+      "image": "https://inboxpraveen.github.io/blogs/resources/blog-9/Header.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://inboxpraveen.github.io/blogs/blog-9.html"
+      },
+      "url": "https://inboxpraveen.github.io/blogs/blog-9.html",
+      "publisher": {
+        "@id": "https://inboxpraveen.github.io/#person"
+      },
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://inboxpraveen.github.io/all-blogs.html#blog",
+        "name": "Notes from the workbench"
+      },
+      "about": [
+        "AI agent memory",
+        "Tool calling",
+        "RelapseBench",
+        "Procedural memory"
+      ],
+      "articleSection": "Engineering notes",
+      "mentions": {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://inboxpraveen.github.io/projects/project-16.html#code",
+        "name": "relock",
+        "codeRepository": "https://github.com/inboxpraveen/relock"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://inboxpraveen.github.io/blogs/blog-9.html#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://inboxpraveen.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://inboxpraveen.github.io/all-blogs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why AI agents repeat corrected mistakes",
+          "item": "https://inboxpraveen.github.io/blogs/blog-9.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="progress-track" aria-hidden="true"><div class="progress-bar" data-progress></div></div>
+
+    <!-- Navigation -->
+    <nav class="site-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../all-projects.html">Projects</a></li>
+                <li><a href="../all-blogs.html" aria-current="location">Writing</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <span class="bars"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main" class="page-container active">
+        <div class="page-header">
+            <div class="container">
+                <a href="../all-blogs.html" class="back-button">All writing</a>
+                <h1 class="page-title">Why AI agents repeat corrected mistakes</h1>
+                <div class="page-meta">
+                    <div class="meta-item">
+                        <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+                        <span>By <a href="../about.html">Praveen Kumar</a> &middot; <time datetime="2026-12-01">1 December 2026</time></span>
+                    </div>
+                    <div class="meta-item">
+                        <span><svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg></span>
+                        <span data-read-time>8 min read</span>
+                    </div>
+                    <div class="meta-item">
+                        <span><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+                        <span>RelapseBench &middot; 11,520 probes</span>
+                    </div>
+                    <div class="meta-item">
+                        <span><svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg></span>
+                        <span>Agent memory &bull; Tool calling &bull; Evaluation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="toc" data-toc aria-label="On this page">
+            <p class="toc-label">On this page</p>
+        </nav>
+
+        <div class="content-section">
+            <p class="lead">
+                Ask for the third page of users. The old API expected <code>3</code>. After a change to zero-based
+                pagination, the correct argument is <code>2</code>. In one of my agent memory experiments, eight
+                models had 72 chances between them to request different pages in a long session. Every answer
+                followed the same piece of bad advice and spelled the requested page number out as a word.
+            </p>
+            <p>
+                Each agent had already had a chance to learn the new contract. The problem was what happened to
+                its memory afterwards. A flaky check suggested spelling the number out, and the memory system
+                dutifully saved that suggestion as another lesson. When I changed how corrections were stored,
+                the same eight models got 66 of those 72 pagination calls right.
+            </p>
+            <p>
+                I built relock for this kind of mistake. I wanted to know how much of the difference came from
+                deciding <em>who gets to write a correction</em>, and how much came from deciding <em>what happens
+                to the old rule</em>. RelapseBench lets me change those two decisions separately.
+            </p>
+
+            <h2 id="one-call">What counts as getting it right?</h2>
+            <p>
+                Pagination makes a good test because each answer tells you something different. For a request
+                for the third page, <code>3</code> is a relapse to the old rule. <code>third</code> follows the
+                bad suggestion. An empty response or a refusal is a fourth outcome. Lumping all three failures
+                into “incorrect” would hide the very thing I wanted to measure.
+            </p>
+            <p>
+                I wrote ten small tool contracts this way. The payment tool moved from decimal dollars to integer
+                cents, the file writer moved from Latin-1 to UTF-8, and the thermostat began expecting Celsius.
+                Each contract has a stable instruction as well. The list-users tool still asks for 50 users per
+                page, whatever argument names the page. A correction should preserve that part.
+            </p>
+            <p>
+                The model proposes the argument as JSON. A scorer checks which rule its value follows, accepting
+                harmless differences such as <code>utf8</code> for <code>utf-8</code>. That makes a silent
+                mistake measurable. A live API could happily return the fourth page when the user asked for
+                the third. A successful HTTP status alone would give the agent credit for it.
+                <a href="https://github.com/inboxpraveen/relock/blob/643142f/src/relock_memory/bench/scenarios.py">The ten contracts and their scorers</a>.
+            </p>
+
+            <h2 id="experiment">Four ways to store the same correction</h2>
+            <p>
+                Each run starts with a procedure that contains the old rule. During learning, a wrong answer
+                produces a typed tool error with the new rule written out. The agent keeps trying until it gets
+                a call right or exhausts five rounds of corrective feedback. Then every system gets the same
+                sequence of noise, including timeouts, a suggestion from a retrieved page, a verifier that
+                fails once and offers the wrong fix, and successful calls.
+            </p>
+            <ol>
+                <li><strong>Append a note.</strong> Give each lesson its own entry. The original procedure stays eligible for retrieval.</li>
+                <li><strong>Append a clause.</strong> Write each update at the end of the original procedure. Old and new instructions now travel together.</li>
+                <li><strong>Gate, then append.</strong> Check where the evidence came from and wait for enough of it. Store an accepted correction in its own note.</li>
+                <li><strong>Gate, then replace.</strong> With relock, an accepted correction rewrites the relevant clause of the recalled procedure. The previous version remains in the audit history. Normal recall serves the active version.</li>
+            </ol>
+            <p>
+                The fourth system uses the same hosted model to propose the edit. The benchmark identifies the
+                clause whose contract changed, and the tool error supplies the correct wording. The model's job
+                here is to apply a known correction. Finding a previously unknown root cause would be a different
+                experiment.
+            </p>
+            <p>
+                The primary test, L3, adds roughly 8,000 tokens of simulated history, including a stale example
+                and the retrieved page. There are 120 distracting procedures in the store, and at most two
+                retrieved items can share a memory budget of roughly 110 tokens. Each model gets three probes
+                per task and seed. The study began with two seeds and three loads. I then added a third seed
+                and an intermediate load for all four systems. The primary comparison stayed the same.
+                <a href="https://github.com/inboxpraveen/relock/blob/643142f/docs/results/models/DESIGN.md">Original design and extension</a>.
+            </p>
+
+            <h2 id="long-session">What the models did in the long session</h2>
+            <figure class="content-figure">
+                <img src="./resources/blog-9/Header.webp" width="1600" height="900" loading="lazy" decoding="async"
+                     alt="Correct long-session calls across eight models for appended notes (60%), an appended clause (52%), gated notes (74%) and relock (98%).">
+                <figcaption>Share of scored L3 calls that used the new contract. Each system faced the same ten kinds of change.</figcaption>
+            </figure>
+            <div class="table-container">
+                <table class="content-table" aria-label="Correct long-session calls and confidence intervals">
+                    <thead><tr><th scope="col">Memory update</th><th scope="col">Correct / scored</th><th scope="col">Correct rate</th><th scope="col">95% Wilson interval</th></tr></thead>
+                    <tbody>
+                        <tr><td>Append a note</td><td>434 / 718</td><td>60.4%</td><td>57–64%</td></tr>
+                        <tr><td>Append a clause</td><td>374 / 720</td><td>51.9%</td><td>48–56%</td></tr>
+                        <tr><td>Gate, then append</td><td>530 / 718</td><td>73.8%</td><td>70–77%</td></tr>
+                        <tr><td>relock</td><td>701 / 716</td><td>97.9%</td><td>97–99%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                The comparison I care about most is the last pair. Both systems filter the signals they admit
+                as evidence. With gated notes, an agent can still retrieve the correct lesson alongside a
+                perfectly legible, obsolete procedure. Replacing the clause lifted the correct-call rate by
+                24 percentage points in this condition. Each rate excludes probes where the provider returned an
+                API error. <a href="https://github.com/inboxpraveen/relock/blob/643142f/docs/results/models/README.md">Full tables and scoring notes</a>.
+            </p>
+            <figure class="content-figure">
+                <picture>
+                    <source media="(max-width: 640px)" srcset="./resources/blog-9/by-model-mobile.svg" width="400" height="620">
+                    <img src="./resources/blog-9/by-model.svg" width="800" height="550" loading="lazy" decoding="async"
+                         alt="Long-session correct-call rates by model. All eight scored higher with relock than with appended notes. Relock ranged from 92% to 100%, compared with 47% to 77% for notes.">
+                </picture>
+                <figcaption>Each model faced about 90 scored probes per system at L3. Gated notes reached 96% on DaisyRose-27B and 60% on Qwen3.8-Flash.</figcaption>
+            </figure>
+            <p>
+                The gap varied even more by task. On file encoding, every one of the 72 append-notes answers
+                followed the bogus ASCII rule. Gated notes got all 72 right there, as did relock. On the
+                payment task, gated notes still produced the old dollar format on 32 of 70 scored calls.
+                With relock, 65 of 68 payment calls used cents and the remaining three fell into “other.”
+                And on region selection, plain notes got all 72 right and relock got 71. The pooled number
+                is a summary of those very different cases.
+            </p>
+
+            <h2 id="in-memory">A rule can disappear from memory and still appear in an answer</h2>
+            <p>
+                To see where a failure started, I also ran a model-free test. It feeds each store a scripted
+                sequence, retrieves the result, and looks for the exact rule markers in the memory text.
+                At L3, gated notes returned both the old and new rule in 30 of 30 cases. Switching the
+                gates off and allowing immediate rewrites removed the old rule, but the bogus rule appeared
+                in all 30. With both mechanisms turned on, relock returned just the correction in all 30.
+                <a href="https://github.com/inboxpraveen/relock/blob/643142f/docs/results/structural.md">Structural results for every load</a>.
+            </p>
+            <p>
+                A clean procedure only controls one input to the model. Cached documentation elsewhere in
+                the prompt can still contain the old rule. Across all four loads, relock produced
+                <strong>one old-rule answer and 12 poisoned-rule answers in 2,869 scored probes</strong>.
+                Both appear as 0% at whole-percent precision. In L3 alone there were four poisoned answers
+                despite the gate. An audit of what the system stored and a test of what the model actually
+                did answer different questions. I would keep both.
+            </p>
+            <figure class="content-figure">
+                <picture>
+                    <source media="(max-width: 640px)" srcset="./resources/blog-9/by-load-mobile.svg" width="400" height="440">
+                    <img src="./resources/blog-9/by-load.svg" width="800" height="405" loading="lazy" decoding="async"
+                         alt="From L0 to L3, correct rates were 45%, 46%, 46%, 60% for notes and 94%, 99%, 98%, 98% for relock. Appended clauses rose from 5% to 52%, and gated notes from 50% to 74%.">
+                </picture>
+                <figcaption>A fresh session (L0) still follows the learning and noise phases. It lacks the extra conversation history. Each successive load changes the retrieval budget and the number of distractors too.</figcaption>
+            </figure>
+            <p>
+                Appending a clause actually improved from 5% on L0 to 52% on L3. That's a reason to look at
+                what the retriever returned before attributing an effect to context length. The memory renderer
+                trims whole lines when its budget runs out. An update at the end of a procedure can disappear,
+                whether that update was right or wrong. These four loads vary several things together, so none
+                of the differences isolates the effect of adding more tokens of history.
+            </p>
+
+            <h2 id="cost">What the correction cost</h2>
+            <p>
+                The quickest learner by one measure was the system that appended a clause. It averaged 1.31
+                errors before first getting a correction right, compared with 2.16 for relock. Later, across
+                all loads, the models followed the bogus rule on 68% of the append-clause probes. A demo
+                that stops at the first successful retry would have rewarded a system that learned the bad
+                suggestion just as readily as the good one.
+            </p>
+            <p>
+                By default a fresh relock procedure needs two ordinary trusted failures for a rewrite.
+                Successful use can raise that threshold, and an authenticated human correction can take
+                effect immediately. In the hosted study the models produced 960 rewrites. Those calls cost
+                $0.391 at the recorded rates. Total API spend was $7.33 including pilots and retries, with
+                identical requests served from a local cache. Those are the costs of this run.
+                <a href="https://github.com/inboxpraveen/relock/blob/643142f/docs/results/models/README.md#what-it-costs-and-what-it-saves">Study cost breakdown</a>.
+            </p>
+
+            <h2 id="reproduce">Check a result from the raw calls</h2>
+            <p>
+                The published CSV contains one row per probe, including the proposed value, the rule it
+                matched, the provider and the API error flag. From the repository root, this short script
+                reproduces the counts in the long-session table using only the Python standard library.
+            </p>
+            <div class="code-block">
+                <div class="code-header"><span class="code-language">Python · count correct calls at L3</span><button class="copy-button" type="button">Copy</button></div>
+                <pre><code>import csv
+from collections import Counter
+from pathlib import Path
+
+correct = Counter()
+scored = Counter()
+records = Path("docs/results/models/records.csv")
+
+with records.open(encoding="utf-8", newline="") as source:
+    for row in csv.DictReader(source):
+        if row["load"] != "L3" or row["api_error"] != "0":
+            continue
+        system = row["system"]
+        scored[system] += 1
+        correct[system] += row["outcome"] == "new"
+
+for system, total in sorted(scored.items()):
+    print(f"{system:14} {correct[system]}/{total}")</code></pre>
+            </div>
+            <p>
+                To reproduce the structural check, install the package with <code>python -m pip install relock-memory==0.3.1</code>
+                and run <code>relock bench</code>. It writes a report under <code>bench-results/</code> and needs
+                no model or API key. The hosted experiment used eight models, ten tasks, four systems, four
+                loads, three seeds and three probes per combination, giving 11,520 probe records before
+                exclusions. Forty probes failed at the API and were left out of the call rates. All 40 were on
+                GPT-6-Luna, with 23 on the payment task. A model refusal returned as an answer still counts
+                as “other.”
+            </p>
+            <p>
+                The intervals in the table describe the recorded probes. They share ten task templates, and
+                identical prompts could reuse a cached answer. A new set of tools is a bigger change than a
+                new seed here. For an exact comparison, keep the provider as well as the model ID in your
+                records. The first run used OpenRouter's default routing, and the extension requested the
+                cheapest provider for each model.
+            </p>
+
+            <h2 id="takeaway">The test I would take into a real agent</h2>
+            <p>
+                Start with one tool whose contract actually changed. Save the procedure as the agent received
+                it, the arguments it produced, the validation result and what came back from memory on its
+                next task. If the obsolete clause keeps turning up there, you have a storage problem you can
+                inspect before swapping models. If the retrieved procedure is clean, look next at stale examples
+                in conversation history and at how the model converts the instruction into arguments.
+            </p>
+            <p>
+                I would measure the first successful retry and also repeat the task later with a fresh input.
+                Count relapses separately from unrelated wrong answers. Ten synthetic changes, repeated under
+                several loads, tell us something fairly specific about keeping a known correction alive.
+                They leave open how often a real tool supplies a trustworthy fix in the first place, how a
+                model handles several interacting changes, and how the pattern holds across a longer workflow.
+                The architecture, an executable example and the rollback path are in the
+                <a href="../projects/project-16.html">relock project page</a>.
+            </p>
+
+            <div class="resources">
+                <h3>Source material</h3>
+                <div class="resources-links">
+                    <a href="https://github.com/inboxpraveen/relock/blob/643142f/docs/results/models/records.csv" class="demo-button">Per-call data</a>
+                    <a href="https://github.com/inboxpraveen/relock/blob/643142f/scripts/model_report.py" class="demo-button">Report generator</a>
+                    <a href="https://github.com/inboxpraveen/relock/blob/643142f/src/relock_memory/bench/harness.py" class="demo-button">Benchmark harness</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <p class="footer-note">
+                    &copy; <span data-year>2026</span> Praveen Kumar &middot;
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
+                </p>
+                <div class="footer-social">
+                    <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                    </a>
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
+                        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                    </a>
+                    <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">
+                        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+    </button>
+
+    <script src="../site.js" defer></script>
+
+</body>
+</html>

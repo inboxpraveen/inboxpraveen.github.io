@@ -32,7 +32,7 @@ Personal portfolio for Praveen Kumar, Principal AI Engineer & Solution Architect
 - **Filterable project grid** - seven domain filters plus free-text search (press <kbd>/</kbd>), with a live result count and URL hash sync
 - **Project categories** group the directory by domain. Each card lists the tools used on that project
 - **Deep project pages** - overview, motivation, architecture, screenshots, code walkthroughs and challenges, with an auto-generated table of contents, a reading-progress bar, and click-to-zoom screenshots
-- **Writing** - seven long-form technical articles that reuse the project page layout, with a searchable index, charts served as SVG, experiment scripts and source material linked from the articles
+- **Writing** - eight long-form technical articles that reuse the project page layout, with a searchable index, charts served as SVG, experiment scripts and source material linked from the articles
 - **Monochrome SVG icon set** injected from a single sprite, so nothing depends on how a given OS draws emoji
 - **WebP screenshots** - the image set went from 70 MB to 2.5 MB; originals are kept alongside
 - **Accessible by default** - skip link, `main` landmark, `aria-current` navigation, visible focus rings, a keyboard-operable lightbox and content that can be read with scripting disabled
@@ -105,7 +105,7 @@ No build step. Edit, commit, push.
 4. If it should be featured on the landing page, update the dated links in the `#writing` section of `index.html`
 5. Run `python tools/site_meta.py` to update the sitemap and Atom feed. Add the post to `llms.txt` by hand
 
-The first five articles draw on [ggml-inference-lab](https://github.com/inboxpraveen/ggml-inference-lab). Later articles cover Kavach PII and production model selection.
+The first five articles draw on [ggml-inference-lab](https://github.com/inboxpraveen/ggml-inference-lab). Later articles cover Kavach PII, production model selection and [procedural memory in relock](blogs/blog-9.html).
 
 ## Local development
 

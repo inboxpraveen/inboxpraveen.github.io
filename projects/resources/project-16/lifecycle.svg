@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" role="img" aria-labelledby="title desc">
+<title id="title">How a recalled rule changes</title>
+<desc id="desc">Only retrieved rules enter the episode&#x27;s editable set. Trusted, lasting prediction errors add evidence. Enough evidence creates a new active version and retains the old version in history. Closing the episode closes its editable set.</desc>
+<rect x="0" y="0" width="800" height="470" rx="0" fill="#10151c"/>
+<text x="24" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" text-anchor="start" letter-spacing="-0.5" fill="#f2f5fa">How a recalled rule changes</text>
+<path d="M380 146 L416 146" fill="none" stroke="#6b86a0" stroke-width="2"/>
+<path d="M407 140l9 6-9 6" stroke="#9db3c9" stroke-width="2" fill="none"/>
+<path d="M600 219 L600 290" fill="none" stroke="#6b86a0" stroke-width="2"/>
+<path d="M594 281l6 9 6-9" stroke="#9db3c9" stroke-width="2" fill="none"/>
+<path d="M418 364 L384 364" fill="none" stroke="#6b86a0" stroke-width="2"/>
+<path d="M393 358l-9 6 9 6" stroke="#9db3c9" stroke-width="2" fill="none"/>
+<rect x="24" y="75" width="355" height="142" rx="9" fill="#182333" stroke="#3b4b5b" stroke-width="1.5"/>
+<text x="47" y="119" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Recall</text>
+<text x="47" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">The retrieval trace records</text>
+<text x="47" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">which version was in use.</text>
+<rect x="420" y="75" width="355" height="142" rx="9" fill="#182333" stroke="#3b4b5b" stroke-width="1.5"/>
+<text x="443" y="119" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Check the outcome</text>
+<text x="443" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">Trusted failures add evidence.</text>
+<text x="443" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">Timeouts go to the event log.</text>
+<rect x="420" y="294" width="355" height="142" rx="9" fill="#182333" stroke="#566e86" stroke-width="1.5"/>
+<text x="443" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0" fill="#75bcff">Revise the clause</text>
+<text x="443" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">Enough evidence creates v2.</text>
+<text x="443" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">The history retains v1.</text>
+<rect x="24" y="294" width="355" height="142" rx="9" fill="#182333" stroke="#3b4b5b" stroke-width="1.5"/>
+<text x="47" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Close the episode</text>
+<text x="47" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">The edit window closes.</text>
+<text x="47" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">The next recall returns v2.</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="800" height="550" role="img" aria-labelledby="title desc">
+<title id="title">Correct calls by model</title>
+<desc id="desc">Long-session correct-call rates, in order: append notes, gated append, relock. Claude Haiku 5.5: 62%, 76%, 99%. DeepSeek V4.1 Flash: 60%, 63%, 100%. Kimi K3: 49%, 62%, 100%. GPT-6 Luna: 66%, 77%, 92%. Qwen3.8-27B: 71%, 94%, 100%. Qwen3.8-Flash: 47%, 60%, 92%. DaisyRose-27B: 77%, 96%, 100%. Inkling-2-Mini: 52%, 62%, 100%.</desc>
+<rect x="0" y="0" width="800" height="550" rx="0" fill="#10151c"/>
+<text x="20" y="39" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Correct calls by model</text>
+<text x="20" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">Correct tool calls in the long-session condition (L3)</text>
+<circle cx="29" cy="101" r="4.7" fill="#bac5d1"/>
+<text x="42" y="107" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0" fill="#bac5d1">Append notes</text>
+<path d="M216 95l6 6-6 6-6-6z" fill="#e5ba76"/>
+<text x="229" y="107" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0" fill="#e5ba76">Gated append</text>
+<rect x="388" y="96" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="406" y="107" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0" fill="#75bcff">relock</text>
+<path d="M251 139 L251 501" fill="none" stroke="#36424f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="251" y="530" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">0%</text>
+<path d="M376.75 139 L376.75 501" fill="none" stroke="#36424f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="376.75" y="530" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">25%</text>
+<path d="M502.5 139 L502.5 501" fill="none" stroke="#36424f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="502.5" y="530" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">50%</text>
+<path d="M628.25 139 L628.25 501" fill="none" stroke="#36424f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="628.25" y="530" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">75%</text>
+<path d="M754 139 L754 501" fill="none" stroke="#36424f" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="754" y="530" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">100%</text>
+<text x="20" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Claude Haiku 5.5</text>
+<path d="M251 157 L754 157" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M563.978 157 L748.411 157" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="563.978" cy="157" r="4.7" fill="#bac5d1"/>
+<path d="M631.044 151l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="743.411" y="152" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="20" y="210.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">DeepSeek V4.1 Flash</text>
+<path d="M251 204.5 L754 204.5" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M552.8 204.5 L754 204.5" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="552.8" cy="204.5" r="4.7" fill="#bac5d1"/>
+<path d="M569.567 198.5l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="749" y="199.5" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="20" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Kimi K3</text>
+<path d="M251 252 L754 252" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M496.911 252 L754 252" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="496.911" cy="252" r="4.7" fill="#bac5d1"/>
+<path d="M563.978 246l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="749" y="247" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="20" y="305.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">GPT-6 Luna</text>
+<path d="M251 299.5 L754 299.5" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M582.523 299.5 L713.058 299.5" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="582.523" cy="299.5" r="4.7" fill="#bac5d1"/>
+<path d="M639.682 293.5l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="708.058" y="294.5" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="20" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Qwen3.8-27B</text>
+<path d="M251 347 L754 347" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M608.689 347 L754 347" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="608.689" cy="347" r="4.7" fill="#bac5d1"/>
+<path d="M726.056 341l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="749" y="342" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="20" y="400.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Qwen3.8-Flash</text>
+<path d="M251 394.5 L754 394.5" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M485.733 394.5 L714.878 394.5" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="485.733" cy="394.5" r="4.7" fill="#bac5d1"/>
+<path d="M552.8 388.5l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="709.878" y="389.5" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="20" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">DaisyRose-27B</text>
+<path d="M251 442 L754 442" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M636.633 442 L754 442" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="636.633" cy="442" r="4.7" fill="#bac5d1"/>
+<path d="M731.644 436l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="749" y="437" width="10" height="10" rx="1" fill="#75bcff"/>
+<text x="20" y="495.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Inkling-2-Mini</text>
+<path d="M251 489.5 L754 489.5" fill="none" stroke="#222f3b" stroke-width="1"/>
+<path d="M513.678 489.5 L754 489.5" fill="none" stroke="#617184" stroke-width="2"/>
+<circle cx="513.678" cy="489.5" r="4.7" fill="#bac5d1"/>
+<path d="M563.978 483.5l6 6-6 6-6-6z" fill="#e5ba76"/>
+<rect x="749" y="484.5" width="10" height="10" rx="1" fill="#75bcff"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
+  <title id="title">Praveen Kumar</title>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#181b20" stroke="#515966" stroke-width="2"/>
+  <path fill="#eef0f3" fill-rule="evenodd" d="M9 16h13c8 0 13 4.5 13 12s-5 12-13 12h-5v9H9zm8 7v10h5c3.6 0 5.5-1.8 5.5-5s-1.9-5-5.5-5z"/>
+  <path fill="#94bcff" d="M37 16h7v12l7-12h8L49 32l11 17h-9l-7-12v12h-7z"/>
+</svg>

@@ -6,14 +6,14 @@
     <title>Blog - Praveen Kumar | Notes on Inference, LLMs and Speech AI</title>
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Long-form technical write-ups by Praveen Kumar: measured, reproducible notes on LLM inference engineering, quantization, speech AI and document intelligence.">
+    <meta name="description" content="Engineering notes by Praveen Kumar on AI agent memory, model selection, inference, training and speech AI. Read the experiments, results and source code.">
     <meta name="keywords" content="AI Blog, LLM Inference, llama.cpp, Quantization, GGUF, CUDA, Speculative Decoding, Speaker Diarization, Kaldi, Speech AI, Document AI, Machine Learning Engineering">
     <meta name="author" content="Praveen Kumar">
     <meta name="robots" content="index, follow, max-image-preview:large">
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Blog - Praveen Kumar | Principal AI Engineer">
-    <meta property="og:description" content="Measured, reproducible technical write-ups on inference engineering, LLMs, speech and document AI.">
+    <meta property="og:description" content="Experiments and technical write-ups on agent memory, model selection, inference, training and speech AI.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inboxpraveen.github.io/all-blogs.html">
     <meta property="og:image" content="https://inboxpraveen.github.io/blogs/resources/blog-1/Header.png">
@@ -26,13 +26,14 @@
     <meta name="twitter:site" content="@InboxPraveen">
     <meta name="twitter:creator" content="@InboxPraveen">
     <meta name="twitter:title" content="Blog - Praveen Kumar | Principal AI Engineer">
-    <meta name="twitter:description" content="Measured, reproducible technical write-ups on inference engineering, LLMs, speech and document AI.">
+    <meta name="twitter:description" content="Experiments and technical write-ups on agent memory, model selection, inference, training and speech AI.">
     <meta name="twitter:image" content="https://inboxpraveen.github.io/blogs/resources/blog-1/Header.png">
     <meta name="twitter:image:alt" content="Praveen Kumar blog">
 
     <link rel="canonical" href="https://inboxpraveen.github.io/all-blogs.html">
     <link rel="alternate" type="application/atom+xml" title="Praveen Kumar: notes from the workbench" href="https://inboxpraveen.github.io/feed.xml">
     <link rel="icon" type="image/x-icon" href="assests/favicon.ico">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assests/favicon.svg">
     <link rel="stylesheet" href="index.css">
     <script type="application/ld+json">
 {
@@ -89,6 +90,12 @@
       },
       "inLanguage": "en",
       "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://inboxpraveen.github.io/blogs/blog-9.html#post",
+          "headline": "Why AI agents repeat corrected mistakes",
+          "url": "https://inboxpraveen.github.io/blogs/blog-9.html"
+        },
         {
           "@type": "BlogPosting",
           "@id": "https://inboxpraveen.github.io/blogs/blog-8.html#post",
@@ -148,47 +155,53 @@
       "mainEntity": {
         "@type": "ItemList",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
-        "numberOfItems": 7,
+        "numberOfItems": 8,
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
+            "name": "Why AI agents repeat corrected mistakes",
+            "url": "https://inboxpraveen.github.io/blogs/blog-9.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "name": "Which model should we use? A production framework for choosing architectures, models, evals and training, from the use case to the bill",
             "url": "https://inboxpraveen.github.io/blogs/blog-8.html"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "name": "Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER, Presidio and spaCy, in 29 languages, trained on one laptop GPU",
             "url": "https://inboxpraveen.github.io/blogs/blog-6.html"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "name": "Who spoke when, on your own data: training, tuning and shipping a Kaldi speaker diarizer that runs on a CPU",
             "url": "https://inboxpraveen.github.io/blogs/blog-5.html"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "name": "Teaching a language model a language it never knew: continued pretraining, supervised fine-tuning and reinforcement learning on one laptop",
             "url": "https://inboxpraveen.github.io/blogs/blog-4.html"
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 6,
             "name": "Where the bandwidth line ends: how Cerebras gets to 2,000 tokens a second, worked out from the outside",
             "url": "https://inboxpraveen.github.io/blogs/blog-3.html"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "name": "Before you tune anything: a field guide to inference speed and accuracy on the hardware you actually have",
             "url": "https://inboxpraveen.github.io/blogs/blog-2.html"
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 8,
             "name": "Getting the most tokens per second out of one laptop with llama.cpp",
             "url": "https://inboxpraveen.github.io/blogs/blog-1.html"
           }
@@ -227,7 +240,7 @@
             <div class="container">
                 <div class="hero-content">
                     <h1>Writing</h1>
-                    <p class="hero-subtitle">Notes on training models, measuring inference speed and testing speech systems. I include the hardware, datasets and sources for each experiment.</p>
+                    <p class="hero-subtitle">Notes on agent memory, model training, inference speed and speech systems. Each article includes the setup and sources behind its results.</p>
                     <a class="archive-feed" href="feed.xml" type="application/atom+xml">Subscribe via Atom</a>
                 </div>
             </div>
@@ -246,10 +259,25 @@
                         <kbd>/</kbd>
                     </label>
 
-                    <span class="filter-count" data-filter-count role="status" aria-atomic="true">7 posts</span>
+                    <span class="filter-count" data-filter-count role="status" aria-atomic="true">8 posts</span>
                 </div>
 
                 <div class="projects-grid posts-grid">
+
+                <article class="project-card" data-domain="LLM &amp; RAG" data-search="why ai agents repeat corrected mistakes relock relapsebench agent memory procedural memory tool calling evidence ablation benchmark evaluation append notes stale API">
+                    <div class="card-media">
+                        <img src="blogs/resources/blog-9/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-body">
+                        <span class="domain-pill">LLM &amp; RAG</span>
+                        <div class="tag-row"><span class="stack-tag">Agent memory</span><span class="stack-tag">Tool calling</span><span class="stack-tag">Evaluation</span></div>
+                        <h3 class="project-title"><a href="blogs/blog-9.html">Why AI agents repeat corrected mistakes</a></h3>
+                        <p class="project-description">Across 11,520 probes, I tested what happens when an agent saves a correction as a note, filters the evidence, or rewrites the rule it will read next time.</p>
+                        <div class="card-foot">
+                            <span class="card-meta"><time datetime="2026-12-01">1 December 2026</time><span class="sep" aria-hidden="true"></span><span>8 min read</span></span>
+                        </div>
+                    </div>
+                </article>
 
                 <article class="project-card" data-domain="LLM &amp; RAG" data-search="model selection choosing a model which model framework decision use case production architecture encoder decoder encoder-decoder bert modernbert mmbert xlm-r deberta gliner whisper t5 t5gemma nllb indictrans2 mixture of experts hugging face hub search model card licence gated safetensors evaluation eval set benchmarks leaderboard mteb mmteb beir belebele global-mmlu flores ifeval bfcl tau-bench swe-bench livecodebench ruler open asr leaderboard lmarena confidence interval mcnemar fine-tuning lora sft setfit distillation dpo grpo rag retrieval reranking continued pretraining tokenizer fertility multilingual low-resource languages hindi odia hinglish code-mixed romanised indic ai4bharat domain adaptation ocr invoices ticket routing meeting minutes pii kv cache gpu memory latency cost api self-hosting utilisation h100 l4 vllm sglang quantization speculative decoding">
                     <div class="card-media">

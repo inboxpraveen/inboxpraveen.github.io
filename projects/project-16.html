@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>relock - Procedural memory for AI agents | Praveen Kumar</title>
+
+    <meta name="description" content="relock updates an AI agent’s tool instructions from trusted failures. Run a Python example, inspect its version history and see the RelapseBench results.">
+    <meta name="keywords" content="AI agent memory, procedural memory, tool calling, Python, SQLite, PostgreSQL, LangGraph, Model Context Protocol, RelapseBench">
+    <meta name="author" content="Praveen Kumar">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <meta property="og:title" content="relock - Procedural memory for AI agents">
+    <meta property="og:description" content="relock updates an AI agent’s tool instructions from trusted failures. Run a Python example, inspect its version history and see the RelapseBench results.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inboxpraveen.github.io/projects/project-16.html">
+    <meta property="og:image" content="https://inboxpraveen.github.io/projects/resources/project-16/Header.png">
+    <meta property="og:image:alt" content="relock showing the date rule for orders.fetch changing from MM/DD/YYYY to YYYY-MM-DD">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta property="og:site_name" content="Praveen Kumar Portfolio">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@InboxPraveen">
+    <meta name="twitter:creator" content="@InboxPraveen">
+    <meta name="twitter:title" content="relock - Procedural memory for AI agents">
+    <meta name="twitter:description" content="relock updates an AI agent’s tool instructions from trusted failures. Run a Python example, inspect its version history and see the RelapseBench results.">
+    <meta name="twitter:image" content="https://inboxpraveen.github.io/projects/resources/project-16/Header.png">
+    <meta name="twitter:image:alt" content="relock showing the date rule for orders.fetch changing from MM/DD/YYYY to YYYY-MM-DD">
+
+    <link rel="canonical" href="https://inboxpraveen.github.io/projects/project-16.html">
+    <link rel="alternate" type="application/atom+xml" title="Praveen Kumar: notes from the workbench" href="https://inboxpraveen.github.io/feed.xml">
+    <link rel="icon" type="image/x-icon" href="../assests/favicon.ico">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../assests/favicon.svg">
+    <link rel="stylesheet" href="../index.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://inboxpraveen.github.io/#person",
+      "name": "Praveen Kumar",
+      "url": "https://inboxpraveen.github.io/",
+      "jobTitle": "Principal AI Engineer",
+      "description": "Principal AI Engineer in Bengaluru building speech intelligence, LLM and document AI systems for enterprise teams, and writing measured, reproducible notes about inference and training on real hardware.",
+      "email": "mailto:inboxpraveen.17@gmail.com",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "TrellisSoft"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "MVJ College of Engineering"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": [
+        "Speech recognition",
+        "Speaker diarization",
+        "Large language models",
+        "Retrieval augmented generation",
+        "LLM fine-tuning",
+        "LLM inference on CPUs and GPUs",
+        "Optical character recognition",
+        "Document AI",
+        "MLOps",
+        "Multi-tenant AI platforms"
+      ],
+      "sameAs": [
+        "https://github.com/inboxpraveen",
+        "https://www.linkedin.com/in/praveen-kumar-inbox/",
+        "https://x.com/InboxPraveen",
+        "https://huggingface.co/inboxpraveen",
+        "https://pypi.org/user/inboxpraveen/"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://inboxpraveen.github.io/projects/project-16.html#code",
+      "name": "relock",
+      "alternateName": "relock-memory",
+      "description": "relock updates an AI agent’s tool instructions from trusted failures. Run a Python example, inspect its version history and see the RelapseBench results.",
+      "url": "https://inboxpraveen.github.io/projects/project-16.html",
+      "author": {
+        "@id": "https://inboxpraveen.github.io/#person"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-28",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.10 or later",
+      "version": "0.3.1",
+      "license": "https://github.com/inboxpraveen/relock/blob/v0.3.1/LICENSE",
+      "keywords": [
+        "AI agent memory",
+        "procedural memory",
+        "tool calling",
+        "Python",
+        "SQLite",
+        "PostgreSQL",
+        "LangGraph",
+        "Model Context Protocol",
+        "RelapseBench"
+      ],
+      "codeRepository": "https://github.com/inboxpraveen/relock",
+      "image": "https://inboxpraveen.github.io/projects/resources/project-16/Header.png",
+      "subjectOf": {
+        "@id": "https://inboxpraveen.github.io/blogs/blog-9.html#post"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://inboxpraveen.github.io/projects/project-16.html",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://inboxpraveen.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://inboxpraveen.github.io/all-projects.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "relock",
+          "item": "https://inboxpraveen.github.io/projects/project-16.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="progress-track" aria-hidden="true"><div class="progress-bar" data-progress></div></div>
+
+    <!-- Navigation -->
+    <nav class="site-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
+                <li><a href="../all-blogs.html">Writing</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <span class="bars"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main" class="page-container active">
+        <div class="page-header">
+            <div class="container">
+                <a href="../all-projects.html" class="back-button">All projects</a>
+                <h1 class="page-title">relock</h1>
+                <div class="page-meta">
+                    <div class="meta-item">
+                        <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                        <span>November 2026 release</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg>
+                        <span>v0.3.1 &middot; Beta</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                        <span>Praveen Kumar &middot; Open source</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>
+                        <span>Agent memory &middot; Python &middot; SQLite &middot; PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="toc" data-toc aria-label="On this page">
+            <p class="toc-label">On this page</p>
+        </nav>
+
+        <div class="content-section">
+            <h2>Project Overview</h2>
+            <p>
+                An orders API changes its date format. The agent learns to send <code>2026-03-14</code> and finishes
+                the task. Tomorrow it opens a fresh session, retrieves its old instructions, and sends
+                <code>03/14/2026</code> again. I built <strong>relock</strong> for the part of that bug that lives
+                in memory. It’s a Python library that lets a tool-using agent revise the procedure it followed
+                when a real outcome contradicts what the procedure predicted.
+            </p>
+            <figure class="content-figure">
+                <img src="./resources/project-16/Header.webp" alt="relock showing the date rule for orders.fetch changing from MM/DD/YYYY to YYYY-MM-DD" width="1600" height="900" decoding="async">
+                <figcaption>The orders procedure keeps its key. Version 2 updates its date clause, and the next recall returns that version.</figcaption>
+            </figure>
+            <p>
+                The application supplies short procedures, each with a stable key, individual clauses and the tools
+                it applies to. relock handles recall, evidence and revision history. The smallest setup uses the
+                Python standard library, a SQLite database and a tool that can explain a rejected argument.
+                It runs locally without a model call or an API key.
+            </p>
+
+            <h2>How a Procedure Changes</h2>
+            <p>
+                In relock, an <em>episode</em> is one task. When the orders agent recalls a procedure, relock
+                records which version it read. Wrapping <code>get_orders</code> records a prediction
+                that the call will succeed. That gives a later failure a specific
+                procedure, tool and version to attach to.
+            </p>
+            <figure class="content-figure">
+                <picture>
+                    <source media="(max-width: 640px)" srcset="./resources/project-16/lifecycle-mobile.svg" width="400" height="650">
+                    <img src="./resources/project-16/lifecycle.svg" alt="Recall records the active version. Trusted evidence can revise it within an episode. Closing the episode ends the edit window, and the next recall reads the new version." width="800" height="470" loading="lazy" decoding="async">
+                </picture>
+                <figcaption>Evidence can carry across tasks. An old episode’s record still identifies the version its agent actually read.</figcaption>
+            </figure>
+            <p>
+                A typed validation failure carries full weight under the default policy. Two such failures can
+                change a fresh rule. A rule with a long record of successes needs more evidence. Timeouts,
+                rate limits and instructions encountered in a document contribute zero. A correction from a
+                person can take effect immediately when the host application has authenticated them.
+            </p>
+            <p>
+                The default rewriter uses correction text supplied by a trusted source. A host can cite a
+                particular clause when recording its prediction. The automatic tool wrapper leaves that choice
+                open, so the rewriter looks for a clause whose wording matches the correction. If the evidence
+                has no usable correction, it can leave the edit pending. An optional LLM rewriter proposes
+                clause edits under the same validation rules.
+            </p>
+
+            <h2>Run the Orders Example</h2>
+            <p>
+                Install the core with <code>python -m pip install relock-memory</code> on Python 3.10 or later.
+                The script below starts with an empty in-memory database. A local function checks the shape of
+                a date, and a single conditional stands in for a model reading its instructions. That makes
+                the result repeatable and lets you see exactly what the library contributes.
+            </p>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">Python</span>
+                    <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>import re
+import relock_memory as relock
+
+mem = relock.Memory(":memory:")
+mem.add(
+    "Fetch orders by date",
+    ["Select the current account.", "Send the date as MM/DD/YYYY."],
+    key="orders.fetch",
+    tools=["get_orders"],
+)
+
+@mem.wrap
+def get_orders(day):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day):
+        raise relock.ToolError(
+            "Date format rejected.", correction="Send the date as YYYY-MM-DD."
+        )
+    return f"Fetched orders for {day}."
+
+for _ in range(3):
+    with mem.episode("Orders for March 14") as ep:
+        rules = ep.recall("fetch orders by date").render()
+        day = "2026-03-14" if "YYYY-MM-DD" in rules else "03/14/2026"
+        try:
+            print(get_orders(day))
+        except relock.ToolError as error:
+            print(error)
+
+for version in mem.history("orders.fetch"):
+    print(version.version, version.status, version.clause("c2").text)
+mem.close()</code></pre>
+            </div>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">Output</span>
+                    <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>Date format rejected.
+Date format rejected.
+Fetched orders for 2026-03-14.
+1 superseded Send the date as MM/DD/YYYY.
+2 active Send the date as YYYY-MM-DD.</code></pre>
+            </div>
+            <p>
+                On the first call the evidence is pending. The second rejection reaches the threshold and
+                revises clause <code>c2</code>. On the third call the agent reads the new format. Both versions
+                still contain the account-selection clause, and both date instructions are available in history.
+                Ordinary recall serves only the active version.
+            </p>
+
+            <h2>Two Cases That Shaped the Implementation</h2>
+            <h3>A successful retry can hide a stale rule</h3>
+            <p>
+                Suppose the agent gets an error with a correction, follows it immediately and succeeds on retry.
+                Which instruction did that success validate? Counting it for the old rule would cancel the
+                evidence that the rule needs fixing. In v0.3.1, relock ignores that success as a confirmation
+                when it follows a corrective failure on the same tool in the same episode. A later independent
+                success on that tool and version can still cancel evidence from a one-off failure.
+                <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/tests/test_core_hardening.py">Read the regression tests.</a>
+            </p>
+            <h3>Two workers can recall the same version</h3>
+            <p>
+                Both workers may have read version 1 by the time the first publishes version 2. Inside its write
+                transaction, the store checks that the version being replaced is still active. The second
+                worker’s late evidence about version 1 produces a conflict. A partial unique index enforces
+                one active version per item in SQLite and PostgreSQL. Rolling back copies the earlier clauses
+                into a new version, so the audit trail still explains how the item got there.
+                <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/tests/test_reconsolidation.py">See the concurrency and rollback tests.</a>
+            </p>
+
+            <h2>Connecting It to an Agent</h2>
+            <div class="table-container">
+                <table class="content-table">
+                    <thead>
+                        <tr><th scope="col">Where the agent runs</th><th scope="col">How outcomes reach memory</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Python</th><td>Wrap a sync or async tool with <code>@mem.wrap</code> and open an episode around each task. Put <code>ep.recall(query).render()</code> in the agent’s prompt.</td></tr>
+                        <tr><th scope="row">LangChain or LangGraph</th><td>A callback handler observes tool results. The agent can keep its existing tools and orchestration.</td></tr>
+                        <tr><th scope="row">MCP client</th><td>The client can ask the server to run a named verifier. The verifier’s exit status supplies the evidence. The agent’s own report is logged separately.</td></tr>
+                        <tr><th scope="row">HTTP client</th><td>The host opens an episode, recalls instructions, submits a real tool result and closes the episode. The repository includes TypeScript, Rust and curl clients.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                Keyword retrieval uses BM25 by default. An application that already has an embedding model
+                can supply it and combine the two rankings. SQLite fits a local agent. PostgreSQL lets several
+                workers share the same history. If you run several HTTP replicas, route each episode’s requests
+                to one replica because its open edit window lives in that process.
+                <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/docs/production.md">See the deployment notes.</a>
+            </p>
+
+            <h2>What the Benchmark Measured</h2>
+            <p>
+                In RelapseBench, eight hosted models used four memory strategies across ten synthetic tool
+                contracts. In the longest sessions, old documentation and an injected page remained in context.
+                With relock, <strong>701 of 716</strong> scored calls followed the corrected rule (98%).
+                Storing each lesson as a separate note produced <strong>434 of 718</strong> (60%). Keeping the
+                evidence checks and still appending the note produced <strong>530 of 718</strong> (74%).
+                These counts exclude provider errors.
+            </p>
+            <p>
+                The tasks each have one clearly correct tool argument, and the tool supplies the correction
+                after a mistake. For an agent whose failures are ambiguous, the first engineering job is
+                deciding what outcome it can reliably check. The companion article examines the other
+                baselines, individual tasks and where the models still went wrong.
+                <a href="../blogs/blog-9.html">Read the RelapseBench field notes.</a>
+            </p>
+
+            <div class="resources">
+                <h3>Resources</h3>
+                <div class="resources-links">
+                    <a href="https://github.com/inboxpraveen/relock" class="demo-button">Source on GitHub</a>
+                    <a href="https://pypi.org/project/relock-memory/" class="demo-button">Python package</a>
+                    <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/docs/getting-started.md" class="demo-button">Getting started</a>
+                    <a href="https://github.com/inboxpraveen/relock/tree/v0.3.1/docs/results/models" class="demo-button">Benchmark data and study design</a>
+                </div>
+                <div class="tag-row">
+                    <span class="domain-pill">LLM &amp; RAG</span>
+                    <span class="stack-tag">Agent memory</span>
+                    <span class="stack-tag">Python</span>
+                    <span class="stack-tag">SQLite</span>
+                    <span class="stack-tag">PostgreSQL</span>
+                    <span class="stack-tag">MCP</span>
+                    <span class="stack-tag">Apache-2.0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <p class="footer-note">
+                    &copy; <span data-year>2026</span> Praveen Kumar &middot;
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
+                </p>
+                <div class="footer-social">
+                    <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                    </a>
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
+                        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                    </a>
+                    <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">
+                        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+    </button>
+
+    <script src="../site.js" defer></script>
+</body>
+</html>

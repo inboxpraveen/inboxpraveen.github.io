@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440" role="img" aria-labelledby="title desc">
+<title id="title">Correct calls by session load</title>
+<desc id="desc">Correct call percentages in L0 (fresh), L1 (1.5k), L2 (4k) and L3 (8k tokens of history). Append notes: 45%, 46%, 46%, 60%. Append clause: 5%, 10%, 11%, 52%. Gated append: 50%, 50%, 52%, 74%. relock: 94%, 99%, 98%, 98%.</desc>
+<rect x="0" y="0" width="400" height="440" rx="0" fill="#10151c"/>
+<text x="18" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Correct calls by session load</text>
+<text x="18" y="63" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">Correct calls (%) · eight models</text>
+<text x="18" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0" fill="#bac5d1">Append notes</text>
+<path d="M34 217 L174 217" fill="none" stroke="#354350" stroke-width="1"/>
+<path d="M34 171 L174 171" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M34 125 L174 125" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M34 175.414 L80.6667 174.716" fill="none" stroke="#bac5d1" stroke-width="2.3"/>
+<path d="M80.6667 174.716 L127.333 174.529" fill="none" stroke="#bac5d1" stroke-width="2.3"/>
+<path d="M127.333 174.529 L174 161.39" fill="none" stroke="#bac5d1" stroke-width="2.3"/>
+<circle cx="34" cy="175.414" r="3.7" fill="#bac5d1"/>
+<text x="34" y="167.414" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">45</text>
+<text x="34" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L0</text>
+<circle cx="80.6667" cy="174.716" r="3.7" fill="#bac5d1"/>
+<text x="80.6667" y="166.716" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">46</text>
+<text x="80.6667" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L1</text>
+<circle cx="127.333" cy="174.529" r="3.7" fill="#bac5d1"/>
+<text x="127.333" y="166.529" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">46</text>
+<text x="127.333" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L2</text>
+<circle cx="174" cy="161.39" r="3.7" fill="#bac5d1"/>
+<text x="174" y="153.39" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">60</text>
+<text x="174" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L3</text>
+<text x="209" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0" fill="#7ed2c5">Append clause</text>
+<path d="M225 217 L365 217" fill="none" stroke="#354350" stroke-width="1"/>
+<path d="M225 171 L365 171" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M225 125 L365 125" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M225 212.4 L271.667 207.505" fill="none" stroke="#7ed2c5" stroke-width="2.3"/>
+<path d="M271.667 207.505 L318.333 207.248" fill="none" stroke="#7ed2c5" stroke-width="2.3"/>
+<path d="M318.333 207.248 L365 169.211" fill="none" stroke="#7ed2c5" stroke-width="2.3"/>
+<circle cx="225" cy="212.4" r="3.7" fill="#7ed2c5"/>
+<text x="225" y="204.4" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">5</text>
+<text x="225" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L0</text>
+<circle cx="271.667" cy="207.505" r="3.7" fill="#7ed2c5"/>
+<text x="271.667" y="199.505" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">10</text>
+<text x="271.667" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L1</text>
+<circle cx="318.333" cy="207.248" r="3.7" fill="#7ed2c5"/>
+<text x="318.333" y="199.248" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">11</text>
+<text x="318.333" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L2</text>
+<circle cx="365" cy="169.211" r="3.7" fill="#7ed2c5"/>
+<text x="365" y="161.211" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">52</text>
+<text x="365" y="236" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L3</text>
+<text x="18" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0" fill="#e5ba76">Gated append</text>
+<path d="M34 392 L174 392" fill="none" stroke="#354350" stroke-width="1"/>
+<path d="M34 346 L174 346" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M34 300 L174 300" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M34 346.256 L80.6667 346.192" fill="none" stroke="#e5ba76" stroke-width="2.3"/>
+<path d="M80.6667 346.192 L127.333 344.579" fill="none" stroke="#e5ba76" stroke-width="2.3"/>
+<path d="M127.333 344.579 L174 324.089" fill="none" stroke="#e5ba76" stroke-width="2.3"/>
+<circle cx="34" cy="346.256" r="3.7" fill="#e5ba76"/>
+<text x="34" y="338.256" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">50</text>
+<text x="34" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L0</text>
+<circle cx="80.6667" cy="346.192" r="3.7" fill="#e5ba76"/>
+<text x="80.6667" y="338.192" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">50</text>
+<text x="80.6667" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L1</text>
+<circle cx="127.333" cy="344.579" r="3.7" fill="#e5ba76"/>
+<text x="127.333" y="336.579" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">52</text>
+<text x="127.333" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L2</text>
+<circle cx="174" cy="324.089" r="3.7" fill="#e5ba76"/>
+<text x="174" y="316.089" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">74</text>
+<text x="174" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L3</text>
+<text x="209" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0" fill="#75bcff">relock</text>
+<path d="M225 392 L365 392" fill="none" stroke="#354350" stroke-width="1"/>
+<path d="M225 346 L365 346" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M225 300 L365 300" fill="none" stroke="#354350" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M225 305.494 L271.667 301.155" fill="none" stroke="#75bcff" stroke-width="2.3"/>
+<path d="M271.667 301.155 L318.333 301.67" fill="none" stroke="#75bcff" stroke-width="2.3"/>
+<path d="M318.333 301.67 L365 301.927" fill="none" stroke="#75bcff" stroke-width="2.3"/>
+<circle cx="225" cy="305.494" r="3.7" fill="#75bcff"/>
+<text x="225" y="297.494" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">94</text>
+<text x="225" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L0</text>
+<circle cx="271.667" cy="301.155" r="3.7" fill="#75bcff"/>
+<text x="271.667" y="293.155" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">99</text>
+<text x="271.667" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L1</text>
+<circle cx="318.333" cy="301.67" r="3.7" fill="#75bcff"/>
+<text x="318.333" y="293.67" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">98</text>
+<text x="318.333" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L2</text>
+<circle cx="365" cy="301.927" r="3.7" fill="#75bcff"/>
+<text x="365" y="293.927" font-family="Consolas, monospace" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#f2f5fa">98</text>
+<text x="365" y="411" font-family="Consolas, monospace" font-size="13" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#b7c3d1">L3</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" width="400" height="620" role="img" aria-labelledby="title desc">
+<title id="title">Correct calls by model</title>
+<desc id="desc">Long-session correct-call rates, in order: append notes, gated append, relock. Claude Haiku 5.5: 62%, 76%, 99%. DeepSeek V4.1 Flash: 60%, 63%, 100%. Kimi K3: 49%, 62%, 100%. GPT-6 Luna: 66%, 77%, 92%. Qwen3.8-27B: 71%, 94%, 100%. Qwen3.8-Flash: 47%, 60%, 92%. DaisyRose-27B: 77%, 96%, 100%. Inkling-2-Mini: 52%, 62%, 100%.</desc>
+<rect x="0" y="0" width="400" height="620" rx="0" fill="#10151c"/>
+<text x="20" y="39" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Correct calls by model</text>
+<text x="20" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">Long sessions · correct responses (%)</text>
+<text x="219" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">Notes</text>
+<text x="290" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">Gated</text>
+<text x="356" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">relock</text>
+<path d="M20 123 L380 123" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Claude Haiku 5.5</text>
+<text x="219" y="152" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">62</text>
+<text x="290" y="152" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">76</text>
+<text x="356" y="152" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">99</text>
+<path d="M20 181 L380 181" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">DeepSeek V4.1 Flash</text>
+<text x="219" y="210" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">60</text>
+<text x="290" y="210" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">63</text>
+<text x="356" y="210" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">100</text>
+<path d="M20 239 L380 239" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Kimi K3</text>
+<text x="219" y="268" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">49</text>
+<text x="290" y="268" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">62</text>
+<text x="356" y="268" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">100</text>
+<path d="M20 297 L380 297" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">GPT-6 Luna</text>
+<text x="219" y="326" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">66</text>
+<text x="290" y="326" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">77</text>
+<text x="356" y="326" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">92</text>
+<path d="M20 355 L380 355" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Qwen3.8-27B</text>
+<text x="219" y="384" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">71</text>
+<text x="290" y="384" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">94</text>
+<text x="356" y="384" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">100</text>
+<path d="M20 413 L380 413" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Qwen3.8-Flash</text>
+<text x="219" y="442" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">47</text>
+<text x="290" y="442" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">60</text>
+<text x="356" y="442" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">92</text>
+<path d="M20 471 L380 471" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">DaisyRose-27B</text>
+<text x="219" y="500" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">77</text>
+<text x="290" y="500" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">96</text>
+<text x="356" y="500" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">100</text>
+<path d="M20 529 L380 529" fill="none" stroke="#3c4b5e" stroke-width="1"/>
+<text x="20" y="558" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="start" letter-spacing="0" fill="#f2f5fa">Inkling-2-Mini</text>
+<text x="219" y="558" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#bac5d1">52</text>
+<text x="290" y="558" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#e5ba76">62</text>
+<text x="356" y="558" font-family="Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#75bcff">100</text>
+<text x="20" y="609" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0" fill="#b7c3d1">Gated = append notes after the trust gate.</text>
+</svg>
