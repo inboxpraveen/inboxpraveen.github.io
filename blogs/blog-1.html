@@ -81,8 +81,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -156,11 +155,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html">Projects</a></li>
-                <li><a href="../all-blogs.html" aria-current="page">Blogs</a></li>
+                <li><a href="../all-blogs.html" aria-current="location">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -174,7 +173,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-blogs.html" class="back-button">&larr; Back to Blog</a>
+                <a href="../all-blogs.html" class="back-button">All writing</a>
                 <h1 class="page-title">Getting the most tokens per second out of one laptop with llama.cpp</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -426,7 +425,7 @@ bin\cuda\llama-bench.exe -m Qwen3-0.6B-Q8_0.gguf -p 512 -n 128 -r 5 --prio 2</co
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/threads.svg" alt="Decode and prompt-processing speed of Qwen3-0.6B Q8_0 on the i7-14650HX against thread count from 1 to 24. Decode rises to 57 tok/s at 6 to 8 threads and falls steadily after that, to 26 at 24 threads. Prompt processing also peaks at 8 threads, at 518 tok/s, and drops once threads spill onto E-cores." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/threads.svg" alt="Decode and prompt-processing speed of Qwen3-0.6B Q8_0 on the i7-14650HX against thread count from 1 to 24. Decode rises to 57 tok/s at 6 to 8 threads and falls steadily after that, to 26 at 24 threads. Prompt processing also peaks at 8 threads, at 518 tok/s, and drops once threads spill onto E-cores." width="641" height="302" loading="lazy" decoding="async">
                 <figcaption>Both curves peak at the P-core count. Past eight threads the E-cores are on the critical path and everything waits for them.</figcaption>
             </figure>
 
@@ -562,7 +561,7 @@ bin\cuda\llama-bench.exe -m Qwen3-0.6B-Q8_0.gguf -p 512 -n 128 -r 5 --prio 2</co
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/dll-variants.svg" alt="Horizontal bar chart of decode speed for Qwen3-0.6B at Q8_0 and Q4_K_M under each ggml-cpu DLL variant that loads on the i7-14650HX. alderlake and haswell lead; sandybridge, ivybridge and sse42 trail; x64 is slowest. The seven AVX-512 variants refuse to load." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/dll-variants.svg" alt="Horizontal bar chart of decode speed for Qwen3-0.6B at Q8_0 and Q4_K_M under each ggml-cpu DLL variant that loads on the i7-14650HX. alderlake and haswell lead; sandybridge, ivybridge and sse42 trail; x64 is slowest. The seven AVX-512 variants refuse to load." width="685" height="299" loading="lazy" decoding="async">
                 <figcaption>Every variant that can load on this CPU, forced one at a time. Anything with AVX-512 in its name simply does not run here.</figcaption>
             </figure>
 
@@ -695,7 +694,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/kld-vs-bytes.svg" alt="Scatter plot of 21 quantized variants of Qwen3-0.6B: weight bytes read per token on the x axis from 290 MB to 640 MB, mean KL divergence to BF16 on a log y axis from 0.002 to 1. The standard llama-quantize mixes form the lower-left frontier; head-only and block-only variants sit above it except the Q6_K head on a Q8_0 body." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/kld-vs-bytes.svg" alt="Scatter plot of 21 quantized variants of Qwen3-0.6B: weight bytes read per token on the x axis from 290 MB to 640 MB, mean KL divergence to BF16 on a log y axis from 0.002 to 1. The standard llama-quantize mixes form the lower-left frontier; head-only and block-only variants sit above it except the Q6_K head on a Q8_0 body." width="624" height="436" loading="lazy" decoding="async">
                 <figcaption>The standard mixes already trace the frontier. Hand-mixing only wins at the very top, where the head is the cheapest thing left to shrink.</figcaption>
             </figure>
 
@@ -771,7 +770,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/head-experiments.svg" alt="Two horizontal bar charts for a Q8_0 body with the head at Q8_0, Q6_K, Q5_K, Q4_K, IQ4_XS and Q3_K. Left: mean KLD rises from 0.0027 to 0.0915. Right: top-1 agreement falls from 97.0% to 82.8%." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/head-experiments.svg" alt="Two horizontal bar charts for a Q8_0 body with the head at Q8_0, Q6_K, Q5_K, Q4_K, IQ4_XS and Q3_K. Left: mean KLD rises from 0.0027 to 0.0915. Right: top-1 agreement falls from 97.0% to 82.8%." width="743" height="293" loading="lazy" decoding="async">
                 <figcaption>Body fixed at Q8_0, only the head changes. Q6_K is free. Q5_K is cheap. Q4_K and below are where the head starts to matter.</figcaption>
             </figure>
 
@@ -830,7 +829,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/protect-head.svg" alt="Horizontal bar chart for a Q4_K_M body with the head at BF16, Q8_0, Q6_K and Q4_K. Mean KLD is 0.0727, 0.0731, 0.0741 and 0.0914 respectively." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/protect-head.svg" alt="Horizontal bar chart for a Q4_K_M body with the head at BF16, Q8_0, Q6_K and Q4_K. Mean KLD is 0.0727, 0.0731, 0.0741 and 0.0914 respectively." width="625" height="269" loading="lazy" decoding="async">
                 <figcaption>Body fixed at Q4_K_M. Raising the head above the default Q6_K changes nothing; lowering it to Q4_K does.</figcaption>
             </figure>
 
@@ -855,7 +854,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/blocks.svg" alt="Horizontal bar chart of mean KLD for block-level variants: all Q8_0 0.0027, attention Q4_K 0.0412, FFN Q4_K 0.0521, layers 4 to 23 Q4_K 0.0589, ffn_down and head at Q8_0 with the rest Q4_K 0.0624, stock Q4_K_M 0.0741." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/blocks.svg" alt="Horizontal bar chart of mean KLD for block-level variants: all Q8_0 0.0027, attention Q4_K 0.0412, FFN Q4_K 0.0521, layers 4 to 23 Q4_K 0.0589, ffn_down and head at Q8_0 with the rest Q4_K 0.0624, stock Q4_K_M 0.0741." width="717" height="291" loading="lazy" decoding="async">
                 <figcaption>Per byte saved, the FFN is slightly cheaper to quantize than attention on this model, and keeping the outer layers at full precision doesn't earn back its bytes.</figcaption>
             </figure>
 
@@ -941,7 +940,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/speed-vs-bytes.svg" alt="Two scatter plots of decode speed against weight bytes per token for all variants. Left, CPU: speed rises steadily as bytes fall, from 28 tok/s at BF16 to 82 at Q2_K. Right, CUDA: speed stays between 290 and 390 tok/s regardless of bytes." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/speed-vs-bytes.svg" alt="Two scatter plots of decode speed against weight bytes per token for all variants. Left, CPU: speed rises steadily as bytes fall, from 28 tok/s at BF16 to 82 at Q2_K. Right, CUDA: speed stays between 290 and 390 tok/s regardless of bytes." width="682" height="325" loading="lazy" decoding="async">
                 <figcaption>On the CPU, decode speed is a function of bytes. On this GPU, for this model, it isn't.</figcaption>
             </figure>
 
@@ -982,7 +981,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/ngl-sweep.svg" alt="Line chart of decode speed against number of layers offloaded to the GPU for Qwen3-0.6B Q8_0, from 35 tok/s at zero layers to 293 tok/s with all 28 layers plus the output head. The curve bends sharply upward only in the last few layers." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/ngl-sweep.svg" alt="Line chart of decode speed against number of layers offloaded to the GPU for Qwen3-0.6B Q8_0, from 35 tok/s at zero layers to 293 tok/s with all 28 layers plus the output head. The curve bends sharply upward only in the last few layers." width="541" height="325" loading="lazy" decoding="async">
                 <figcaption>Partial offload is a poor deal. The speed lives in the last few layers, because the step is only as fast as the slowest device on the critical path.</figcaption>
             </figure>
 
@@ -1061,7 +1060,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/depth.svg" alt="Line chart of decode speed against context depth of 0, 2048, 8192 and 16384 tokens, for the GPU with f16 KV cache, the GPU with q8_0 KV cache, and the CPU with flash attention on and off. All lines fall with depth; the q8_0 KV line overtakes f16 past 8K tokens on the GPU; on the CPU the flash-attention-off line is faster past 2K." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/depth.svg" alt="Line chart of decode speed against context depth of 0, 2048, 8192 and 16384 tokens, for the GPU with f16 KV cache, the GPU with q8_0 KV cache, and the CPU with flash attention on and off. All lines fall with depth; the q8_0 KV line overtakes f16 past 8K tokens on the GPU; on the CPU the flash-attention-off line is faster past 2K." width="656" height="313" loading="lazy" decoding="async">
                 <figcaption>Every device slows down as the KV cache grows. Past 8K tokens a q8_0 cache is faster on the GPU because it halves the bytes attention has to read.</figcaption>
             </figure>
 
@@ -1124,7 +1123,7 @@ llama-perplexity -m variant.gguf -f wiki.test.raw -c 512 --chunks 200 -ngl 99 \
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/ngl-8b.svg" alt="Line chart of Qwen3-8B Q6_K decode speed against layers offloaded: 5.3 tok/s on the CPU alone, 6.8 at 16 layers, 15 at 28, 23.7 at 32, 29.7 at 34, 34.8 at 36, 37.5 with the head on the GPU too. A second series shows FFN-only placement on the CPU for 4, 8 and 12 layers at 28.5, 20.6 and 14.5 tok/s." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/ngl-8b.svg" alt="Line chart of Qwen3-8B Q6_K decode speed against layers offloaded: 5.3 tok/s on the CPU alone, 6.8 at 16 layers, 15 at 28, 23.7 at 32, 29.7 at 34, 34.8 at 36, 37.5 with the head on the GPU too. A second series shows FFN-only placement on the CPU for 4, 8 and 12 layers at 28.5, 20.6 and 14.5 tok/s." width="535" height="325" loading="lazy" decoding="async">
                 <figcaption>An 8B is bandwidth-bound on this GPU, so every layer you leave on the CPU costs its full share. Moving only the FFN weights of a layer is the cheaper way to give up VRAM.</figcaption>
             </figure>
 
@@ -1257,7 +1256,7 @@ llama-bench -m Qwen3-8B-Q6_K.gguf -ngl 99 -ot "blk\.[0-5]\.ffn_.*=CPU" -t 8 -fa 
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-1/speculative.svg" alt="Grouped bar chart of end-to-end decode speed for three workloads, free, edit and quote, under plain decoding, llama-server's ngram modes, and the driver's n-gram loop, on CPU and on CUDA. The edit workload roughly doubles with drafting; the free workload does not change or gets slightly slower." loading="lazy" decoding="async">
+                <img src="./resources/blog-1/speculative.svg" alt="Grouped bar chart of end-to-end decode speed for three workloads, free, edit and quote, under plain decoding, llama-server's ngram modes, and the driver's n-gram loop, on CPU and on CUDA. The edit workload roughly doubles with drafting; the free workload does not change or gets slightly slower." width="686" height="310" loading="lazy" decoding="async">
                 <figcaption>Drafting from the prompt pays exactly when the output copies the prompt. On open-ended writing it finds nothing to draft.</figcaption>
             </figure>
 
@@ -1706,7 +1705,7 @@ python scripts/bench_driver.py --model Qwen3-0.6B-Q8_0.gguf --bin bin/cpu --thre
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

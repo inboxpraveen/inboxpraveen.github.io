@@ -55,5 +55,7 @@ This is an index of my public work. Project documentation and linked experiment 
 
 - [Email](mailto:inboxpraveen.17@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/praveen-kumar-inbox/)
+- [Hugging Face](https://huggingface.co/inboxpraveen): model cards and open weights.
+- [PyPI](https://pypi.org/user/inboxpraveen/): published Python packages.
 - [X](https://x.com/InboxPraveen)
 - [GitHub Sponsors](https://github.com/sponsors/inboxpraveen): support maintenance and public experiments.

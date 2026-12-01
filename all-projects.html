@@ -76,8 +76,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -172,7 +171,7 @@
           {
             "@type": "ListItem",
             "position": 13,
-            "name": "Autoencoders &amp; Decoders",
+            "name": "Autoencoders & Decoders",
             "url": "https://inboxpraveen.github.io/projects/project-11.html"
           },
           {
@@ -207,11 +206,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="all-projects.html" aria-current="page">Projects</a></li>
-                <li><a href="all-blogs.html">Blogs</a></li>
+                <li><a href="all-blogs.html">Writing</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -221,29 +220,32 @@
         </div>
     </nav>
 
-    <main id="main">
+    <main id="main" class="archive">
 
         <!-- Header -->
         <section class="hero">
             <div class="container">
                 <div class="hero-content">
-                    <h1>What I&rsquo;ve built</h1>
-                    <p class="hero-subtitle">Tools I maintain, experiments I share, and the work behind them.</p>
-                    <p class="hero-description">
-                        Some of these paid the bills; some existed only because I wanted to know how the thing
-                        worked. Every one has a page explaining the problem, the architecture, the parts that
-                        broke, and what I would do differently. Filter by what you care about, or hit
-                        <kbd>/</kbd> and search.
-                    </p>
+                    <h1>Projects</h1>
+                    <p class="hero-subtitle">Tools I maintain, experiments I share and systems I build at work. Each case study opens up the architecture and the decisions behind it.</p>
                 </div>
             </div>
         </section>
 
         <!-- Projects -->
-        <section id="projects" style="padding-top: 0;">
+        <section id="projects" class="archive-collection">
             <div class="container" data-filter-root>
 
-                <div class="filter-bar" data-reveal>
+                <h2 class="collection-heading">Project directory</h2>
+                <div class="filter-bar">
+                    <label class="filter-search" for="projectSearch">
+                        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+
+                        <input type="search" id="projectSearch" placeholder="Search projects or tools" autocomplete="off" aria-label="Search projects">
+                        <kbd>/</kbd>
+                    </label>
+
+                    <span class="filter-count" data-filter-count role="status" aria-atomic="true">16 projects</span>
                     <div class="filter-chips" role="group" aria-label="Filter projects by domain">
                         <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
                         <button class="filter-chip" type="button" data-filter="llm-rag" aria-pressed="false" style="--domain: var(--d-llm);"><span class="dot" aria-hidden="true"></span>LLM &amp; RAG</button>
@@ -254,43 +256,32 @@
                         <button class="filter-chip" type="button" data-filter="learning-resource" aria-pressed="false" style="--domain: var(--d-learn);"><span class="dot" aria-hidden="true"></span>Learning Resource</button>
                         <button class="filter-chip" type="button" data-filter="apps-tools" aria-pressed="false" style="--domain: var(--d-apps);"><span class="dot" aria-hidden="true"></span>Apps &amp; Tools</button>
                     </div>
-
-                    <label class="filter-search" for="projectSearch">
-                        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-                        <span class="visually-hidden-label" hidden>Search projects</span>
-                        <input type="search" id="projectSearch" placeholder="Search FAISS, Whisper, Celery&hellip;" autocomplete="off" aria-label="Search projects">
-                        <kbd>/</kbd>
-                    </label>
-
-                    <span class="filter-count" data-filter-count aria-live="polite">16 projects</span>
                 </div>
 
                 <div class="projects-grid" data-reveal-group>
                 <article class="project-card" data-domain="LLM &amp; RAG" data-search="thinkless python ai agents habits openai anthropic gemini bedrock google genai langchain langgraph rules small models gliner laya llm routing llm cost distillation decisions guardrails traces opentelemetry benchmarks pypi" style="--domain: var(--d-llm);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="https://inboxpraveen.github.io/ThinkLess/" tabindex="-1" aria-label="ThinkLess documentation, LLM &amp; RAG">
-                        <span class="featured-rank">Featured</span>
-                        <img src="projects/resources/thinkless/Header.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">LLM &amp; RAG</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/thinkless/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                        <span class="domain-pill">LLM &amp; RAG</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row"><span class="stack-tag">Python</span><span class="stack-tag">Agents</span><span class="stack-tag">Evaluation</span></div>
                         <h3 class="project-title"><a href="https://inboxpraveen.github.io/ThinkLess/">ThinkLess</a></h3>
-                        <p class="project-description">Stops AI agents from sending every decision to an LLM. One line under the client the agent already uses learns its routine decisions from that LLM and answers them locally once they are proven; typed decisions run rules and small models first. Every decision is traced.</p>
+                        <p class="project-description">Teach an AI agent to handle routine decisions locally. ThinkLess learns from the existing LLM client, tests the alternatives, and traces each decision.</p>
                         <div class="card-foot">
                             <span class="card-meta">2026<span class="sep" aria-hidden="true"></span><a href="https://pypi.org/project/thinkless/" class="project-link" target="_blank" rel="noopener noreferrer">On PyPI</a></span>
-                            <a href="https://github.com/inboxpraveen/ThinkLess" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/ThinkLess" class="project-link" aria-label="Source for ThinkLess" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="LLM &amp; RAG" data-search="easy-vllm easy vllm llm &amp; rag vanilla js javascript es modules github pages gpu vram memory calculator kv cache quantization fp8 awq gptq nvfp4 mxfp4 marlin quark bitsandbytes tensor parallel rocm cuda blackwell hopper ada ampere mi300x docker compose hugging face static site no install work out which vllm settings your gpu can actually run in the browser" style="--domain: var(--d-llm);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-15.html" tabindex="-1" aria-label="Easy-vLLM, LLM &amp; RAG">
-                        <span class="featured-rank">Featured</span>
-                        <img src="projects/resources/project-15/Header.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">LLM &amp; RAG</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-15/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                        <span class="domain-pill">LLM &amp; RAG</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Vanilla JS</span>
@@ -298,7 +289,7 @@
                             <span class="stack-tag">Docker</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-15.html">Easy-vLLM</a></h3>
-                        <p class="project-description">Works out which vLLM settings your GPU can actually run. Type a model id, pick your card, and get a working <code>vllm serve</code> command, a vendor-correct Docker setup and an honest VRAM verdict, including how many concurrent requests will fit. Runs entirely in the browser, nothing to install.</p>
+                        <p class="project-description">Choose a model and GPU to get a VRAM estimate, a working vLLM launch command and a matching Docker configuration, all in the browser.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
@@ -312,11 +303,10 @@
 
                 <article class="project-card" data-domain="LLM &amp; RAG" data-search="cleanframe cleanframe-engine llm &amp; rag python pandas pyyaml pypi cli data cleaning data quality recipe yaml schema drift deterministic reproducible etl an llm writes the cleaning plan once; a yaml recipe replays it forever with zero api calls" style="--domain: var(--d-llm);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-14.html" tabindex="-1" aria-label="CleanFrame, LLM &amp; RAG">
-                        <span class="featured-rank">Featured</span>
-                        <img src="projects/resources/project-14/Header.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">LLM &amp; RAG</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-14/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                        <span class="domain-pill">LLM &amp; RAG</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
@@ -324,24 +314,24 @@
                             <span class="stack-tag">PyYAML</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-14.html">CleanFrame</a></h3>
-                        <p class="project-description">A reproducible data-cleaning engine for Python. An LLM writes the cleaning plan once; that plan compiles to a YAML recipe which replays in pure pandas with zero API calls, tracks every changed cell, and refuses to run when the incoming schema has drifted.</p>
+                        <p class="project-description">Turn a cleaning plan into a reusable YAML recipe. Each run uses pandas locally, tracks changed cells and checks for schema drift.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 On PyPI
                             </span>
-                            <a href="https://github.com/inboxpraveen/Cleanframe" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/Cleanframe" class="project-link" aria-label="Source for CleanFrame" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Document AI" data-search="docuvera360 document ai agentic analytics text-to-sql erp oracle sap hana spreadsheets dashboards alerts vllm fastapi postgresql redis react on-prem llm rag" style="--domain: var(--d-docai);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-2.html" tabindex="-1" aria-label="Docuvera360, Document AI">
-                        <img src="projects/resources/project-2/Header.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Document AI</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-2/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                        <span class="domain-pill">Document AI</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">vLLM</span>
@@ -349,7 +339,7 @@
                             <span class="stack-tag">PostgreSQL</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-2.html">Docuvera360</a></h3>
-                        <p class="project-description">On-prem agentic analytics. Plain-language questions over ERP databases, spreadsheets and documents come back as checked answers, dashboards and alerts in minutes. Code recomputes the figures the model proposes, and published boards run with no model at all.</p>
+                        <p class="project-description">Ask a question across ERP data, spreadsheets and documents. The on-premise system checks the figures and publishes dashboards that run independently of the model.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
@@ -363,11 +353,10 @@
 
                 <article class="project-card" data-domain="LLM &amp; RAG" data-search="mom ai llm &amp; rag flask celery redis whisper openai sdk docker six speech-to-text providers including local whisper offline self-hosted no api key; an llm writes the minutes" style="--domain: var(--d-llm);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-8.html" tabindex="-1" aria-label="MoM AI, Minutes of Meeting, LLM &amp; RAG">
-                        <span class="featured-rank">Featured</span>
-                        <img src="projects/resources/project-8/Homepage.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">LLM &amp; RAG</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-8/Homepage.webp" alt="" width="1600" height="861" loading="lazy" decoding="async">
+                        <span class="domain-pill">LLM &amp; RAG</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Flask</span>
@@ -376,24 +365,24 @@
                             <span class="stack-tag">Whisper</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-8.html">MoM AI: Minutes of Meeting</a></h3>
-                        <p class="project-description">Meeting recordings in, structured minutes out. FFmpeg normalizes the audio, a Celery worker routes it to one of six speech-to-text backends, including Whisper on your own machine with no API key, and an LLM writes the summary, decisions and action items. Both layers swap at runtime.</p>
+                        <p class="project-description">Turn recorded meetings into summaries, decisions and action items. A Celery worker supports six speech-to-text backends, including local Whisper.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/LLM-Minutes-of-Meeting" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/LLM-Minutes-of-Meeting" class="project-link" aria-label="Source for MoM AI: Minutes of Meeting" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Speech &amp; Audio" data-search="speech annotation tool speech &amp; audio flask sqlite ffmpeg whisper parakeet indicconformer deepgram elevenlabs sarvam openai gemini docker conda folder to speech dataset team review resumable jobs self-hosted asr transcription annotation tool" style="--domain: var(--d-speech);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-4.html" tabindex="-1" aria-label="Speech Annotation Tool, Speech &amp; Audio">
-                        <img src="projects/resources/project-4/Review.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Speech &amp; Audio</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-4/Review.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+                        <span class="domain-pill">Speech &amp; Audio</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Flask</span>
@@ -402,24 +391,24 @@
                             <span class="stack-tag">Docker</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-4.html">Speech Annotation Tool</a></h3>
-                        <p class="project-description">Folder in, reviewed speech dataset out. Tracks a folder of audio, cuts it at silences, transcribes with a local model or a hosted API, and lets a team correct the text together. Jobs pause, resume and survive a crash. Self-hosted with Conda or Docker.</p>
+                        <p class="project-description">Prepare speech datasets with a team. The tool splits audio at silences, transcribes it and keeps track of corrections and interrupted jobs.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/Speech-Annotation-Tool" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/Speech-Annotation-Tool" class="project-link" aria-label="Source for Speech Annotation Tool" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Speech &amp; Audio" data-search="audiofp speech &amp; audio python numpy flask sqlite postgresql ffmpeg shazam landmark fingerprinting self-hosted audio search pattern detection call recordings occurrences streaming stft" style="--domain: var(--d-speech);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-7.html" tabindex="-1" aria-label="AudioFP, Speech &amp; Audio">
-                        <img src="projects/resources/project-7/Audio-Search-Light.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Speech &amp; Audio</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-7/Audio-Search-Light.webp" alt="" width="1499" height="812" loading="lazy" decoding="async">
+                        <span class="domain-pill">Speech &amp; Audio</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
@@ -427,24 +416,24 @@
                             <span class="stack-tag">Flask</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-7.html">AudioFP</a></h3>
-                        <p class="project-description">Self-hosted audio search built on the Shazam landmark algorithm. Identifies a clip from three seconds of audio, or indexes short patterns and finds every place they occur across thousands of call recordings, with timestamps. Streams hour-long files in tens of MB, scores matches so chance hits are dropped, ships with an API, a CLI and a web UI.</p>
+                        <p class="project-description">Identify a clip from three seconds of audio, or find a recurring sound across thousands of calls. Every match comes back with a timestamp.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/Audio-Fingerprint" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/Audio-Fingerprint" class="project-link" aria-label="Source for AudioFP" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="LLM &amp; RAG" data-search="contextsearch context search engine llm &amp; rag python fastapi sqlite fts5 bm25 sentence-transformers embeddings hybrid search reciprocal rank fusion cross-encoder rerank folder watching revisions evidence confidence self-hosted" style="--domain: var(--d-llm);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-1.html" tabindex="-1" aria-label="contextsearch, LLM &amp; RAG">
-                        <img src="projects/resources/project-1/search-evidence.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">LLM &amp; RAG</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-1/search-evidence.webp" alt="" width="1532" height="784" loading="lazy" decoding="async">
+                        <span class="domain-pill">LLM &amp; RAG</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
@@ -452,24 +441,24 @@
                             <span class="stack-tag">sentence-transformers</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-1.html">contextsearch</a></h3>
-                        <p class="project-description">Self-hosted search over your own documents. BM25 on SQLite FTS5 and embeddings fused with reciprocal rank fusion, optional cross-encoder reranking, watched folders with revisions, and every result carries its page, passage and the reasons it ranked where it did.</p>
+                        <p class="project-description">Find a passage across local documents using keyword and semantic search. Each result shows its source, page and ranking evidence.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/context-search-engine" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/context-search-engine" class="project-link" aria-label="Source for contextsearch" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Classic ML" data-search="movie recommendation system classic ml python django scikit-learn pandas nltk svd tf-idf cosine similarity top-k neighbours 26k film model 16mb about 1ms lookups" style="--domain: var(--d-ml);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-3.html" tabindex="-1" aria-label="Movie Recommendation System, Classic ML">
-                        <img src="projects/resources/project-3/Homepage.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Classic ML</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-3/Homepage.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                        <span class="domain-pill">Classic ML</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
@@ -477,24 +466,24 @@
                             <span class="stack-tag">scikit-learn</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-3.html">Movie Recommendation System</a></h3>
-                        <p class="project-description">Content-based movie recommendations from a training pipeline and a Django app. TF-IDF over genres, keywords, studios and plot text, reduced to 500 dimensions with SVD. Only the top 50 neighbours per film are stored, so a 26,000 film model is 16MB and a lookup takes about a millisecond.</p>
+                        <p class="project-description">Find similar movies by comparing genres, keywords and plot text. A compact model stores the 50 nearest neighbours for each of 26,000 films.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2025
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/Movie-Recommendation-System" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/Movie-Recommendation-System" class="project-link" aria-label="Source for Movie Recommendation System" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Computer Vision" data-search="skin cancer detection computer vision tensorflow keras flask opencv python cnn classifies dermoscopy images into 7 lesion types with no dense layers in the head" style="--domain: var(--d-vision);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-12.html" tabindex="-1" aria-label="Skin Cancer Detection, Computer Vision">
-                        <img src="projects/resources/project-12/Header.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Computer Vision</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-12/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                        <span class="domain-pill">Computer Vision</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">TensorFlow</span>
@@ -502,25 +491,23 @@
                             <span class="stack-tag">Flask</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-12.html">Skin Cancer Detection</a></h3>
-                        <p class="project-description">Seven-class skin lesion classifier trained from scratch on HAM10000. The custom CNN head uses 1x1 and kernel-sized convolutions instead of dense layers, with a concatenation-skip ResNet variant alongside. Ships with a Flask API and a webcam service.</p>
+                        <p class="project-description">A research classifier for seven skin lesion types, trained on HAM10000. Compare a custom CNN with a residual network and explore its evaluation results.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2024
                                 <span class="sep" aria-hidden="true"></span>
-                                Open source
+                                Research project
                             </span>
-                            <a href="https://github.com/inboxpraveen/Skin-Cancer-Detection" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Learning Resource" data-search="py internals learning resource vanilla js html css github pages localstorage python lessons authored as memory snapshots you step through like a debugger" style="--domain: var(--d-learn);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-13.html" tabindex="-1" aria-label="Py Internals, Learning Resource">
-                        <span class="featured-rank">Featured</span>
-                        <img src="projects/resources/project-13/Homepage.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Learning Resource</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-13/Homepage.webp" alt="" width="1600" height="557" loading="lazy" decoding="async">
+                        <span class="domain-pill">Learning Resource</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Vanilla JS</span>
@@ -528,24 +515,24 @@
                             <span class="stack-tag">CSS</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-13.html">Py Internals</a></h3>
-                        <p class="project-description">An interactive Python course where every lesson is a hand-authored memory snapshot (frames, bindings, heap objects, refcounts) that you step through like a debugger. Nine sessions covering names, objects, execution, concurrency, exceptions and imports.</p>
+                        <p class="project-description">Step through Python memory one operation at a time. Nine interactive sessions show what happens to names, frames and heap objects during execution.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 Actively shipping
                             </span>
-                            <a href="https://github.com/inboxpraveen/Py-Internals" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/Py-Internals" class="project-link" aria-label="Source for Py Internals" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Classic ML" data-search="fifa player recommendation system classic ml python flask numpy pandas chart.js docker ea sports fc 25 football soccer scouting cosine similarity over 35 standardized attributes; similar players in about 5 ms" style="--domain: var(--d-ml);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-10.html" tabindex="-1" aria-label="FIFA Player Recommendation System, Classic ML">
-                        <img src="projects/resources/project-10/Home-Page-DarkTheme.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Classic ML</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-10/Home-Page-DarkTheme.webp" alt="" width="1600" height="700" loading="lazy" decoding="async">
+                        <span class="domain-pill">Classic ML</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
@@ -553,24 +540,24 @@
                             <span class="stack-tag">NumPy</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-10.html">FIFA Player Recommendation System</a></h3>
-                        <p class="project-description">Find FC 25 players who play alike. Cosine similarity over 35 standardized attributes for 17,600 men's and women's players, computed on demand in about 5 ms from a 1.9 MB model, with radar chart comparisons, a JSON API and a Docker image.</p>
+                        <p class="project-description">Compare FC 25 players by playing style. Search 17,600 profiles across 35 attributes and inspect the matches side by side with radar charts.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2024
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation" class="project-link" aria-label="Source for FIFA Player Recommendation System" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Computer Vision" data-search="autoencoders &amp; decoders using keras computer vision tensorflow keras python scikit-learn numpy three autoencoders sharing one encoder/decoder interface, driven by a five-mode cli convolutional denoising autoencoder image compression image denoising image retrieval similarity search embeddings latent space morphing lfw" style="--domain: var(--d-vision);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-11.html" tabindex="-1" aria-label="Autoencoders &amp; Decoders, Computer Vision">
-                        <img src="projects/resources/project-11/Header.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Computer Vision</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-11/Header.webp" alt="" width="1600" height="520" loading="lazy" decoding="async">
+                        <span class="domain-pill">Computer Vision</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">TensorFlow</span>
@@ -578,24 +565,24 @@
                             <span class="stack-tag">Python</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-11.html">Autoencoders &amp; Decoders</a></h3>
-                        <p class="project-description">Three autoencoders (PCA-style linear, convolutional and denoising) sharing one encoder/decoder interface behind a five-mode CLI. A 32-number code gives 96x compression on LFW faces or your own images and drives k-NN image retrieval and latent-space morphing. Tested on Keras 3.</p>
+                        <p class="project-description">Explore compression, denoising, image retrieval and morphing with three Keras autoencoders and a shared command-line interface.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/Autoencoders-Decoders-using-Keras" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/Autoencoders-Decoders-using-Keras" class="project-link" aria-label="Source for Autoencoders &amp; Decoders" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Learning Resource" data-search="ml algorithms from scratch learning resource python numpy scikit-learn 28 machine learning algorithms in numpy from linear regression to xgboost and umap with runnable demos and guides that explain the maths" style="--domain: var(--d-learn);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-5.html" tabindex="-1" aria-label="ML Algorithms from Scratch, Learning Resource">
-                        <img src="projects/resources/project-5/Header.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Learning Resource</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-5/Header.webp" alt="" width="1280" height="640" loading="lazy" decoding="async">
+                        <span class="domain-pill">Learning Resource</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
@@ -603,24 +590,24 @@
                             <span class="stack-tag">scikit-learn</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-5.html">ML Algorithms from Scratch</a></h3>
-                        <p class="project-description">28 machine learning algorithms in plain NumPy, from linear regression to XGBoost and UMAP. Each one has a runnable demo and a guide that explains the maths and maps it onto the code.</p>
+                        <p class="project-description">Explore 28 machine learning algorithms implemented in NumPy. Each includes a runnable demo and a guide connecting the maths to the code.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2025
                                 <span class="sep" aria-hidden="true"></span>
                                 28 algorithms, NumPy only
                             </span>
-                            <a href="https://github.com/inboxpraveen/ML-Algorithms-from-scratch" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/ML-Algorithms-from-scratch" class="project-link" aria-label="Source for ML Algorithms from Scratch" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Apps &amp; Tools" data-search="habitflow apps &amp; tools flask sqlite chart.js pyinstaller xlsxwriter inno setup habit tracker with streaks and plain-language insights, excel export, a windows installer and a local json api that keeps all data in a local sqlite file" style="--domain: var(--d-apps);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-6.html" tabindex="-1" aria-label="HabitFlow, Apps &amp; Tools">
-                        <img src="projects/resources/project-6/Dashboard.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Apps &amp; Tools</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-6/Dashboard.webp" alt="" width="1499" height="812" loading="lazy" decoding="async">
+                        <span class="domain-pill">Apps &amp; Tools</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">Flask</span>
@@ -628,24 +615,24 @@
                             <span class="stack-tag">Chart.js</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-6.html">HabitFlow</a></h3>
-                        <p class="project-description">A habit tracker that stays on your machine and tells you what your ticks add up to. Flask and SQLite behind a monthly check-off grid, streaks and plain-language insights, Excel export to three formatted sheets, and a local JSON API. A per-user Windows installer ships it, and it quits when you close the tab.</p>
+                        <p class="project-description">A local habit tracker with streaks, plain-language insights and Excel export. It stores the data in SQLite and ships with a Windows installer.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2026
                                 <span class="sep" aria-hidden="true"></span>
                                 Open source
                             </span>
-                            <a href="https://github.com/inboxpraveen/Daily-Tracker" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/Daily-Tracker" class="project-link" aria-label="Source for HabitFlow" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-domain="Apps &amp; Tools" data-search="portfolio website apps &amp; tools html css vanilla js github pages the portfolio you are reading: static html, no framework, no build step" style="--domain: var(--d-apps);">
                     <span class="card-rule" aria-hidden="true"></span>
-                    <a class="card-media" href="projects/project-9.html" tabindex="-1" aria-label="Portfolio Website, Apps &amp; Tools">
-                        <img src="projects/resources/project-9/Projects-Page.webp" alt="" loading="lazy" decoding="async">
-                        <span class="domain-pill" aria-hidden="true">Apps &amp; Tools</span>
-                    </a>
+                    <div class="card-media">
+                        <img src="projects/resources/project-9/Projects-Page.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
+                        <span class="domain-pill">Apps &amp; Tools</span>
+                    </div>
                     <div class="card-body">
                         <div class="tag-row">
                             <span class="stack-tag">HTML</span>
@@ -653,14 +640,14 @@
                             <span class="stack-tag">Vanilla JS</span>
                         </div>
                         <h3 class="project-title"><a href="projects/project-9.html">Portfolio Website</a></h3>
-                        <p class="project-description">This site. Static HTML pages over one CSS custom-property design system, with pointer-tracked card glows and Intersection Observer reveals in plain JavaScript. No framework, no bundler, no build step: pushing to main is the whole deploy.</p>
+                        <p class="project-description">The site you are reading. Static HTML, fluid layouts and a shared script keep a growing archive of case studies and articles easy to browse.</p>
                         <div class="card-foot">
                             <span class="card-meta">
                                 2025
                                 <span class="sep" aria-hidden="true"></span>
                                 Actively maintained
                             </span>
-                            <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" class="project-link" target="_blank" rel="noopener noreferrer">Source</a>
+                            <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" class="project-link" aria-label="Source for Portfolio Website" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </div>
                 </article>
@@ -678,11 +665,9 @@
         <section id="contact">
             <div class="container">
                 <div class="section-head section-head--center" data-reveal>
-                    <p class="eyebrow">Say hello</p>
-                    <h2 class="section-heading">Want one of these, but for your problem?</h2>
+                    <h2 class="section-heading">Get in touch</h2>
                     <p class="section-lede">
-                        Happy to talk through architecture, trade-offs, or why the obvious approach is not
-                        working. Email is fastest.
+                        Email me to discuss a project or ask about an implementation.
                     </p>
                 </div>
 
@@ -697,7 +682,7 @@
                         <svg class="icon icon--lg" aria-hidden="true"><use href="#i-github"></use></svg> GitHub
                     </a>
                     <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-x"></use></svg> Twitter
+                        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-x"></use></svg> X
                     </a>
                     <a href="./assests/Resume.pdf" class="contact-link" target="_blank" rel="noopener" download>
                         <svg class="icon icon--lg" aria-hidden="true"><use href="#i-file"></use></svg> Resume
@@ -723,7 +708,7 @@
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

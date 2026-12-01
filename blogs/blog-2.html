@@ -81,8 +81,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -157,11 +156,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html">Projects</a></li>
-                <li><a href="../all-blogs.html" aria-current="page">Blogs</a></li>
+                <li><a href="../all-blogs.html" aria-current="location">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -175,7 +174,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-blogs.html" class="back-button">&larr; Back to Blog</a>
+                <a href="../all-blogs.html" class="back-button">All writing</a>
                 <h1 class="page-title">Before you tune anything: a field guide to inference speed and accuracy on the hardware you actually have</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -278,7 +277,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/ceilings.svg" alt="Log-log chart of tokens per second ceiling against bytes read per token, with one line per bandwidth class from a 2010 DDR3 desktop at 21 GB/s to an RTX 4090 at 1008 GB/s. Three measured dots from the laptop sit just under their respective lines." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/ceilings.svg" alt="Log-log chart of tokens per second ceiling against bytes read per token, with one line per bandwidth class from a 2010 DDR3 desktop at 21 GB/s to an RTX 4090 at 1008 GB/s. Three measured dots from the laptop sit just under their respective lines." width="660" height="404" loading="lazy" decoding="async">
                 <figcaption>Bandwidth divided by bytes. Lines are spec sheets; dots are measured on the laptop from the first post and sit under their line. The gap between a dot and its line is what tuning can recover. Nothing gets above the line except speculation.</figcaption>
             </figure>
 
@@ -340,7 +339,7 @@ llama-bench -m Qwen3-0.6B-Q8_0.gguf -p 0 -n 64 -r 3 -t 8 -o jsonl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/arch-bytes.svg" alt="Stacked horizontal bars of megabytes read per decode step for six models, split into attention, feed-forward or active experts, SSM or convolution, and head. The Granite MoE bar has a hatched extension showing experts in the file that are not read." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/arch-bytes.svg" alt="Stacked horizontal bars of megabytes read per decode step for six models, split into attention, feed-forward or active experts, SSM or convolution, and head. The Granite MoE bar has a hatched extension showing experts in the file that are not read." width="750" height="347" loading="lazy" decoding="async">
                 <figcaption>Bytes per decode step by role, computed from each file's tensor list. The hatched part of the Granite bar is in the file and in RAM, but not on the memory bus for any given token.</figcaption>
             </figure>
 
@@ -380,7 +379,7 @@ llama-bench -m Qwen3-0.6B-Q8_0.gguf -p 0 -n 64 -r 3 -t 8 -o jsonl
             </div>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/zoo-speed.svg" alt="Two panels of horizontal bars showing effective bandwidth per model. On the CPU, Qwen3, Gemma, Granite and LFM2 reach 34 to 38 GB/s against lines at 34 and 44.8; Falcon-H1 and Mamba reach 30 and 31. On the GPU all six sit well under the 384 GB/s line, between 126 and 282." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/zoo-speed.svg" alt="Two panels of horizontal bars showing effective bandwidth per model. On the CPU, Qwen3, Gemma, Granite and LFM2 reach 34 to 38 GB/s against lines at 34 and 44.8; Falcon-H1 and Mamba reach 30 and 31. On the GPU all six sit well under the 384 GB/s line, between 126 and 282." width="755" height="356" loading="lazy" decoding="async">
                 <figcaption>Effective bandwidth, measured. On the CPU, four of six architectures sit on the line once MoE is counted at its active bytes. The two with a state-space scan sit a little under it. On the GPU every model this small is launch-bound, whatever its architecture.</figcaption>
             </figure>
 
@@ -476,7 +475,7 @@ llama-bench -m Qwen3-0.6B-Q8_0.gguf -p 0 -n 64 -r 3 -t 8 -o jsonl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/moe-active.svg" alt="Horizontal log-scale bars for seven mixture-of-experts models. Solid segment shows gigabytes read per token, hatched extension shows total gigabytes that must fit in memory. Granite 0.2 of 1 GB, Qwen3-30B-A3B 2.0 of 18, gpt-oss-20b 2.2 of 13, Mixtral 7.8 of 28, Llama 4 Scout 10.3 of 66, gpt-oss-120b 3.1 of 71, DeepSeek-V3 22.4 of 407." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/moe-active.svg" alt="Horizontal log-scale bars for seven mixture-of-experts models. Solid segment shows gigabytes read per token, hatched extension shows total gigabytes that must fit in memory. Granite 0.2 of 1 GB, Qwen3-30B-A3B 2.0 of 18, gpt-oss-20b 2.2 of 13, Mixtral 7.8 of 28, Llama 4 Scout 10.3 of 66, gpt-oss-120b 3.1 of 71, DeepSeek-V3 22.4 of 407." width="840" height="338" loading="lazy" decoding="async">
                 <figcaption>Computed from published parameter counts. The solid part is what the bandwidth line charges you for; the whole bar is what has to fit in RAM or VRAM.</figcaption>
             </figure>
 
@@ -606,7 +605,7 @@ llama-bench -m Qwen3-0.6B-Q8_0.gguf -p 0 -n 64 -r 3 -t 8 -o jsonl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/kv-per-token.svg" alt="Horizontal bars of KV cache kilobytes per token of context for ten models: Llama-2-7B at 512, Llama-3-8B at 128, Qwen3-8B at 144, Qwen3-0.6B at 112, Granite MoE at 48, Gemma-3-1B global layers at 4, DeepSeek-V3 with MLA at 69, LFM2 at 12, Falcon-H1 at 18, Mamba at zero." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/kv-per-token.svg" alt="Horizontal bars of KV cache kilobytes per token of context for ten models: Llama-2-7B at 512, Llama-3-8B at 128, Qwen3-8B at 144, Qwen3-0.6B at 112, Granite MoE at 48, Gemma-3-1B global layers at 4, DeepSeek-V3 with MLA at 69, LFM2 at 12, Falcon-H1 at 18, Mamba at zero." width="857" height="380" loading="lazy" decoding="async">
                 <figcaption>KV cache bytes per token of context at f16. Grey bars are computed from published configs, coloured bars from the GGUF files. Multiply by your context length and add it to the weights to get bytes per token at depth.</figcaption>
             </figure>
 
@@ -626,12 +625,12 @@ llama-bench -m Qwen3-0.6B-Q8_0.gguf -p 0 -n 64 -r 3 -t 8 -o jsonl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/zoo-depth.svg" alt="Line chart of decode speed as a percentage of empty-context speed at 0, 2K and 8K tokens on the CPU. Qwen3-0.6B falls to 21 percent, Granite MoE to 40, Falcon-H1 to 69, LFM2 to 80, Gemma-3-1B to 92, Mamba stays flat." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/zoo-depth.svg" alt="Line chart of decode speed as a percentage of empty-context speed at 0, 2K and 8K tokens on the CPU. Qwen3-0.6B falls to 21 percent, Granite MoE to 40, Falcon-H1 to 69, LFM2 to 80, Gemma-3-1B to 92, Mamba stays flat." width="662" height="347" loading="lazy" decoding="async">
                 <figcaption>CPU, eight threads, measured. The order matches the KV chart exactly: the more cache per token, the steeper the fall.</figcaption>
             </figure>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/zoo-depth-cuda.svg" alt="The same chart on the RTX 5060. Qwen3-0.6B falls to 51 percent at 8K, Granite to 64, and the other four are flat within the noise of a two-repetition run." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/zoo-depth-cuda.svg" alt="The same chart on the RTX 5060. Qwen3-0.6B falls to 51 percent at 8K, Granite to 64, and the other four are flat within the noise of a two-repetition run." width="662" height="347" loading="lazy" decoding="async">
                 <figcaption>The GPU, same runs. Same ordering, smaller drops, because 384 GB/s makes a gigabyte of cache a smaller fraction of the step.</figcaption>
             </figure>
 
@@ -739,7 +738,7 @@ llama-bench -m Qwen3-0.6B-Q8_0.gguf -p 0 -n 64 -r 3 -t 8 -o jsonl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/kld-vs-bytes.svg" alt="Scatter plot of mean KL divergence on a log scale against weight bytes per token for twenty-one variants of Qwen3-0.6B, from Q2_K at the top left to Q8_0 at the bottom right, colour-coded by whether the standard mix, the head, or attention and feed-forward layers were changed." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/kld-vs-bytes.svg" alt="Scatter plot of mean KL divergence on a log scale against weight bytes per token for twenty-one variants of Qwen3-0.6B, from Q2_K at the top left to Q8_0 at the bottom right, colour-coded by whether the standard mix, the head, or attention and feed-forward layers were changed." width="624" height="436" loading="lazy" decoding="async">
                 <figcaption>From the first post: every variant of one model. The shape of this curve is what transfers; the exact numbers don't.</figcaption>
             </figure>
 
@@ -852,7 +851,7 @@ llama-perplexity -m model-Q4_K_M.gguf -f wiki.test.raw -c 512 --kl-divergence-ba
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/battery.svg" alt="Four pairs of bars comparing plugged-in against battery: CPU decode 57 versus 55 tokens per second, CPU prompt processing 314 versus 334, GPU decode of the 0.6B model 370 versus 137, GPU decode of the 8B model 51 versus 11." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/battery.svg" alt="Four pairs of bars comparing plugged-in against battery: CPU decode 57 versus 55 tokens per second, CPU prompt processing 314 versus 334, GPU decode of the 0.6B model 370 versus 137, GPU decode of the 8B model 51 versus 11." width="709" height="289" loading="lazy" decoding="async">
                 <figcaption>Same laptop, same commands, one cable. The CPU pairs are the control: nothing changed there. The GPU lost 2.7x on the small model and 4.8x on the large one.</figcaption>
             </figure>
 
@@ -1020,7 +1019,7 @@ CPU busy now: 9%
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/oldcpu.svg" alt="Grouped bars of decode and prompt-processing speed for six quantizations under three kernel sets. Under SSE4.2 only, Q8_0 decodes at 53 and Q4_0 at 70 while Q6_K, Q5_K_M, Q4_K_M and IQ4_XS fall to 38 to 44, and their prompt processing collapses to about 80 against 231 for Q8_0. Under AVX the K-quants recover to 63 to 81. Under AVX2 everything is fastest and Q4_0 and IQ4_XS lead at 91." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/oldcpu.svg" alt="Grouped bars of decode and prompt-processing speed for six quantizations under three kernel sets. Under SSE4.2 only, Q8_0 decodes at 53 and Q4_0 at 70 while Q6_K, Q5_K_M, Q4_K_M and IQ4_XS fall to 38 to 44, and their prompt processing collapses to about 80 against 231 for Q8_0. Under AVX the K-quants recover to 63 to 81. Under AVX2 everything is fastest and Q4_0 and IQ4_XS lead at 91." width="709" height="380" loading="lazy" decoding="async">
                 <figcaption>Measured, one session. This simulates the instruction set of an old CPU, not its slower memory or smaller caches; a real 2010 box would be lower across the board, but the ordering is what matters.</figcaption>
             </figure>
 
@@ -1095,7 +1094,7 @@ CPU busy now: 9%
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-2/speculative.svg" alt="Grouped bars of tokens per second for three workloads, free writing, editing and quoting, under several speculative decoding settings on the CPU and the GPU. The editing and quoting bars roughly double with n-gram drafting; the free-writing bars do not move." loading="lazy" decoding="async">
+                <img src="./resources/blog-2/speculative.svg" alt="Grouped bars of tokens per second for three workloads, free writing, editing and quoting, under several speculative decoding settings on the CPU and the GPU. The editing and quoting bars roughly double with n-gram drafting; the free-writing bars do not move." width="686" height="310" loading="lazy" decoding="async">
                 <figcaption>From the first post. The workload decides whether speculation helps; the device decides how long a draft to use.</figcaption>
             </figure>
 
@@ -1380,7 +1379,7 @@ llama-server -m model.gguf ... --spec-type ngram-simple --spec-ngram-simple-size
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

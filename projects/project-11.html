@@ -78,8 +78,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -140,11 +139,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="../all-projects.html" aria-current="page">Projects</a></li>
-                <li><a href="../all-blogs.html">Blogs</a></li>
+                <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
+                <li><a href="../all-blogs.html">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -158,7 +157,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-projects.html" class="back-button">← Back to Projects</a>
+                <a href="../all-projects.html" class="back-button">All projects</a>
                 <h1 class="page-title">Autoencoders & Decoders using Keras</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -260,7 +259,7 @@ Loss = mean((Input - Output)²)  →  minimize reconstruction error</code></pre>
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-11/Reconstructions.webp" alt="Held-out LFW faces, their reconstructions by the linear model and by the convolutional model, both from 32 numbers" loading="lazy" decoding="async">
+                <img src="./resources/project-11/Reconstructions.webp" alt="Held-out LFW faces, their reconstructions by the linear model and by the convolutional model, both from 32 numbers" width="1276" height="429" loading="lazy" decoding="async">
             </figure>
             <p>
                 Held-out faces (top), rebuilt from a 32-number code by the linear model (middle) and the convolutional
@@ -268,7 +267,7 @@ Loss = mean((Input - Output)²)  →  minimize reconstruction error</code></pre>
             </p>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
                 <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
                     <h3 style="margin-top: 0; color: var(--accent-color);">Linear (PCA-style) Autoencoder</h3>
                     <p>One dense layer down, one back up, no activations, 199,712 parameters. Learns a PCA-like subspace and trains in about 2 min on a laptop CPU.</p>
@@ -459,7 +458,7 @@ morphed = interpolate_images(
             </div>
 
             <h2>Results</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
                 <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
                     <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">96×</h3>
                     <p style="margin-bottom: 0;">Compression (3,072 → 32)</p>
@@ -483,7 +482,7 @@ morphed = interpolate_images(
                 Measured on all LFW faces at 32×32 (11,909 for training, 1,324 held out) on a laptop CPU
                 (Intel Core i7-14650HX, TensorFlow 2.21). MSE is on the held-out faces with pixels in [-0.5, 0.5].
             </p>
-            <div style="overflow-x: auto; margin: 1.5rem 0;">
+            <div class="table-container">
                 <table style="width: 100%; border-collapse: collapse; background: var(--secondary-bg); border-radius: 10px; overflow: hidden;">
                     <thead>
                         <tr style="background: rgba(0, 212, 255, 0.1);">
@@ -522,21 +521,21 @@ morphed = interpolate_images(
 
             <h3>Denoising</h3>
             <figure class="content-figure">
-                <img src="./resources/project-11/Denoising.webp" alt="Clean faces, the same faces with Gaussian noise, and the denoising model's output" loading="lazy" decoding="async">
+                <img src="./resources/project-11/Denoising.webp" alt="Clean faces, the same faces with Gaussian noise, and the denoising model's output" width="1276" height="429" loading="lazy" decoding="async">
             </figure>
 
             <h3>Morphing</h3>
             <figure class="content-figure">
-                <img src="./resources/project-11/Morphing.webp" alt="Two morphing sequences: a real photo at each end and decoded blends of their codes in between" loading="lazy" decoding="async">
+                <img src="./resources/project-11/Morphing.webp" alt="Two morphing sequences: a real photo at each end and decoded blends of their codes in between" width="1138" height="319" loading="lazy" decoding="async">
             </figure>
 
             <h3>Retrieval</h3>
             <figure class="content-figure">
-                <img src="./resources/project-11/Retrieval.webp" alt="Two held-out query faces and their five nearest training faces in code space" loading="lazy" decoding="async">
+                <img src="./resources/project-11/Retrieval.webp" alt="Two held-out query faces and their five nearest training faces in code space" width="1001" height="319" loading="lazy" decoding="async">
             </figure>
 
             <h2>Usage</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
                 <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
                     <h3 style="margin-top: 0; color: var(--accent-color);">Setup and Demo</h3>
                     <p>Create the Conda environment and run the one minute demo, which trains the linear model and saves a reconstruction.</p>
@@ -622,7 +621,7 @@ python main.py --mode morphing \
             <h2>Tech Stack</h2>
             <div class="tech-stack">
                 <div class="tech-category">
-                    <h4>Deep Learning</h4>
+                    <h3>Deep Learning</h3>
                     <div class="tech-list">
                         <span class="tech-item">TensorFlow 2.16+</span>
                         <span class="tech-item">Keras 3</span>
@@ -631,7 +630,7 @@ python main.py --mode morphing \
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Data &amp; ML</h4>
+                    <h3>Data &amp; ML</h3>
                     <div class="tech-list">
                         <span class="tech-item">NumPy</span>
                         <span class="tech-item">scikit-learn</span>
@@ -640,7 +639,7 @@ python main.py --mode morphing \
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Visualization</h4>
+                    <h3>Visualization</h3>
                     <div class="tech-list">
                         <span class="tech-item">Matplotlib</span>
                         <span class="tech-item">Training Curves</span>
@@ -649,7 +648,7 @@ python main.py --mode morphing \
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Engineering</h4>
+                    <h3>Engineering</h3>
                     <div class="tech-list">
                         <span class="tech-item">CLI (argparse)</span>
                         <span class="tech-item">pytest</span>
@@ -754,7 +753,7 @@ python main.py --mode morphing \
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

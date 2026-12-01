@@ -78,8 +78,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -141,11 +140,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="../all-projects.html" aria-current="page">Projects</a></li>
-                <li><a href="../all-blogs.html">Blogs</a></li>
+                <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
+                <li><a href="../all-blogs.html">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -159,7 +158,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-projects.html" class="back-button">← Back to Projects</a>
+                <a href="../all-projects.html" class="back-button">All projects</a>
                 <h1 class="page-title">Docuvera360</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -200,7 +199,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-2/Header.webp" alt="Docuvera360 in three steps: a plain-language question about suppliers, a plan whose guard catches a credit-limit total inflated 32 times and publishes 2,403,208, and a procurement board with an alert checked in 0.25 seconds" loading="lazy" decoding="async">
+                <img src="./resources/project-2/Header.webp" alt="Docuvera360 in three steps: a plain-language question about suppliers, a plan whose guard catches a credit-limit total inflated 32 times and publishes 2,403,208, and a procurement board with an alert checked in 0.25 seconds" width="1600" height="900" loading="lazy" decoding="async">
                 <figcaption>A question goes in, the agent plans the query and a guard checks the figure, and whatever gets published runs from saved queries with no model behind it.</figcaption>
             </figure>
 
@@ -288,7 +287,7 @@
                 One workspace serves every role, from analyst to platform operator, and each person sees only what their role
                 grants. Every answer, dashboard and alert runs over the company's own sources.
             </p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
                 <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
                     <h3 style="margin-top: 0; color: var(--accent-color);">Agentic Chat</h3>
                     <p>Ask across databases, spreadsheets and documents, by text or voice. The answer comes back checked, with a chart, a table, a forecast or a Word or PDF report. Eight skill packs give the agents analyst playbooks for work like forecasting, churn, profitability, liquidity and data quality.</p>
@@ -319,7 +318,7 @@
             <figure class="content-figure">
                 <picture>
                     <source media="(max-width: 640px)" srcset="./resources/project-2/architecture-mobile.svg">
-                    <img src="./resources/project-2/architecture.svg" alt="Docuvera360 architecture in six layers: clients, API, state (PostgreSQL and Redis), background services, on-prem models, and data and sources. The API enqueues jobs in PostgreSQL, background services claim them with FOR UPDATE SKIP LOCKED, call the models and the client's sources, and stream progress back through Redis." loading="lazy" decoding="async">
+                    <img src="./resources/project-2/architecture.svg" alt="Docuvera360 architecture in six layers: clients, API, state (PostgreSQL and Redis), background services, on-prem models, and data and sources. The API enqueues jobs in PostgreSQL, background services claim them with FOR UPDATE SKIP LOCKED, call the models and the client's sources, and stream progress back through Redis." width="1200" height="1110" loading="lazy" decoding="async">
                 </picture>
                 <figcaption>The API signs people in, checks roles and enqueues. Everything slow happens in the background tier, which is also the only tier that calls the models and the client's data.</figcaption>
             </figure>
@@ -606,7 +605,7 @@
             <h2>Tech Stack</h2>
             <div class="tech-stack">
                 <div class="tech-category">
-                    <h4>Models and inference</h4>
+                    <h3>Models and inference</h3>
                     <div class="tech-list">
                         <span class="tech-item">Open-weight reasoning, vision-language, embedding, reranking and speech models</span>
                         <span class="tech-item">vLLM</span>
@@ -616,7 +615,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Agents and retrieval</h4>
+                    <h3>Agents and retrieval</h3>
                     <div class="tech-list">
                         <span class="tech-item">Custom agent orchestrator</span>
                         <span class="tech-item">Pydantic-typed decisions</span>
@@ -625,7 +624,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Application</h4>
+                    <h3>Application</h3>
                     <div class="tech-list">
                         <span class="tech-item">Python</span>
                         <span class="tech-item">FastAPI</span>
@@ -636,7 +635,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Infrastructure and build</h4>
+                    <h3>Infrastructure and build</h3>
                     <div class="tech-list">
                         <span class="tech-item">Docker Compose</span>
                         <span class="tech-item">HashiCorp Vault</span>
@@ -735,7 +734,7 @@
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

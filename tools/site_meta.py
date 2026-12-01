@@ -11,6 +11,10 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://inboxpraveen.github.io/'
+# Include staged and unstaged page edits when metadata is generated before a commit.
+changed_pages = set(subprocess.check_output(
+    ['git', '-C', ROOT, 'diff', '--name-only', '-z', 'HEAD', '--', '*.html']
+).decode('utf-8').split('\0'))
 
 
 def read(rel):
@@ -28,6 +32,8 @@ def meta(s, name, prop=False):
 
 
 def lastmod(rel):
+    if rel in changed_pages:
+        return datetime.now(timezone.utc).date().isoformat()
     out = subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%cI', '--', rel], capture_output=True, text=True).stdout.strip()
     return out[:10] if out else datetime.now(timezone.utc).date().isoformat()
 
@@ -41,7 +47,7 @@ def cards(rel):
     out = []
     for c in re.findall(r'<article class="project-card"[^>]*>(.*?)</article>', read(rel), re.S):
         h = re.search(r'<h3[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', c, re.S)
-        d = re.search(r'<p class="project-desc">(.*?)</p>', c, re.S)
+        d = re.search(r'<p class="project-description">(.*?)</p>', c, re.S)
         if h:
             out.append((h.group(1), strip(h.group(2)), strip(d.group(1)) if d else ''))
     return out
@@ -72,11 +78,11 @@ sm.append('</urlset>')
 write('sitemap.xml', '\n'.join(sm) + '\n')
 
 # ---------------------------------------------------------------- atom feed
-now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+feed_updated = max([lastmod('all-blogs.html')] + [post['updated'] for post in post_info])
 fe = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">',
       '  <title>Praveen Kumar: notes from the workbench</title>',
-      '  <subtitle>Long-form, measured, reproducible notes on speech AI, LLM inference and training, every number from real hardware.</subtitle>',
-      f'  <link href="{BASE}feed.xml" rel="self"/>', f'  <link href="{BASE}all-blogs.html"/>', f'  <id>{BASE}</id>', f'  <updated>{now}</updated>',
+      '  <subtitle>Engineering notes on speech AI, model selection, inference and training, with experiments and source material.</subtitle>',
+      f'  <link href="{BASE}feed.xml" rel="self"/>', f'  <link href="{BASE}all-blogs.html"/>', f'  <id>{BASE}</id>', f'  <updated>{feed_updated}T00:00:00Z</updated>',
       '  <author><name>Praveen Kumar</name><uri>https://inboxpraveen.github.io/</uri></author>']
 for p in sorted(post_info, key=lambda x: x['date'], reverse=True):
     url = BASE + p['href']

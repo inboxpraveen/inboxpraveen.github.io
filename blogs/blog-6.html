@@ -95,11 +95,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html">Projects</a></li>
-                <li><a href="../all-blogs.html" aria-current="page">Blogs</a></li>
+                <li><a href="../all-blogs.html" aria-current="location">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -113,7 +113,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-blogs.html" class="back-button">&larr; Back to Blog</a>
+                <a href="../all-blogs.html" class="back-button">All writing</a>
                 <h1 class="page-title">Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER, Presidio and spaCy, in 29 languages, trained on one laptop GPU</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -526,9 +526,9 @@
             <p>
                 The label set also shrank from 52 to 43. Most of the folded labels were identifier types that cannot
                 be told apart without a cue word, SSN against Aadhaar against PAN against tax ID, IBAN against account
-                number, and a redaction pipeline treats them the same way anyway. If you used v2, the
-                <a href="https://huggingface.co/inboxpraveen/Kavach-PII-270M#migrating-from-v2" target="_blank" rel="noopener noreferrer">migration table in the model card</a>
-                has every change, and the one line of code that matters: the label list is part of the prompt.
+                number, and a redaction pipeline treats them the same way anyway. If you use the public v2 weights, include the
+                <a href="https://huggingface.co/inboxpraveen/Kavach-PII-270M#quick-start" target="_blank" rel="noopener noreferrer">v2 label list</a>
+                in the prompt.
             </p>
 
             <h3>Hard cases, with their own gold</h3>
@@ -1065,7 +1065,7 @@ print(redact(transcript, result["spans"]))
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

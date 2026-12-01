@@ -1,7 +1,7 @@
 /* =========================================================================
    site.js — shared behaviour for every page on inboxpraveen.github.io
    No dependencies of its own; the only thing it pulls in from elsewhere is
-   GoatCounter's count.js (module 14). Every other module no-ops when its
+       GoatCounter's count.js. Every other module no-ops when its
    markup isn't on the page, so this single file is safe to include everywhere.
    ========================================================================= */
 
@@ -9,8 +9,6 @@
     'use strict';
 
     var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var reduceMotion = motionQuery.matches;
-    motionQuery.addEventListener('change', function (e) { reduceMotion = e.matches; });
 
     var $ = function (sel, root) { return (root || document).querySelector(sel); };
     var $$ = function (sel, root) {
@@ -60,7 +58,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       2. Navigation — mobile drawer + scroll state
+       2. Navigation — mobile disclosure
        --------------------------------------------------------------------- */
 
     function initNav() {
@@ -71,6 +69,8 @@
         var links = $('#navLinks', nav);
 
         if (toggle && links) {
+            // The disclosure must precede its links in keyboard reading order.
+            links.before(toggle);
             var setOpen = function (open) {
                 links.classList.toggle('active', open);
                 toggle.classList.toggle('is-open', open);
@@ -78,8 +78,7 @@
                 document.body.classList.toggle('nav-open', open);
             };
 
-            toggle.addEventListener('click', function (e) {
-                e.stopPropagation();
+            toggle.addEventListener('click', function () {
                 setOpen(!links.classList.contains('active'));
             });
 
@@ -99,16 +98,14 @@
                 a.addEventListener('click', function () { setOpen(false); });
             });
 
-            window.addEventListener('resize', function () {
-                if (window.innerWidth > 768) setOpen(false);
+            nav.addEventListener('focusout', function (e) {
+                if (!nav.contains(e.relatedTarget)) setOpen(false);
+            });
+            window.matchMedia('(max-width: 768px)').addEventListener('change', function () {
+                setOpen(false);
             });
         }
 
-        var onScroll = function () {
-            nav.classList.toggle('scrolled', window.scrollY > 16);
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
     }
 
     /* ---------------------------------------------------------------------
@@ -124,14 +121,14 @@
         // and add them to the observer list.
         $$('[data-reveal-group]').forEach(function (group) {
             $$(':scope > *', group).forEach(function (kid, i) {
-                kid.style.setProperty('--i', String(i));
+                kid.style.setProperty('--i', String(Math.min(i, 3)));
                 if (targets.indexOf(kid) === -1) targets.push(kid);
             });
         });
 
         if (!targets.length) return;
 
-        if (reduceMotion || !('IntersectionObserver' in window)) {
+        if (motionQuery.matches || !('IntersectionObserver' in window)) {
             targets.forEach(function (el) { el.classList.add('visible'); });
             return;
         }
@@ -142,16 +139,37 @@
                 entry.target.classList.add('visible');
                 io.unobserve(entry.target);
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        }, { rootMargin: '0px 0px 40px 0px' });
 
         targets.forEach(function (el) { io.observe(el); });
+        document.addEventListener('focusin', function (e) {
+            var target = e.target.closest('[data-reveal], [data-reveal-group] > *, .fade-in');
+            if (target) target.classList.add('visible');
+        });
     }
 
     /* ---------------------------------------------------------------------
-       4. Code block copy buttons
+       4. Scrollable code and tables, code copy buttons
        --------------------------------------------------------------------- */
 
-    function initCopy() {
+    function initContentControls() {
+        var scrollers = $$('.content-section pre, .table-container');
+        function updateScroller(el) {
+            if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0;
+            else el.removeAttribute('tabindex');
+        }
+        if (scrollers.length) {
+            scrollers.forEach(updateScroller);
+            if ('ResizeObserver' in window) {
+                var observer = new ResizeObserver(function (entries) {
+                    entries.forEach(function (entry) { updateScroller(entry.target); });
+                });
+                scrollers.forEach(function (el) { observer.observe(el); });
+            } else {
+                window.addEventListener('resize', function () { scrollers.forEach(updateScroller); });
+            }
+        }
+        var timers = new WeakMap();
         document.addEventListener('click', function (e) {
             var btn = e.target.closest && e.target.closest('.copy-button');
             if (!btn) return;
@@ -161,12 +179,20 @@
             if (!pre) return;
 
             var done = function (ok) {
-                btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+                if (!ok) {
+                    var range = document.createRange();
+                    range.selectNodeContents(pre);
+                    var selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                }
+                btn.textContent = ok ? 'Copied' : 'Code selected';
                 btn.classList.toggle('copied', ok);
-                setTimeout(function () {
+                clearTimeout(timers.get(btn));
+                timers.set(btn, setTimeout(function () {
                     btn.textContent = 'Copy';
                     btn.classList.remove('copied');
-                }, 1800);
+                }, 1800));
             };
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -196,6 +222,7 @@
 
         $$('[data-glow], .project-card, .featured-card').forEach(function (card) {
             card.addEventListener('pointermove', function (e) {
+                if (motionQuery.matches) return;
                 var r = card.getBoundingClientRect();
                 card.style.setProperty('--glow-x', ((e.clientX - r.left) / r.width) * 100 + '%');
                 card.style.setProperty('--glow-y', ((e.clientY - r.top) / r.height) * 100 + '%');
@@ -212,30 +239,33 @@
         if (!root) return;
 
         var chips = $$('[data-filter]', root);
-        var search = $('#projectSearch');
+        var search = $('#projectSearch', root);
         var cards = $$('[data-domain]', root);
-        var countEl = $('[data-filter-count]');
-        var emptyEl = $('[data-filter-empty]');
+        var countEl = $('[data-filter-count]', root);
+        var emptyEl = $('[data-filter-empty]', root);
 
         var active = 'all';
-        // "15 projects" on the projects page, "3 posts" on the blog index
         var noun = root.getAttribute('data-filter-noun') || 'projects';
 
         var slug = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+        var entries = cards.map(function (card) {
+            return {
+                card: card,
+                domain: slug(card.getAttribute('data-domain')),
+                text: [card.getAttribute('data-search'), card.textContent].join(' ').toLowerCase()
+            };
+        });
 
         var apply = function () {
-            var q = (search && search.value || '').trim().toLowerCase();
+            var terms = (search && search.value || '').toLowerCase().split(/\s+/).filter(Boolean);
             var shown = 0;
 
-            cards.forEach(function (card) {
-                var domainOk = active === 'all' || slug(card.getAttribute('data-domain')) === active;
-                var haystack = (card.getAttribute('data-search') || card.textContent).toLowerCase();
-                var textOk = !q || haystack.indexOf(q) !== -1;
-                var ok = domainOk && textOk;
-
-                card.classList.toggle('is-filtered-out', !ok);
-                card.setAttribute('aria-hidden', String(!ok));
-                if (ok) { card.style.setProperty('--i', String(shown)); shown++; }
+            entries.forEach(function (entry) {
+                var domainOk = active === 'all' || entry.domain === active;
+                var match = domainOk && terms.every(function (term) { return entry.text.includes(term); });
+                entry.card.hidden = !match;
+                entry.card.classList.toggle('is-filtered-out', !match);
+                if (match) shown++;
             });
 
             if (countEl) {
@@ -247,45 +277,69 @@
             if (emptyEl) emptyEl.hidden = shown !== 0;
         };
 
+        function selectDomain(value) {
+            active = value;
+            chips.forEach(function (chip) {
+                var selected = chip.getAttribute('data-filter') === value;
+                chip.classList.toggle('is-active', selected);
+                chip.setAttribute('aria-pressed', String(selected));
+            });
+        }
+
+        function storeDomain() {
+            var url = new URL(location.href);
+            url.hash = active === 'all' ? '' : active;
+            try { history.replaceState(history.state, '', url); }
+            catch (err) { /* Some file:// origins disallow history updates. */ }
+        }
+
         chips.forEach(function (chip) {
             chip.addEventListener('click', function () {
-                active = chip.getAttribute('data-filter');
-                chips.forEach(function (c) {
-                    var on = c === chip;
-                    c.classList.toggle('is-active', on);
-                    c.setAttribute('aria-pressed', String(on));
-                });
+                selectDomain(chip.getAttribute('data-filter'));
                 apply();
-                // file:// origins reject replaceState, and the site is meant to
-                // open straight off disk - so this must never break filtering.
-                try {
-                    history.replaceState(null, '', active === 'all' ? location.pathname : '#' + active);
-                } catch (err) { /* no-op */ }
+                storeDomain();
             });
         });
 
         if (search) {
             search.addEventListener('input', apply);
             search.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') { search.value = ''; apply(); search.blur(); }
+                if (e.key === 'Escape') { search.value = ''; apply(); }
             });
 
             document.addEventListener('keydown', function (e) {
                 if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-                var tag = document.activeElement && document.activeElement.tagName;
-                if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+                if (e.target.closest('input, textarea, select, [contenteditable]')) return;
                 e.preventDefault();
                 search.focus();
                 search.select();
             });
         }
 
-        var hash = (location.hash || '').replace('#', '');
-        if (hash) {
-            var match = chips.filter(function (c) { return c.getAttribute('data-filter') === hash; })[0];
-            if (match) match.click();
+        if (emptyEl) {
+            var reset = document.createElement('button');
+            reset.type = 'button';
+            reset.className = 'filter-chip';
+            reset.textContent = 'Clear filters';
+            reset.addEventListener('click', function () {
+                if (search) search.value = '';
+                selectDomain('all');
+                apply();
+                if (chips.length) storeDomain();
+                if (search) search.focus();
+            });
+            emptyEl.appendChild(reset);
         }
-        apply();
+
+        function restoreDomain() {
+            var hash = location.hash.slice(1);
+            var known = chips.some(function (chip) { return chip.getAttribute('data-filter') === hash; });
+            selectDomain(known ? hash : 'all');
+            apply();
+        }
+        window.addEventListener('hashchange', restoreDomain);
+        restoreDomain();
+        root.classList.add('filter-ready');
     }
 
     /* ---------------------------------------------------------------------
@@ -315,7 +369,9 @@
         if (!btn) return;
 
         btn.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            var homeLink = $('nav.site-nav .logo');
+            if (homeLink) homeLink.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: motionQuery.matches ? 'auto' : 'smooth' });
         });
 
         var onScroll = function () {
@@ -333,10 +389,7 @@
         var nodes = $$('[data-count-to]');
         if (!nodes.length) return;
 
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-            nodes.forEach(function (n) { n.textContent = n.getAttribute('data-count-to'); });
-            return;
-        }
+        if (motionQuery.matches || !('IntersectionObserver' in window)) return;
 
         var run = function (el) {
             var target = parseFloat(el.getAttribute('data-count-to'));
@@ -356,7 +409,7 @@
                 if (done) return;
                 if (start === null) start = ts;
                 var p = Math.min(1, (ts - start) / dur);
-                if (p >= 1) { finish(); return; }
+                if (p >= 1 || motionQuery.matches) { finish(); return; }
                 el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
                 requestAnimationFrame(step);
             };
@@ -381,48 +434,19 @@
     }
 
     /* ---------------------------------------------------------------------
-       11. Rotating word list (landing hero)
-       --------------------------------------------------------------------- */
-
-    function initRotator() {
-        var el = $('[data-rotate]');
-        if (!el) return;
-
-        var words;
-        try { words = JSON.parse(el.getAttribute('data-rotate')); }
-        catch (err) { return; }
-        if (!words || !words.length) return;
-
-        el.textContent = words[0];
-        if (reduceMotion || words.length < 2) return;
-
-        var i = 0;
-        setInterval(function () {
-            el.classList.add('is-swapping');
-            setTimeout(function () {
-                i = (i + 1) % words.length;
-                el.textContent = words[i];
-                el.classList.remove('is-swapping');
-            }, 280);
-        }, 2600);
-    }
-
-    /* ---------------------------------------------------------------------
-       12. Screenshot lightbox (project detail pages)
+       11. Screenshot lightbox (project detail pages)
        --------------------------------------------------------------------- */
 
     function initLightbox() {
         var images = $$('.content-image img, .content-figure img');
-        if (!images.length) return;
+        if (!images.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
 
         var box, boxImg, boxCap, lastFocus;
 
         var build = function () {
-            box = document.createElement('div');
+            box = document.createElement('dialog');
             box.className = 'lightbox';
-            box.setAttribute('role', 'dialog');
-            box.setAttribute('aria-modal', 'true');
-            box.setAttribute('aria-label', 'Expanded screenshot');
+            box.setAttribute('aria-label', 'Expanded figure');
             box.innerHTML =
                 '<button class="lightbox-close" type="button" aria-label="Close">&times;</button>' +
                 '<img alt="">' +
@@ -432,46 +456,44 @@
             boxCap = $('.lightbox-caption', box);
 
             box.addEventListener('click', function (e) {
-                if (e.target === box || e.target.classList.contains('lightbox-close')) close();
+                if (e.target === box || e.target.classList.contains('lightbox-close')) box.close();
             });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && box.classList.contains('is-open')) close();
+            box.addEventListener('close', function () {
+                box.classList.remove('is-open');
+                document.body.classList.remove('lightbox-open');
+                if (lastFocus) lastFocus.focus({ preventScroll: true });
             });
         };
 
-        var open = function (img) {
+        var open = function (img, trigger, caption) {
             if (!box) build();
-            lastFocus = document.activeElement;
+            lastFocus = trigger;
             boxImg.src = img.currentSrc || img.src;
             boxImg.alt = img.alt || '';
-            boxCap.textContent = img.alt || '';
+            boxCap.textContent = caption ? caption.textContent : '';
+            boxCap.hidden = !boxCap.textContent;
             box.classList.add('is-open');
             document.body.classList.add('lightbox-open');
-            $('.lightbox-close', box).focus();
-        };
-
-        var close = function () {
-            box.classList.remove('is-open');
-            document.body.classList.remove('lightbox-open');
-            if (lastFocus && lastFocus.focus) lastFocus.focus();
+            box.showModal();
         };
 
         images.forEach(function (img) {
-            var host = img.closest('.content-image, .content-figure');
-            if (!host) return;
-            host.classList.add('is-zoomable');
-            host.setAttribute('tabindex', '0');
-            host.setAttribute('role', 'button');
-            host.setAttribute('aria-label', 'Expand screenshot' + (img.alt ? ': ' + img.alt : ''));
-            host.addEventListener('click', function () { open(img); });
-            host.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
-            });
+            if (img.closest('a, button')) return;
+            var caption = $('figcaption', img.closest('.content-image, .content-figure'));
+            var media = img.closest('picture') || img;
+            var trigger = document.createElement('button');
+            trigger.className = 'lightbox-trigger is-zoomable';
+            trigger.type = 'button';
+            trigger.setAttribute('aria-haspopup', 'dialog');
+            trigger.setAttribute('aria-label', 'Expand figure' + (img.alt ? ': ' + img.alt : ''));
+            media.before(trigger);
+            trigger.appendChild(media);
+            trigger.addEventListener('click', function () { open(img, trigger, caption); });
         });
     }
 
     /* ---------------------------------------------------------------------
-       13. Table of contents (project detail pages)
+       12. Table of contents (article and project detail pages)
        Auto-built from the h2s so long write-ups stay navigable.
        --------------------------------------------------------------------- */
 
@@ -482,12 +504,26 @@
         var heads = $$('.content-section h2');
         if (heads.length < 3) { toc.remove(); return; }
 
+        var details = document.createElement('details');
+        var summary = document.createElement('summary');
+        var label = $('.toc-label', toc);
+        summary.className = 'toc-label';
+        summary.textContent = label ? label.textContent : 'On this page';
+        if (label) label.remove();
+        var wide = window.matchMedia('(min-width: 1024px)');
+        details.open = wide.matches;
+        wide.addEventListener('change', function () { details.open = wide.matches; });
+        details.appendChild(summary);
+
         var list = document.createElement('ul');
         list.className = 'toc-list';
 
         heads.forEach(function (h, i) {
             if (!h.id) {
-                h.id = 'section-' + (h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || i);
+                var base = 'section-' + (h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || i);
+                var id = base, suffix = 2;
+                while (document.getElementById(id)) id = base + '-' + suffix++;
+                h.id = id;
             }
             var li = document.createElement('li');
             var a = document.createElement('a');
@@ -497,33 +533,52 @@
             list.appendChild(li);
         });
 
-        toc.appendChild(list);
+        list.addEventListener('click', function (e) {
+            if (!wide.matches && e.target.closest('a')) details.open = false;
+        });
+        details.appendChild(list);
+        toc.appendChild(details);
 
-        if (!('IntersectionObserver' in window)) return;
-        var linksById = {};
-        $$('a', list).forEach(function (a) { linksById[a.getAttribute('href').slice(1)] = a; });
-
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                var a = linksById[entry.target.id];
-                if (a && entry.isIntersecting) {
-                    $$('a', list).forEach(function (x) { x.classList.remove('is-current'); });
-                    a.classList.add('is-current');
-                }
-            });
-        }, { rootMargin: '-90px 0px -70% 0px' });
-
-        heads.forEach(function (h) { io.observe(h); });
+        var links = $$('a', list);
+        var current, scheduled = false;
+        function updateCurrent() {
+            scheduled = false;
+            // Match the document's anchor offset so clicking a TOC link and
+            // scrolling to the same heading highlight the same section.
+            var offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+            var low = 0, high = heads.length;
+            while (low < high) {
+                var mid = Math.floor((low + high) / 2);
+                if (heads[mid].getBoundingClientRect().top <= offset + 2) low = mid + 1;
+                else high = mid;
+            }
+            var next = links[Math.max(0, low - 1)];
+            if (current === next) return;
+            if (current) {
+                current.classList.remove('is-current');
+                current.removeAttribute('aria-current');
+            }
+            next.classList.add('is-current');
+            next.setAttribute('aria-current', 'location');
+            current = next;
+        }
+        function scheduleUpdate() {
+            if (scheduled) return;
+            scheduled = true;
+            requestAnimationFrame(updateCurrent);
+        }
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        details.addEventListener('toggle', scheduleUpdate);
+        updateCurrent();
     }
 
     /* ---------------------------------------------------------------------
-       14. Analytics (GoatCounter)
+       13. Analytics (GoatCounter)
        Cookie-free page views, plus click events for outbound links, the
        resume download and the email link. Links are tagged before count.js
-       loads, so it binds them on startup. count.js itself ignores localhost,
-       private IPs and any browser that has opened #toggle-goatcounter; this
-       module only stays out of file:// so a copy opened off disk makes no
-       requests.
+       loads, so it binds them on startup. Only the published portfolio should
+       send analytics. Local files and preview builds never load the tracker.
        --------------------------------------------------------------------- */
 
     var GOATCOUNTER_ENDPOINT = 'https://inboxpraveen.goatcounter.com/count';
@@ -556,7 +611,7 @@
     }
 
     function initAnalytics() {
-        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        if (location.origin !== 'https://inboxpraveen.github.io') return;
         try {
             $$('a[href]').forEach(function (a) {
                 if (a.hasAttribute('data-goatcounter-click')) return;
@@ -583,14 +638,13 @@
         injectSprite();
         initNav();
         initReveal();
-        initCopy();
+        initContentControls();
         initYear();
         initGlow();
         initFilter();
         initProgress();
         initBackToTop();
         initCounters();
-        initRotator();
         initLightbox();
         initToc();
         document.documentElement.classList.add('js-ready');

@@ -80,8 +80,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -96,7 +95,7 @@
       "inLanguage": "en",
       "dateModified": "2026-10-28",
       "keywords": [
-        "Speech &amp; Audio",
+        "Speech & Audio",
         "Python",
         "NumPy",
         "Flask",
@@ -143,11 +142,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="../all-projects.html" aria-current="page">Projects</a></li>
-                <li><a href="../all-blogs.html">Blogs</a></li>
+                <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
+                <li><a href="../all-blogs.html">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -161,7 +160,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-projects.html" class="back-button">← Back to Projects</a>
+                <a href="../all-projects.html" class="back-button">All projects</a>
                 <h1 class="page-title">AudioFP</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -199,7 +198,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-7/Header.webp" alt="AudioFP" loading="lazy" decoding="async">
+                <img src="./resources/project-7/Header.webp" alt="AudioFP" width="1600" height="640" loading="lazy" decoding="async">
             </figure>
 
             <p>
@@ -238,7 +237,7 @@
             </ul>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
                 <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
                     <h3 style="margin-top: 0; color: var(--accent-color);">Identify a clip</h3>
                     <p>Three seconds is usually enough, including noisy phone recordings and video files. The result says which track and at what position.</p>
@@ -269,22 +268,22 @@
 
             <h3>Search results with match timelines</h3>
             <figure class="content-figure">
-                <img src="./resources/project-7/Audio-Search-Light.webp" alt="AudioFP search results showing occurrences of a pattern on a timeline" loading="lazy" decoding="async">
+                <img src="./resources/project-7/Audio-Search-Light.webp" alt="AudioFP search results showing occurrences of a pattern on a timeline" width="1499" height="812" loading="lazy" decoding="async">
             </figure>
 
             <h3>Library (light theme)</h3>
             <figure class="content-figure">
-                <img src="./resources/project-7/Audio-Library-Light.webp" alt="AudioFP library view in the light theme" loading="lazy" decoding="async">
+                <img src="./resources/project-7/Audio-Library-Light.webp" alt="AudioFP library view in the light theme" width="1499" height="812" loading="lazy" decoding="async">
             </figure>
 
             <h3>Library (dark theme)</h3>
             <figure class="content-figure">
-                <img src="./resources/project-7/Audio-Library-Dark.webp" alt="AudioFP library view in the dark theme" loading="lazy" decoding="async">
+                <img src="./resources/project-7/Audio-Library-Dark.webp" alt="AudioFP library view in the dark theme" width="1499" height="812" loading="lazy" decoding="async">
             </figure>
 
             <h3>The shape of the pipeline</h3>
             <figure class="content-figure">
-                <img src="./resources/project-7/Architecture.webp" alt="Diagram of the indexing and search flows around the fingerprint store" loading="lazy" decoding="async">
+                <img src="./resources/project-7/Architecture.webp" alt="Diagram of the indexing and search flows around the fingerprint store" width="1800" height="900" loading="lazy" decoding="async">
                 <figcaption>Indexing and searching share one pipeline. The fingerprint store sits between them.</figcaption>
             </figure>
 
@@ -322,7 +321,7 @@
             <h2>Tech Stack</h2>
             <div class="tech-stack">
                 <div class="tech-category">
-                    <h4>Backend</h4>
+                    <h3>Backend</h3>
                     <div class="tech-list">
                         <span class="tech-item">Python 3.10+</span>
                         <span class="tech-item">Flask</span>
@@ -331,7 +330,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Audio and signal processing</h4>
+                    <h3>Audio and signal processing</h3>
                     <div class="tech-list">
                         <span class="tech-item">NumPy</span>
                         <span class="tech-item">SciPy</span>
@@ -341,7 +340,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Storage</h4>
+                    <h3>Storage</h3>
                     <div class="tech-list">
                         <span class="tech-item">SQLite (default)</span>
                         <span class="tech-item">PostgreSQL (psycopg 3)</span>
@@ -349,7 +348,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Frontend, tests and delivery</h4>
+                    <h3>Frontend, tests and delivery</h3>
                     <div class="tech-list">
                         <span class="tech-item">Plain HTML/CSS/JS</span>
                         <span class="tech-item">pytest</span>
@@ -618,7 +617,7 @@ docker run -p 5000:5000 -v audiofp-data:/data -e AUDIOFP_API_KEY=s3cret audiofp<
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

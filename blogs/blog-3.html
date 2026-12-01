@@ -81,8 +81,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -159,11 +158,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html">Projects</a></li>
-                <li><a href="../all-blogs.html" aria-current="page">Blogs</a></li>
+                <li><a href="../all-blogs.html" aria-current="location">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -177,7 +176,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-blogs.html" class="back-button">&larr; Back to Blog</a>
+                <a href="../all-blogs.html" class="back-button">All writing</a>
                 <h1 class="page-title">Where the bandwidth line ends: how Cerebras gets to 2,000 tokens a second, worked out from the outside</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -287,7 +286,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/timeline.svg" alt="Scatter of published per-user output tokens per second against date, log scale. Cerebras points rise from 450 and 1,800 in August 2024 through 2,100, 969, 2,600, 2,522, 3,000 and 4,400; NVIDIA systems sit at 128 and 242 in 2024, 1,038 and 650 in 2025." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/timeline.svg" alt="Scatter of published per-user output tokens per second against date, log scale. Cerebras points rise from 450 and 1,800 in August 2024 through 2,100, 969, 2,600, 2,522, 3,000 and 4,400; NVIDIA systems sit at 128 and 242 in 2024, 1,038 and 650 in 2025." width="732" height="380" loading="lazy" decoding="async">
                 <figcaption>Per-user decode speed as published, by date and by who measured it. Nothing here is mine; the chart exists so the rest of the post can point at specific dots.</figcaption>
             </figure>
 
@@ -413,7 +412,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/far-end.svg" alt="Horizontal log-scale bars of bandwidth divided by 141 GB for seven systems: this laptop 0.24 tokens per second, RTX 5060 2.7, eight H100 190, eight B200 453, 576 Groq chips 326,000, four WSE-3 595,000, four WSE-3 Turbo 1.2 million. Dots show reported speeds: H100 128, Groq 300, Cerebras 450 then 2,100." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/far-end.svg" alt="Horizontal log-scale bars of bandwidth divided by 141 GB for seven systems: this laptop 0.24 tokens per second, RTX 5060 2.7, eight H100 190, eight B200 453, 576 Groq chips 326,000, four WSE-3 595,000, four WSE-3 Turbo 1.2 million. Dots show reported speeds: H100 128, Groq 300, Cerebras 450 then 2,100." width="917" height="393" loading="lazy" decoding="async">
                 <figcaption>Bandwidth divided by bytes per token for Llama 70B at 16-bit. The GPU box lands at two thirds of its line, the way my laptop does. The wafers land at a third of one percent of theirs.</figcaption>
             </figure>
 
@@ -513,7 +512,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/generations.svg" alt="Bars of on-wafer SRAM by generation: WSE-1 18 GB in 2019 at 16 nm, WSE-2 40 GB in 2021 at 7 nm, WSE-3 44 GB in 2024 at 5 nm, WSE-3 Turbo 44 GB in 2026. Transistor counts 1.2, 2.6, 4, 4 trillion." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/generations.svg" alt="Bars of on-wafer SRAM by generation: WSE-1 18 GB in 2019 at 16 nm, WSE-2 40 GB in 2021 at 7 nm, WSE-3 44 GB in 2024 at 5 nm, WSE-3 Turbo 44 GB in 2026. Transistor counts 1.2, 2.6, 4, 4 trillion." width="713" height="353" loading="lazy" decoding="async">
                 <figcaption>Vendor figures per generation. Logic transistors went 1.2 to 2.6 to 4 trillion; SRAM went 18 to 40 to 44 GB. The 2026 Turbo part raises clocks and leaves capacity where it was.</figcaption>
             </figure>
 
@@ -643,7 +642,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/wafers-per-model.svg" alt="Grouped bars of wafers needed at 16, 8 and 4-bit for seven models: Llama 8B 1/1/1, Llama 70B 4/2/1, gpt-oss-120b 7/4/2, Qwen3-235B 13/7/4, Llama 405B 22/11/6, Llama 4 Maverick 22/11/6, Kimi K2.6 54/27/14." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/wafers-per-model.svg" alt="Grouped bars of wafers needed at 16, 8 and 4-bit for seven models: Llama 8B 1/1/1, Llama 70B 4/2/1, gpt-oss-120b 7/4/2, Qwen3-235B 13/7/4, Llama 405B 22/11/6, Llama 4 Maverick 22/11/6, Kimi K2.6 54/27/14." width="655" height="381" loading="lazy" decoding="async">
                 <figcaption>Wafers needed just to hold the weights, computed from parameter counts. The two vendor-stated counts (8B on one, 70B on four) match the 16-bit column.</figcaption>
             </figure>
 
@@ -753,7 +752,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/per-layer.svg" alt="Horizontal bars of microseconds per layer per output token implied by each published speed. Cerebras with speculative decoding clusters between 6.0 and 9.3 for eight models from 70B dense to 480B MoE; Cerebras without speculative decoding is 17.4 and 27.8; Kimi K2.6 and the public API endpoint are 16.7 and 16.5; NVIDIA Blackwell systems are 20.1 and 42.7." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/per-layer.svg" alt="Horizontal bars of microseconds per layer per output token implied by each published speed. Cerebras with speculative decoding clusters between 6.0 and 9.3 for eight models from 70B dense to 480B MoE; Cerebras without speculative decoding is 17.4 and 27.8; Kimi K2.6 and the public API endpoint are 16.7 and 16.5; NVIDIA Blackwell systems are 20.1 and 42.7." width="721" height="447" loading="lazy" decoding="async">
                 <figcaption>One divided by speed times layers, for every dated number in the timeline. Hatched bars have a draft model in play, so they are per output token, not per forward pass.</figcaption>
             </figure>
 
@@ -794,7 +793,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/layer-budget.svg" alt="Stacked horizontal bars of microseconds per layer for Llama 70B at 16-bit, one user, no speculative decoding: eight H100s 66 bytes plus 32 sync equals 98; eight B200s 28 plus 32 equals 59; four WSE-3 1.7 bytes plus 2.3 compute plus 24 sync equals 28; four WSE-3 Turbo 14 in total." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/layer-budget.svg" alt="Stacked horizontal bars of microseconds per layer for Llama 70B at 16-bit, one user, no speculative decoding: eight H100s 66 bytes plus 32 sync equals 98; eight B200s 28 plus 32 equals 59; four WSE-3 1.7 bytes plus 2.3 compute plus 24 sync equals 28; four WSE-3 Turbo 14 in total." width="733" height="347" loading="lazy" decoding="async">
                 <figcaption>A model, not a measurement. The GPU sync term is fitted from the H100 point and reused for B200; the wafer sync term is what's left of the launch-day 70B point after bytes and compute, and is halved for the Turbo clock. Bytes and compute are spec-sheet arithmetic, with each wafer layer given a twentieth of a wafer.</figcaption>
             </figure>
 
@@ -866,7 +865,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/kv-vs-sram.svg" alt="Grouped log-scale bars of KV cache per user at 8K, 32K and 128K context for seven models, against a dashed line at 44 GB. gpt-oss-120b 0.3, 1.2, 4.8 GB; Kimi K2.6 0.6, 2.3, 9.2; Llama 8B 1.1, 4.3, 17; Qwen3-235B 1.6, 6.3, 25; Maverick 1.6, 6.4, 26; Llama 70B 2.7, 11, 43; Llama 405B 4.2, 17, 68." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/kv-vs-sram.svg" alt="Grouped log-scale bars of KV cache per user at 8K, 32K and 128K context for seven models, against a dashed line at 44 GB. gpt-oss-120b 0.3, 1.2, 4.8 GB; Kimi K2.6 0.6, 2.3, 9.2; Llama 8B 1.1, 4.3, 17; Qwen3-235B 1.6, 6.3, 25; Maverick 1.6, 6.4, 26; Llama 70B 2.7, 11, 43; Llama 405B 4.2, 17, 68." width="679" height="364" loading="lazy" decoding="async">
                 <figcaption>Cache per user by context length, computed from each model's published attention configuration. The two models Cerebras is fastest on, gpt-oss-120b and Kimi K2.6, are also the two with the smallest cache per token, by a wide margin.</figcaption>
             </figure>
 
@@ -967,7 +966,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-3/breakeven.svg" alt="Two curves of concurrent users needed against price per million output tokens from 0.25 to 2 dollars. At the 450k BOM: 14 users at 0.60 and 7 at 1.20. At 2.5 million list: 65 users at 0.60 and 33 at 1.20." loading="lazy" decoding="async">
+                <img src="./resources/blog-3/breakeven.svg" alt="Two curves of concurrent users needed against price per million output tokens from 0.25 to 2 dollars. At the 450k BOM: 14 users at 0.60 and 7 at 1.20. At 2.5 million list: 65 users at 0.60 and 33 at 1.20." width="798" height="358" loading="lazy" decoding="async">
                 <figcaption>Concurrent users needed at full utilisation to cover hardware and power for Llama 70B on four wafers. Arithmetic on stated assumptions; change any of them in the repository and the curves move.</figcaption>
             </figure>
 
@@ -1068,7 +1067,7 @@
                 <table class="content-table">
                     <thead>
                         <tr>
-                            <th></th>
+                            <th scope="col">Architecture characteristic</th>
                             <th>Cerebras WSE-3</th>
                             <th>Groq LPU</th>
                             <th>NVIDIA B200 (8-way)</th>
@@ -1217,7 +1216,7 @@
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

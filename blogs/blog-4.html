@@ -81,8 +81,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -159,11 +158,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html">Projects</a></li>
-                <li><a href="../all-blogs.html" aria-current="page">Blogs</a></li>
+                <li><a href="../all-blogs.html" aria-current="location">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -177,7 +176,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-blogs.html" class="back-button">&larr; Back to Blog</a>
+                <a href="../all-blogs.html" class="back-button">All writing</a>
                 <h1 class="page-title">Teaching a language model a language it never knew: continued pretraining, supervised fine-tuning and reinforcement learning on one laptop</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -232,7 +231,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/fertility.svg" alt="Horizontal bar chart of tokens per word on Hindi and English for eight tokenizers. SmolLM2 5.32 Hindi, 1.33 English; Qwen2.5 4.51; Llama 3.2 2.57; Gemma 3 1.35; Sarvam-1 1.44; SmolLM2 extended with 8k, 16k and 29k Hindi tokens: 1.41, 1.31, 1.25, with English unchanged at 1.33." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/fertility.svg" alt="Horizontal bar chart of tokens per word on Hindi and English for eight tokenizers. SmolLM2 5.32 Hindi, 1.33 English; Qwen2.5 4.51; Llama 3.2 2.57; Gemma 3 1.35; Sarvam-1 1.44; SmolLM2 extended with 8k, 16k and 29k Hindi tokens: 1.41, 1.31, 1.25, with English unchanged at 1.33." width="730" height="391" loading="lazy" decoding="async">
                 <figcaption>Tokens per whitespace-separated word on 1,000 held-out documents in each language. The English bars are almost identical across tokenizers; the Hindi bars span a factor of four. The three blue rows are the extended tokenizers built later in this post, and their English number is unchanged by construction.</figcaption>
             </figure>
 
@@ -250,7 +249,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/bpc-sizes.svg" alt="Scatter of Hindi bits per character against parameter count on a log axis for stock models: SmolLM2 135M, 360M and 1.7B, Qwen2.5 0.5B and 1.5B, Qwen3 0.6B and 1.7B, and Sarvam-1 at 2.5B, plus this post's adapted 135M model marked in blue." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/bpc-sizes.svg" alt="Scatter of Hindi bits per character against parameter count on a log axis for stock models: SmolLM2 135M, 360M and 1.7B, Qwen2.5 0.5B and 1.5B, Qwen3 0.6B and 1.7B, and Sarvam-1 at 2.5B, plus this post's adapted 135M model marked in blue." width="797" height="402" loading="lazy" decoding="async">
                 <figcaption>Hindi bits per character on 400 held-out FineWeb-2 documents (the first 1,500 characters of each). Lower is better. Size helps, but the model built for the language sits well below the trend, and the blue diamond is where this post's 135M ends up.</figcaption>
             </figure>
 
@@ -658,7 +657,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/init.svg" alt="Three curves of held-out Hindi bits per character against Hindi characters trained on, over 400 steps, for random initialisation, the transformers default and the mean of old sub-token embeddings." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/init.svg" alt="Three curves of held-out Hindi bits per character against Hindi characters trained on, over 400 steps, for random initialisation, the transformers default and the mean of old sub-token embeddings." width="695" height="380" loading="lazy" decoding="async">
                 <figcaption>Held-out Hindi bits per character during the first 400 steps (6.6M tokens) from three initialisations of the 16,000 new embedding rows. Same data order, same learning rate, same everything else.</figcaption>
             </figure>
 
@@ -763,7 +762,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/tokenizer-ablation.svg" alt="Two panels of held-out Hindi bits per character over 400 steps for the stock tokenizer and the 8k, 16k and 29k extended tokenizers; left against Hindi characters trained on, right against wall-clock minutes." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/tokenizer-ablation.svg" alt="Two panels of held-out Hindi bits per character over 400 steps for the stock tokenizer and the 8k, 16k and 29k extended tokenizers; left against Hindi characters trained on, right against wall-clock minutes." width="844" height="377" loading="lazy" decoding="async">
                 <figcaption>The same 400 steps under four tokenizers. Left: against Hindi characters seen. Right: against training time. Every run starts from the same weights; the extended-tokenizer runs start higher because their new rows are untrained.</figcaption>
             </figure>
 
@@ -790,7 +789,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/replay.svg" alt="Two panels over 400 steps for 0%, 10% and 30% English replay: held-out Hindi bits per character on the left, held-out English bits per character on the right." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/replay.svg" alt="Two panels over 400 steps for 0%, 10% and 30% English replay: held-out Hindi bits per character on the left, held-out English bits per character on the right." width="844" height="377" loading="lazy" decoding="async">
                 <figcaption>Replay share. Left, Hindi; right, English on held-out FineWeb-Edu. The model's English before any of this is 0.87 bits per character.</figcaption>
             </figure>
 
@@ -812,7 +811,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/lr.svg" alt="Two panels over 400 steps at peak learning rates of 2e-4, 5e-4 and 1e-3: held-out Hindi bits per character on the left, held-out English on the right." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/lr.svg" alt="Two panels over 400 steps at peak learning rates of 2e-4, 5e-4 and 1e-3: held-out Hindi bits per character on the left, held-out English on the right." width="844" height="377" loading="lazy" decoding="async">
                 <figcaption>Peak learning rate, warmup 50 steps, cosine to a tenth. SmolLM2's own pretraining peak was several times the highest of these; a model being re-warmed after a long decay tolerates less.</figcaption>
             </figure>
 
@@ -843,7 +842,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/main-run.svg" alt="Held-out Hindi and English bits per character over the main continued-pretraining run, with the stock model's values as dashed lines." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/main-run.svg" alt="Held-out Hindi and English bits per character over the main continued-pretraining run, with the stock model's values as dashed lines." width="630" height="391" loading="lazy" decoding="async">
                 <figcaption>The main run, evaluated every 100 steps on the held-out sets. Dashed lines are the stock model before any of this.</figcaption>
             </figure>
 
@@ -883,7 +882,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/wiki.svg" alt="Two scatter panels of Hindi bits per character against parameters for the same stock models and this post's 135M: left on the held-out FineWeb-2 documents, right on Hindi Wikipedia articles." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/wiki.svg" alt="Two scatter panels of Hindi bits per character against parameters for the same stock models and this post's 135M: left on the held-out FineWeb-2 documents, right on Hindi Wikipedia articles." width="686" height="394" loading="lazy" decoding="async">
                 <figcaption>Left, the held-out FineWeb-2 set every other chart uses; right, Hindi Wikipedia. Same models, same scoring code, same 1,500 characters per document.</figcaption>
             </figure>
 
@@ -915,7 +914,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/scaling.svg" alt="Log-log plot of final held-out Hindi bits per character against Hindi tokens for three complete runs of 400, 1,200 and the main run's steps, with a fitted power law extended to the right and horizontal lines for the stock 360M, 1.7B, Qwen and Sarvam-1 models." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/scaling.svg" alt="Log-log plot of final held-out Hindi bits per character against Hindi tokens for three complete runs of 400, 1,200 and the main run's steps, with a fitted power law extended to the right and horizontal lines for the stock 360M, 1.7B, Qwen and Sarvam-1 models." width="657" height="402" loading="lazy" decoding="async">
                 <figcaption>Three complete runs, one line through them, and the stock models as horizontal lines. The line is a power law fitted to three points, so treat the extension as a direction, not a forecast.</figcaption>
             </figure>
 
@@ -957,7 +956,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/sft.svg" alt="Left: training loss smoothed and held-out loss over the supervised fine-tuning steps. Right: held-out Hindi and English bits per character at each evaluation, for the run with and without the cold-start examples." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/sft.svg" alt="Left: training loss smoothed and held-out loss over the supervised fine-tuning steps. Right: held-out Hindi and English bits per character at each evaluation, for the run with and without the cold-start examples." width="714" height="369" loading="lazy" decoding="async">
                 <figcaption>Left: cross-entropy per answer token on the training batches (smoothed) and on the 500 held-out pairs. Right: the text scores from the previous section, re-measured at each half epoch.</figcaption>
             </figure>
 
@@ -1088,7 +1087,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/grpo.svg" alt="Two panels. Left: training-batch rewards over GRPO steps; the sentiment reward and valid-JSON share start near 1 and stay there, the language reward climbs from 0.9 to 0.99. Right: held-out sentiment accuracy flat around 0.93, valid-JSON share at 1, and the greedy language reward falling from 0.58 to 0.46." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/grpo.svg" alt="Two panels. Left: training-batch rewards over GRPO steps; the sentiment reward and valid-JSON share start near 1 and stay there, the language reward climbs from 0.9 to 0.99. Right: held-out sentiment accuracy flat around 0.93, valid-JSON share at 1, and the greedy language reward falling from 0.58 to 0.46." width="844" height="377" loading="lazy" decoding="async">
                 <figcaption>Left, the rewards on the training batches, smoothed over fifteen steps. Right, the same quantities on held-out reviews and prompts the model never trained on, decoded greedily every 50 steps.</figcaption>
             </figure>
 
@@ -1130,7 +1129,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/grpo-kl.svg" alt="Two panels over GRPO steps: KL divergence from the SFT policy per token on the left, mean completion length in tokens on the right." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/grpo-kl.svg" alt="Two panels over GRPO steps: KL divergence from the SFT policy per token on the left, mean completion length in tokens on the right." width="720" height="359" loading="lazy" decoding="async">
                 <figcaption>How far the policy moved from where SFT left it, in nats per completion token, and how long its answers got. With no KL penalty this is the number to watch; it is what the penalty would have held down.</figcaption>
             </figure>
 
@@ -1158,7 +1157,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/rewards.svg" alt="Three bar panels comparing the model after SFT, after GRPO with the first reward, after GRPO with the repaired reward, and after the repaired reward with sampling at temperature 0.7: sentiment accuracy on 598 reviews; share of open-prompt answers that loop under greedy and sampled decoding; and the repaired language reward under greedy and sampled decoding." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/rewards.svg" alt="Three bar panels comparing the model after SFT, after GRPO with the first reward, after GRPO with the repaired reward, and after the repaired reward with sampling at temperature 0.7: sentiment accuracy on 598 reviews; share of open-prompt answers that loop under greedy and sampled decoding; and the repaired language reward under greedy and sampled decoding." width="825" height="390" loading="lazy" decoding="async">
                 <figcaption>The checkpoints on the full held-out sets. Looping is an answer whose distinct-word ratio is under 0.6. The repaired reward is scored on every checkpoint, whichever reward trained it, once with greedy decoding and once with the sampling the training loop used.</figcaption>
             </figure>
 
@@ -1217,7 +1216,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/coldstart.svg" alt="Two panels over GRPO steps for three starting checkpoints with 0, 20 and 100 cold-start examples: valid-JSON share on held-out reviews on the left and sentiment accuracy on the right." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/coldstart.svg" alt="Two panels over GRPO steps for three starting checkpoints with 0, 20 and 100 cold-start examples: valid-JSON share on held-out reviews on the left and sentiment accuracy on the right." width="699" height="386" loading="lazy" decoding="async">
                 <figcaption>Valid-JSON share and sentiment accuracy on 200 held-out reviews every 50 GRPO steps, from three supervised checkpoints. Same rewards, same prompts, same seed; the 100-example run is the first 150 steps of the main run.</figcaption>
             </figure>
 
@@ -1252,7 +1251,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-4/task.svg" alt="Horizontal bars for ten models: Hindi sentiment accuracy and valid-JSON share on 598 held-out reviews, and the repaired language reward on 100 held-out prompts. This post's 135M after SFT and after three GRPO runs in blue against stock SmolLM2 and Qwen instruct models from 135M to 1.7B." loading="lazy" decoding="async">
+                <img src="./resources/blog-4/task.svg" alt="Horizontal bars for ten models: Hindi sentiment accuracy and valid-JSON share on 598 held-out reviews, and the repaired language reward on 100 held-out prompts. This post's 135M after SFT and after three GRPO runs in blue against stock SmolLM2 and Qwen instruct models from 135M to 1.7B." width="961" height="391" loading="lazy" decoding="async">
                 <figcaption>Left: accuracy (right label, in valid JSON) and the share of answers that were valid JSON at all, on 598 held-out reviews. Right: the repaired language reward on 100 held-out open prompts, greedy decoding. Blue is this post's model; amber is stock.</figcaption>
             </figure>
 
@@ -1460,7 +1459,7 @@
                     <a href="https://arxiv.org/abs/2403.08763" target="_blank" rel="noopener noreferrer">Simple and scalable strategies to continually pre-train LLMs</a> (Ibrahim et al., 2024);
                     <a href="https://arxiv.org/abs/2305.14481" target="_blank" rel="noopener noreferrer">FOCUS</a> (Dobler and de Melo, 2023) and
                     <a href="https://arxiv.org/abs/2112.06598" target="_blank" rel="noopener noreferrer">WECHSEL</a> (Minixhofer et al., 2022) on embedding initialisation;
-                    <a href="https://www.sarvam.ai/blogs/announcing-openhathi-series" target="_blank" rel="noopener noreferrer">OpenHathi</a> (Sarvam, 2023) and
+                    <a href="https://huggingface.co/sarvamai/OpenHathi-7B-Hi-v0.1-Base" target="_blank" rel="noopener noreferrer">OpenHathi</a> (Sarvam, 2023) and
                     <a href="https://www.sarvam.ai/blogs/sarvam-1" target="_blank" rel="noopener noreferrer">Sarvam-1</a> (2024), with the caveat above;
                     <a href="https://arxiv.org/abs/2401.15006" target="_blank" rel="noopener noreferrer">Airavata</a> (Gala et al., 2024);
                     <a href="https://arxiv.org/abs/2305.13707" target="_blank" rel="noopener noreferrer">Do all languages cost the same?</a> (Ahia et al., 2023) and
@@ -1508,7 +1507,7 @@
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

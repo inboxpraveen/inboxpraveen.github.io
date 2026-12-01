@@ -81,8 +81,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -162,11 +161,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html">Projects</a></li>
-                <li><a href="../all-blogs.html" aria-current="page">Blogs</a></li>
+                <li><a href="../all-blogs.html" aria-current="location">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -180,7 +179,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-blogs.html" class="back-button">&larr; Back to Blog</a>
+                <a href="../all-blogs.html" class="back-button">All writing</a>
                 <h1 class="page-title">Who spoke when, on your own data: training, tuning and shipping a Kaldi speaker diarizer that runs on a CPU</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -535,7 +534,7 @@
 python3 prepare_data.py --in /lab/data/diar/ami --split-by-folder --speaker-ids global   <span class="comment"># what this post ran</span></code></pre>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/prepare.webp" alt="Terminal screenshot of prepare_data.py run on the AMI folder: 170 recordings found, per-split hours, speech hours, overlap hours, turn and speaker counts, then the files of one Kaldi data directory and three lines of the per-turn segments file." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/prepare.webp" alt="Terminal screenshot of prepare_data.py run on the AMI folder: 170 recordings found, per-split hours, speech hours, overlap hours, turn and speaker counts, then the files of one Kaldi data directory and three lines of the per-turn segments file." width="1600" height="670" loading="lazy" decoding="async">
                 <figcaption>The preparation script on the corpus: seventy seconds to convert 80.7 hours of audio and write every Kaldi data directory. The per-turn segments file at the bottom is what the back-end trains on: one line per labelled turn, the speaker id first so Kaldi's tools can group by it.</figcaption>
             </figure>
 
@@ -761,7 +760,7 @@ ivector-adapt-plda --within-covar-scale=0.75 --between-covar-scale=0.25 stock/pl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/threshold.svg" alt="DER against the clustering threshold on the dev and test splits for the stock and the trained back-end, with the dev-chosen operating point marked on each test curve." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/threshold.svg" alt="DER against the clustering threshold on the dev and test splits for the stock and the trained back-end, with the dev-chosen operating point marked on each test curve." width="637" height="380" loading="lazy" decoding="async">
                 <figcaption>DER (Kaldi convention, oracle speech regions) against the agglomerative clustering threshold. Solid lines are dev, dashed are test; the markers are the thresholds dev chose. The stock back-end's valley is shallow and wide; the trained back-end's is deep, narrow, and not in the same place on the two sets.</figcaption>
             </figure>
 
@@ -782,7 +781,7 @@ ivector-adapt-plda --within-covar-scale=0.75 --between-covar-scale=0.25 stock/pl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/datasize.svg" alt="Two panels of test DER against the training data used for the back-end: by number of training meetings, and by number of training speakers, each with the stock back-end as a dotted line and the clustering-only number as a hollow marker." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/datasize.svg" alt="Two panels of test DER against the training data used for the back-end: by number of training meetings, and by number of training speakers, each with the stock back-end as a dotted line and the clustering-only number as a hollow marker." width="711" height="436" loading="lazy" decoding="async">
                 <figcaption>Test DER (Kaldi convention) of the trained back-end with VBx against how much of the training split it saw, by meetings (left, all their speakers) and by speakers (right, all their turns), with the hours of labelled speech next to each point. Filled markers are the pipeline as shipped (VBx from the start dev chose for each back-end); hollow ones are the clustering alone at the dev threshold, which the cliff makes erratic at every size.</figcaption>
             </figure>
 
@@ -856,7 +855,7 @@ ivector-adapt-plda --within-covar-scale=0.75 --between-covar-scale=0.25 stock/pl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/cliff.svg" alt="Share of meetings with fewer clusters than speakers against the clustering threshold, for the stock and the trained back-end on dev and test." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/cliff.svg" alt="Share of meetings with fewer clusters than speakers against the clustering threshold, for the stock and the trained back-end on dev and test." width="634" height="358" loading="lazy" decoding="async">
                 <figcaption>The share of meetings where two speakers were merged, against the threshold. For the trained back-end the transition from "everything merged" to "nothing merged" takes 0.2 of a unit, and on the test meetings it happens later than on dev; the meetings that decide it are the two series with the most similar voices.</figcaption>
             </figure>
 
@@ -1001,7 +1000,7 @@ ivector-adapt-plda --within-covar-scale=0.75 --between-covar-scale=0.25 stock/pl
             </div>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/sad.svg" alt="Stacked horizontal bars of missed speech and false alarm for the energy VAD, the ASpIRE network, the CHiME-6 network and four silence scalings of the CHiME-6 decoder." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/sad.svg" alt="Stacked horizontal bars of missed speech and false alarm for the energy VAD, the ASpIRE network, the CHiME-6 network and four silence scalings of the CHiME-6 decoder." width="776" height="347" loading="lazy" decoding="async">
                 <figcaption>Speech detection measured on its own against the labels, before any clustering. The telephone-trained ASpIRE network hears meeting-room audio as non-speech; the energy VAD hears the room as speech; the CHiME-6 network is closest, and scaling its silence likelihood trades one error for the other.</figcaption>
             </figure>
 
@@ -1051,7 +1050,7 @@ ivector-adapt-plda --within-covar-scale=0.75 --between-covar-scale=0.25 stock/pl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/window.svg" alt="Horizontal bars of test DER for five window and step settings, with the number of x-vectors each produces on the test set." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/window.svg" alt="Horizontal bars of test DER for five window and step settings, with the number of x-vectors each produces on the test set." width="768" height="414" loading="lazy" decoding="async">
                 <figcaption>Test DER (Kaldi convention) of the trained back-end with VBx for each window and step, the clustering threshold re-chosen on dev for each and the VBx setting as chosen for the recipe's windows; the recipe's 1.5 s / 0.75 s in blue. The x-vector count is the compute, and it scales the clustering memory quadratically.</figcaption>
             </figure>
 
@@ -1155,7 +1154,7 @@ ivector-adapt-plda --within-covar-scale=0.75 --between-covar-scale=0.25 stock/pl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/perfile.svg" alt="Per-meeting DER of the stock and the trained system on the sixteen test meetings, sorted by the trained system's DER." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/perfile.svg" alt="Per-meeting DER of the stock and the trained system on the sixteen test meetings, sorted by the trained system's DER." width="635" height="402" loading="lazy" decoding="async">
                 <figcaption>Per-meeting DER (Kaldi convention) on the 16 test meetings, stock back-end in amber and trained in blue, sorted by the trained system. The training helps every meeting, and the hardest meetings stay the hardest.</figcaption>
             </figure>
 
@@ -1172,7 +1171,7 @@ ivector-adapt-plda --within-covar-scale=0.75 --between-covar-scale=0.25 stock/pl
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/speed.svg" alt="Left: seconds to diarize against audio length from one to sixty minutes on 1, 4, 8 and 16 threads, log-log, with the real-time line. Right: stacked bars of the time per stage at 8 threads for each length." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/speed.svg" alt="Left: seconds to diarize against audio length from one to sixty minutes on 1, 4, 8 and 16 threads, log-log, with the real-time line. Right: stacked bars of the time per stage at 8 threads for each length." width="716" height="357" loading="lazy" decoding="async">
                 <figcaption>Left: wall time of the container against audio length; the dotted line is real time. Right: where the time goes at 8 threads. The x-vector stage is the only one that uses the threads; features and speech detection are the next largest and grow with the audio; the Bayesian HMM's floor of about three seconds on the short files is Python and numpy starting up.</figcaption>
             </figure>
 
@@ -1283,7 +1282,7 @@ docker run --rm -v "$PWD:/data" diarizer /data/meeting.mp3 --vbx false --sad ene
 }</code></pre>
 
             <figure class="content-figure">
-                <img src="./resources/blog-5/deploy-run.webp" alt="Terminal screenshot: docker run of the diarizer on a test meeting, the JSON timing line on standard error and the first RTTM lines on standard output." loading="lazy" decoding="async">
+                <img src="./resources/blog-5/deploy-run.webp" alt="Terminal screenshot: docker run of the diarizer on a test meeting, the JSON timing line on standard error and the first RTTM lines on standard output." width="1600" height="577" loading="lazy" decoding="async">
                 <figcaption>The container on a 17-minute test meeting: the timing line, then the RTTM. The speaker ids are cluster numbers; a product maps them to names with whatever it knows (which channel, who was enrolled, who spoke first).</figcaption>
             </figure>
 
@@ -1551,7 +1550,7 @@ bash scripts/diar/lab.sh setup                                           <span c
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

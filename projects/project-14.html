@@ -78,8 +78,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -94,7 +93,7 @@
       "inLanguage": "en",
       "dateModified": "2026-09-14",
       "keywords": [
-        "LLM &amp; RAG",
+        "LLM & RAG",
         "Python",
         "pandas",
         "PyYAML",
@@ -140,11 +139,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="../all-projects.html" aria-current="page">Projects</a></li>
-                <li><a href="../all-blogs.html">Blogs</a></li>
+                <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
+                <li><a href="../all-blogs.html">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -158,7 +157,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-projects.html" class="back-button">&larr; Back to Projects</a>
+                <a href="../all-projects.html" class="back-button">All projects</a>
                 <h1 class="page-title">CleanFrame</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -196,7 +195,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-14/Header.webp" alt="CleanFrame - messy data on the left, a recipe.yaml in the middle, clean typed data on the right" loading="lazy" decoding="async">
+                <img src="./resources/project-14/Header.webp" alt="CleanFrame - messy data on the left, a recipe.yaml in the middle, clean typed data on the right" width="1600" height="900" loading="lazy" decoding="async">
             </figure>
 
             <p>
@@ -443,7 +442,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                 No API key, no config, one command.
             </p>
             <figure class="content-figure">
-                <img src="./resources/project-14/Quality-Report.webp" alt="CleanFrame HTML report showing a quality score of 87 and twelve detected issues with severity and confidence" loading="lazy" decoding="async">
+                <img src="./resources/project-14/Quality-Report.webp" alt="CleanFrame HTML report showing a quality score of 87 and twelve detected issues with severity and confidence" width="1080" height="1160" loading="lazy" decoding="async">
             </figure>
 
             <h3>Column profiles</h3>
@@ -453,7 +452,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                 export is broken.
             </p>
             <figure class="content-figure">
-                <img src="./resources/project-14/Column-Profiles.webp" alt="CleanFrame column profile cards showing semantic types, missing rates and value distributions" loading="lazy" decoding="async">
+                <img src="./resources/project-14/Column-Profiles.webp" alt="CleanFrame column profile cards showing semantic types, missing rates and value distributions" width="1080" height="740" loading="lazy" decoding="async">
             </figure>
 
             <h2>Where the LLM Fits</h2>
@@ -616,7 +615,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
             <h2>Tech Stack</h2>
             <div class="tech-stack">
                 <div class="tech-category">
-                    <h4>Core</h4>
+                    <h3>Core</h3>
                     <div class="tech-list">
                         <span class="tech-item">Python 3.10+</span>
                         <span class="tech-item">pandas</span>
@@ -626,7 +625,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Optional Extras</h4>
+                    <h3>Optional Extras</h3>
                     <div class="tech-list">
                         <span class="tech-item">openpyxl (Excel)</span>
                         <span class="tech-item">pyarrow (Parquet)</span>
@@ -635,7 +634,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Reporting &amp; CLI</h4>
+                    <h3>Reporting &amp; CLI</h3>
                     <div class="tech-list">
                         <span class="tech-item">Jinja2</span>
                         <span class="tech-item">Standalone HTML reports</span>
@@ -644,7 +643,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Engineering</h4>
+                    <h3>Engineering</h3>
                     <div class="tech-list">
                         <span class="tech-item">hatchling</span>
                         <span class="tech-item">pytest</span>
@@ -667,7 +666,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                 <table class="content-table">
                     <thead>
                         <tr>
-                            <th></th>
+                            <th scope="col">Capability</th>
                             <th>CleanFrame</th>
                             <th>PandasAI</th>
                             <th>GX / pandera</th>
@@ -729,7 +728,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
             </div>
 
             <h2>What Shipped</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
                 <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
                     <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">~11K</h3>
                     <p style="margin-bottom: 0;">Lines of typed Python</p>
@@ -862,7 +861,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">

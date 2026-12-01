@@ -80,8 +80,7 @@
         "https://www.linkedin.com/in/praveen-kumar-inbox/",
         "https://x.com/InboxPraveen",
         "https://huggingface.co/inboxpraveen",
-        "https://pypi.org/project/thinkless/",
-        "https://pypi.org/project/cleanframe-engine/"
+        "https://pypi.org/user/inboxpraveen/"
       ]
     },
     {
@@ -96,7 +95,7 @@
       "inLanguage": "en",
       "dateModified": "2026-10-28",
       "keywords": [
-        "LLM &amp; RAG",
+        "LLM & RAG",
         "Python",
         "FastAPI",
         "SQLite FTS5",
@@ -142,11 +141,11 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">PK</a>
+            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="../all-projects.html" aria-current="page">Projects</a></li>
-                <li><a href="../all-blogs.html">Blogs</a></li>
+                <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
+                <li><a href="../all-blogs.html">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
                 <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -160,7 +159,7 @@
     <main id="main" class="page-container active">
         <div class="page-header">
             <div class="container">
-                <a href="../all-projects.html" class="back-button">← Back to Projects</a>
+                <a href="../all-projects.html" class="back-button">All projects</a>
                 <h1 class="page-title">contextsearch</h1>
                 <div class="page-meta">
                     <div class="meta-item">
@@ -240,7 +239,7 @@
             </p>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
                 <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
                     <h3 style="margin-top: 0; color: var(--accent-color);">Three strategies, one engine</h3>
                     <p>Keyword (BM25 on SQLite FTS5), semantic (any sentence-transformers model, several side by side) and hybrid, fused with reciprocal rank fusion or a weighted blend.</p>
@@ -271,45 +270,45 @@
 
             <h3>A result with its evidence</h3>
             <figure class="content-figure">
-                <img src="./resources/project-1/search-evidence.webp" alt="contextsearch results with the evidence panel open: keyword rank, cosine per model, fusion score, confidence and location" loading="lazy" decoding="async">
+                <img src="./resources/project-1/search-evidence.webp" alt="contextsearch results with the evidence panel open: keyword rank, cosine per model, fusion score, confidence and location" width="1532" height="784" loading="lazy" decoding="async">
                 <figcaption>A hybrid search with the evidence panel open. Every hit says which retrievers found it, at what rank, and why it got its confidence.</figcaption>
             </figure>
 
             <h3>Comparing strategies on a paraphrase</h3>
             <figure class="content-figure">
-                <img src="./resources/project-1/compare.webp" alt="Compare page with keyword, hybrid and reranked columns for the query how do I get my money back if the parcel is late" loading="lazy" decoding="async">
+                <img src="./resources/project-1/compare.webp" alt="Compare page with keyword, hybrid and reranked columns for the query how do I get my money back if the parcel is late" width="1532" height="784" loading="lazy" decoding="async">
                 <figcaption>"How do I get my money back if the parcel is late" shares almost no words with the refund policy. Keyword search rates it 51 percent, hybrid 74 percent, hybrid with reranking 96 percent, and the reranker pushes the unrelated documents to near zero.</figcaption>
             </figure>
 
             <h3>Results grouped by document</h3>
             <figure class="content-figure">
-                <img src="./resources/project-1/search-results.webp" alt="Search results grouped by document with page badges, matched terms, confidence labels and the ranking panel" loading="lazy" decoding="async">
+                <img src="./resources/project-1/search-results.webp" alt="Search results grouped by document with page badges, matched terms, confidence labels and the ranking panel" width="1532" height="784" loading="lazy" decoding="async">
                 <figcaption>The best passage leads each document; other matching passages are listed underneath. The right panel shows the strategy, the models, fusion, filters and how long each stage took.</figcaption>
             </figure>
 
             <h3>The page viewer</h3>
             <figure class="content-figure">
-                <img src="./resources/project-1/viewer.webp" alt="The page viewer showing page 3 of a PDF with the matched passage and query terms marked" loading="lazy" decoding="async">
+                <img src="./resources/project-1/viewer.webp" alt="The page viewer showing page 3 of a PDF with the matched passage and query terms marked" width="1532" height="784" loading="lazy" decoding="async">
                 <figcaption>Page 3 of 3 with the passage the result came from marked, query terms highlighted, and the original file one click away.</figcaption>
             </figure>
 
             <h3>Sources, documents and activity</h3>
             <figure class="content-figure">
-                <img src="./resources/project-1/sources.webp" alt="Sources page with the uploads area and a watched folder showing its last scan summary" loading="lazy" decoding="async">
+                <img src="./resources/project-1/sources.webp" alt="Sources page with the uploads area and a watched folder showing its last scan summary" width="1499" height="812" loading="lazy" decoding="async">
                 <figcaption>Watched folders with their last scan summary. "watching" means file system events are subscribed; a periodic scan runs anyway.</figcaption>
             </figure>
             <figure class="content-figure">
-                <img src="./resources/project-1/documents.webp" alt="Documents table with type, pages, passages, revision, indexed time and status" loading="lazy" decoding="async">
+                <img src="./resources/project-1/documents.webp" alt="Documents table with type, pages, passages, revision, indexed time and status" width="1532" height="784" loading="lazy" decoding="async">
                 <figcaption>Every document with its pages, passages and revision count. Clicking a row opens the details, the revision history and the reader.</figcaption>
             </figure>
             <figure class="content-figure">
-                <img src="./resources/project-1/activity.webp" alt="Activity page with embedding models, jobs, recent searches and health" loading="lazy" decoding="async">
+                <img src="./resources/project-1/activity.webp" alt="Activity page with embedding models, jobs, recent searches and health" width="1532" height="784" loading="lazy" decoding="async">
                 <figcaption>Models with their vector counts, background jobs, recent searches with latency, and health. Another embedding model can be built from here without touching the existing index.</figcaption>
             </figure>
 
             <h3>Dark theme</h3>
             <figure class="content-figure">
-                <img src="./resources/project-1/search-dark.webp" alt="The same search interface in the dark theme" loading="lazy" decoding="async">
+                <img src="./resources/project-1/search-dark.webp" alt="The same search interface in the dark theme" width="1532" height="784" loading="lazy" decoding="async">
                 <figcaption>Light and dark follow the system setting or a toggle. The UI is plain HTML, CSS and JavaScript with no build step and no external assets, so it works on an air-gapped server.</figcaption>
             </figure>
 
@@ -317,7 +316,7 @@
 
             <h3>Architecture</h3>
             <figure class="content-figure">
-                <img src="./resources/project-1/architecture.svg" alt="Architecture: FastAPI app over one Engine; the Engine owns a Searcher that reads from a SQLite store and an ingest worker that writes to it; a vector index per model, readers and chunker, and the models sit underneath" loading="lazy" decoding="async">
+                <img src="./resources/project-1/architecture.svg" alt="Architecture: FastAPI app over one Engine; the Engine owns a Searcher that reads from a SQLite store and an ingest worker that writes to it; a vector index per model, readers and chunker, and the models sit underneath" width="1200" height="640" loading="lazy" decoding="async">
                 <figcaption>One process. All writes go through the ingest worker; searches read the store and the in-memory vector matrices from a thread pool.</figcaption>
             </figure>
 
@@ -346,7 +345,7 @@
             <h2>Tech Stack</h2>
             <div class="tech-stack">
                 <div class="tech-category">
-                    <h4>Retrieval</h4>
+                    <h3>Retrieval</h3>
                     <div class="tech-list">
                         <span class="tech-item">SQLite FTS5 (BM25)</span>
                         <span class="tech-item">sentence-transformers</span>
@@ -357,7 +356,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Documents</h4>
+                    <h3>Documents</h3>
                     <div class="tech-list">
                         <span class="tech-item">pypdfium2</span>
                         <span class="tech-item">python-docx</span>
@@ -367,7 +366,7 @@
                     </div>
                 </div>
                 <div class="tech-category">
-                    <h4>Service</h4>
+                    <h3>Service</h3>
                     <div class="tech-list">
                         <span class="tech-item">FastAPI</span>
                         <span class="tech-item">uvicorn</span>
@@ -649,7 +648,7 @@ contextsearch eval examples/labels.json --strategies lexical,dense,hybrid,hybrid
                     <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
                     </a>
-                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                    <a href="https://x.com/InboxPraveen" target="_blank" rel="noopener noreferrer" aria-label="X">
                         <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
                     </a>
                     <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email">
