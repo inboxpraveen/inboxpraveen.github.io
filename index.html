@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inboxpraveen.github.io/">
     <meta property="og:image" content="https://inboxpraveen.github.io/projects/resources/project-9/Main-Page.png">
-    <meta property="og:image:alt" content="Praveen Kumar’s portfolio featuring a field note on speaker diarization">
+    <meta property="og:image:alt" content="Praveen Kumar’s portfolio with a comparison of speaker diarization results">
     <meta property="og:site_name" content="Praveen Kumar Portfolio">
     <meta property="og:locale" content="en_US">
 
@@ -26,7 +26,7 @@
     <meta name="twitter:title" content="Praveen Kumar - Principal AI Engineer &amp; Solution Architect">
     <meta name="twitter:description" content="Praveen Kumar, Principal AI Engineer in Bengaluru. Projects and notes on speech, document AI, model training and inference, with code, demos and experiment results.">
     <meta name="twitter:image" content="https://inboxpraveen.github.io/projects/resources/project-9/Main-Page.png">
-    <meta name="twitter:image:alt" content="Praveen Kumar’s portfolio featuring a field note on speaker diarization">
+    <meta name="twitter:image:alt" content="Praveen Kumar’s portfolio with a comparison of speaker diarization results">
 
     <link rel="canonical" href="https://inboxpraveen.github.io/">
     <link rel="alternate" type="application/atom+xml" title="Praveen Kumar: notes from the workbench" href="https://inboxpraveen.github.io/feed.xml">
@@ -132,27 +132,44 @@
     <main id="main" class="home-main">
         <section class="intro container" aria-labelledby="intro-name">
             <div class="intro-copy">
+                <h1 id="intro-name">Praveen Kumar</h1>
                 <p class="intro-role">Principal AI Engineer &amp; Solution Architect</p>
-                <h1 id="intro-name">Praveen <em>Kumar<span>.</span></em></h1>
-                <p class="intro-description">I build AI systems that turn speech and documents into information people can use.</p>
-                <p class="intro-location">TrellisSoft <span aria-hidden="true">/</span> Bengaluru, India</p>
+                <p class="intro-description">At TrellisSoft in Bengaluru, I build systems that transcribe meetings and help people find answers in company documents.</p>
                 <div class="intro-actions">
                     <a class="home-button" href="all-projects.html">Explore projects</a>
-                    <a class="home-button home-button--outline" href="assests/Resume.pdf">
-                        <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg> Résumé <small>PDF</small>
-                    </a>
+                    <a class="home-text-link" href="assests/Resume.pdf">Résumé (PDF)</a>
                 </div>
             </div>
-            <article class="cover-note">
-                <img class="cover-art" src="assests/speech-study.webp" alt="" width="1050" height="700" fetchpriority="high">
-                <div class="cover-category"><span class="signal-mark" aria-hidden="true"></span> Speech intelligence</div>
-                <div class="cover-caption">
-                    <div>
-                        <p class="mono-label">Featured field note</p>
-                        <h2><a href="blogs/blog-5.html">Who spoke when?</a></h2>
-                    </div>
-                    <svg class="icon cover-book" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 4.5c3.2-.8 6.1-.3 9 1.6 2.9-1.9 5.8-2.4 9-1.6v14.2c-3.3-.8-6.1-.3-9 1.5-2.9-1.8-5.7-2.3-9-1.5zM12 6.1v14.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                </div>
+            <article class="experiment" aria-labelledby="experiment-heading">
+                <h2 id="experiment-heading">Who spoke when?</h2>
+                <p>Diarization error on 16 held-out AMI meetings, with speech boundaries supplied.</p>
+                <fieldset class="scoring">
+                    <legend>Scoring convention</legend>
+                    <input id="score-kaldi" type="radio" name="scoring" checked>
+                    <label for="score-kaldi">Kaldi</label>
+                    <input id="score-full" type="radio" name="scoring">
+                    <label for="score-full">Full</label>
+                    <ul class="score-plot" aria-label="Diarization error rate on a zero to 30 percent scale. Lower is better.">
+                        <li style="--kaldi: 9.82; --full: 25.06">
+                            <span>Stock back-end</span>
+                            <span class="score-track" aria-hidden="true"></span>
+                            <span class="kaldi-score">9.82%</span><span class="full-score">25.06%</span>
+                        </li>
+                        <li style="--kaldi: 11.31; --full: 25.53">
+                            <span>Trained back-end</span>
+                            <span class="score-track" aria-hidden="true"></span>
+                            <span class="kaldi-score">11.31%</span><span class="full-score">25.53%</span>
+                        </li>
+                        <li style="--kaldi: 3.17; --full: 20.97">
+                            <span>Trained + VBx</span>
+                            <span class="score-track" aria-hidden="true"></span>
+                            <span class="kaldi-score">3.17%</span><span class="full-score">20.97%</span>
+                        </li>
+                    </ul>
+                    <div class="score-axis" aria-hidden="true"><span>0%</span><span>30%</span></div>
+                    <p class="score-caption"><span class="kaldi-score">Excludes overlapping speech and allows 0.25 seconds at turn boundaries.</span><span class="full-score">Includes overlapping speech and scores turn boundaries without a tolerance.</span></p>
+                </fieldset>
+                <a class="home-text-link" href="blogs/blog-5.html">Read the experiment</a>
             </article>
         </section>
 
@@ -161,22 +178,22 @@
                 <h2 id="work-heading">Selected work</h2>
                 <a class="home-text-link" href="all-projects.html">All projects</a>
             </div>
-            <div class="work-grid" data-reveal-group>
+            <div class="work-grid">
                 <article class="work-tile">
-                    <div class="work-image work-image--data"><img src="projects/resources/project-14/Quality-Report.webp" alt="Data quality report from a CleanFrame recipe" width="1080" height="1160" loading="lazy"></div>
-                    <p class="mono-label">Data engineering</p>
+                    <div class="work-image"><img src="projects/resources/project-14/Quality-Report.webp" alt="Data quality report from a CleanFrame recipe" width="1080" height="1160" loading="lazy"></div>
+                    <p class="work-topic">Data engineering</p>
                     <h3><a href="projects/project-14.html">CleanFrame</a></h3>
                     <p>Turn a messy spreadsheet into a reusable cleaning recipe that runs offline in pandas.</p>
                 </article>
                 <article class="work-tile">
-                    <div class="work-image work-image--speech"><img src="projects/resources/project-8/Meeting-Outcomes.webp" alt="Meeting decisions and action items in MoM AI" width="1600" height="876" loading="lazy"></div>
-                    <p class="mono-label">Speech AI</p>
+                    <div class="work-image"><img src="projects/resources/project-8/Meeting-Outcomes.webp" alt="Meeting decisions and action items in MoM AI" width="1600" height="876" loading="lazy"></div>
+                    <p class="work-topic">Speech AI</p>
                     <h3><a href="projects/project-8.html">MoM AI</a></h3>
                     <p>Go from a meeting recording to a transcript, a set of decisions and a list of action items.</p>
                 </article>
                 <article class="work-tile">
-                    <div class="work-image work-image--python"><img src="projects/resources/project-13/Interactive-Lab-Example.webp" alt="An interactive Python lesson showing code alongside its memory state" width="1600" height="860" loading="lazy"></div>
-                    <p class="mono-label">Interactive learning</p>
+                    <div class="work-image"><img src="projects/resources/project-13/Interactive-Lab-Example.webp" alt="An interactive Python lesson showing code alongside its memory state" width="1600" height="860" loading="lazy"></div>
+                    <p class="work-topic">Interactive learning</p>
                     <h3><a href="projects/project-13.html">Py Internals</a></h3>
                     <p>Step through Python one line at a time and see what happens on the stack and the heap.</p>
                 </article>
@@ -185,10 +202,10 @@
 
         <section id="writing" class="home-section container" aria-labelledby="writing-heading">
             <div class="home-section-head">
-                <h2 id="writing-heading">From the workbench</h2>
+                <h2 id="writing-heading">Writing</h2>
                 <a class="home-text-link" href="all-blogs.html">All writing</a>
             </div>
-            <div class="notes-list" data-reveal-group>
+            <div class="notes-list">
                 <article class="note-row">
                     <time datetime="2026-10-18">18 Oct 2026</time>
                     <div><h3><a href="blogs/blog-8.html">Which model should we use?</a></h3>
@@ -211,20 +228,19 @@
         </section>
 
         <section id="short-version" class="home-section container" aria-labelledby="about-heading">
-            <div class="home-about" data-reveal>
+            <div class="home-about">
                 <div>
-                    <p class="mono-label">About me</p>
-                    <h2 id="about-heading">Beyond the model</h2>
+                    <h2 id="about-heading">How I work</h2>
                 </div>
                 <div>
-                    <p>At TrellisSoft, I work on the parts of AI systems that people depend on every day, from retrying a failed job to making a transcript easy to correct. I also maintain <a href="https://inboxpraveen.github.io/ThinkLess/">ThinkLess</a> for routing routine agent decisions and <a href="https://inboxpraveen.github.io/Cleanframe/">CleanFrame</a> for repeatable data cleaning.</p>
+                    <p>A meeting transcript has to be easy to correct. A failed job has to be safe to retry. Those details take up much of my engineering time. I also maintain <a href="https://inboxpraveen.github.io/ThinkLess/">ThinkLess</a> for routing routine agent decisions and <a href="https://inboxpraveen.github.io/Cleanframe/">CleanFrame</a> for repeatable data cleaning.</p>
                     <a class="home-text-link" href="about.html">Experience and toolkit</a>
                 </div>
             </div>
         </section>
         <section id="contact" class="home-section container" aria-labelledby="contact-heading">
             <div class="home-contact">
-                <div><p class="mono-label">Contact</p><h2 id="contact-heading">Get in touch<span>.</span></h2></div>
+                <h2 id="contact-heading">Contact</h2>
                 <div>
                     <a class="email-link" href="mailto:inboxpraveen.17@gmail.com">inboxpraveen.17@gmail.com</a>
                     <div class="profile-links-text" aria-label="Public profiles">

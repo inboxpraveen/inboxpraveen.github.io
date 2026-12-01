@@ -237,21 +237,21 @@
             </ul>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Identify a clip</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Identify a clip</h3>
                     <p>Three seconds is usually enough, including noisy phone recordings and video files. The result says which track and at what position.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Find every occurrence</h3>
+                <div class="detail-item">
+                    <h3>Find every occurrence</h3>
                     <p>Index short patterns, search with a long recording, and get each occurrence with start and end times in both the track and the query.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Scores you can act on</h3>
+                <div class="detail-item">
+                    <h3>Scores you can act on</h3>
                     <p>Confidence, aligned hashes and peak ratio for every match, a strong / likely / weak label, and thresholds you can set per request, per server or in the UI.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Flat memory</h3>
+                <div class="detail-item">
+                    <h3>Flat memory</h3>
                     <p>Audio is decoded and fingerprinted as a stream. A 30-minute file fingerprints in about three seconds with under 40 MB of memory growth.</p>
                 </div>
             </div>
@@ -583,14 +583,13 @@ docker run -p 5000:5000 -v audiofp-data:/data -e AUDIOFP_API_KEY=s3cret audiofp<
             </p>
 
             <div class="resources">
-                <h3>Resources &amp; Links</h3>
+                <h3>Resources</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/Audio-Fingerprint" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
                     <a href="https://github.com/inboxpraveen/Audio-Fingerprint/blob/main/docs/ARCHITECTURE.md" class="demo-button" target="_blank" rel="noopener noreferrer">Architecture doc</a>
                 </div>
 
-                <h4>Tags:</h4>
-                <div class="tag-row" style="--domain: var(--d-speech);">
+                <div class="tag-row">
                     <span class="domain-pill">Speech &amp; Audio</span>
                     <span class="stack-tag">Python</span>
                     <span class="stack-tag">NumPy</span>
@@ -608,7 +607,7 @@ docker run -p 5000:5000 -v audiofp-data:/data -e AUDIOFP_API_KEY=s3cret audiofp<
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

@@ -244,29 +244,29 @@
             </p>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Similarity Recommendations</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Similarity Recommendations</h3>
                     <p>Cosine similarity over 35 standardized attributes returns the top N most similar players, filtered by position group and age gap.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Player Search</h3>
+                <div class="detail-item">
+                    <h3>Player Search</h3>
                     <p>Search with filters for name, position, overall rating, nationality, league, and team. Autocomplete for player name lookups.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Multi-Player Comparison</h3>
+                <div class="detail-item">
+                    <h3>Multi-Player Comparison</h3>
                     <p>Compare 2 to 4 players at once with a radar chart overlay, useful for scouting alternatives.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Men's and Women's Players</h3>
+                <div class="detail-item">
+                    <h3>Men's and Women's Players</h3>
                     <p>Separate models for the two player pools, each standardized on its own data. Switch between them with a single toggle.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">JSON API</h3>
+                <div class="detail-item">
+                    <h3>JSON API</h3>
                     <p>Every screen is backed by an endpoint: recommend, search, compare, player details, top players, autocomplete, stats and health.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Easy to Deploy</h3>
+                <div class="detail-item">
+                    <h3>Easy to Deploy</h3>
                     <p>A Dockerfile that trains during the build and serves with gunicorn, plus a light and dark UI that works on phones.</p>
                 </div>
             </div>
@@ -507,23 +507,22 @@ ranked = <span class="keyword">self</span>._top_n(scores, mask, n_recommendation
             </p>
 
             <div class="resources">
-                <h3 style="margin-top: 0;">Project Links</h3>
+                <h3>Project Links</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-                    <a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/PROJECT_SUMMARY.md" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);" target="_blank" rel="noopener noreferrer">Technical Reference</a>
-                    <a href="https://github.com/sponsors/inboxpraveen" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);" target="_blank" rel="noopener noreferrer">Sponsor</a>
+                    <a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/PROJECT_SUMMARY.md" class="demo-button" target="_blank" rel="noopener noreferrer">Technical Reference</a>
+                    <a href="https://github.com/sponsors/inboxpraveen" class="demo-button" target="_blank" rel="noopener noreferrer">Sponsor</a>
                 </div>
 
                 <h4>Technical Resources:</h4>
                 <ul>
-                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/INSTALL.md" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">Installation: Conda, venv, Docker</a></li>
-                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/training/README.md" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">Training guide</a></li>
-                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/SECURITY.md" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">Security policy</a></li>
-                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/CHANGELOG.md" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/INSTALL.md" target="_blank" rel="noopener noreferrer">Installation: Conda, venv, Docker</a></li>
+                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/training/README.md" target="_blank" rel="noopener noreferrer">Training guide</a></li>
+                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a></li>
+                    <li><a href="https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
                 </ul>
 
-                <h4>Tags:</h4>
-                <div class="tag-row" style="--domain: var(--d-ml);">
+                <div class="tag-row">
                     <span class="domain-pill">Classic ML</span>
                     <span class="stack-tag">Python</span>
                     <span class="stack-tag">Flask</span>
@@ -541,7 +540,7 @@ ranked = <span class="keyword">self</span>._top_n(scores, mask, n_recommendation
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

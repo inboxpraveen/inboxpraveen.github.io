@@ -6,7 +6,7 @@
     <title>Skin Cancer Detection - Deep Learning for Dermatology | Praveen Kumar</title>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="A production-grade deep learning system for automated skin lesion classification using the HAM10000 dataset. Features custom CNN and ResNet architectures, real-time camera inference, and a REST API for detecting seven types of skin lesions.">
+    <meta name="description" content="An educational comparison of CNN and ResNet models for classifying seven HAM10000 skin lesion image categories, with a Flask API and camera demo.">
     <meta name="keywords" content="Skin Cancer Detection, Deep Learning, HAM10000, CNN, ResNet, TensorFlow, Keras, Medical AI, Computer Vision, Image Classification, Dermatology AI, Python">
     <meta name="author" content="Praveen Kumar">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -85,7 +85,7 @@
       "@type": "SoftwareSourceCode",
       "@id": "https://inboxpraveen.github.io/projects/project-12.html#code",
       "name": "Skin Cancer Detection",
-      "description": "A production-grade deep learning system for automated skin lesion classification using the HAM10000 dataset. Features custom CNN and ResNet architectures, real-time camera inference, and a REST API for detecting seven types of skin lesions.",
+      "description": "An educational comparison of CNN and ResNet models for classifying seven HAM10000 skin lesion image categories, with a Flask API and camera demo.",
       "url": "https://inboxpraveen.github.io/projects/project-12.html",
       "author": {
         "@id": "https://inboxpraveen.github.io/#person"
@@ -186,11 +186,9 @@
         <div class="content-section">
             <h2>Project Overview</h2>
             <p>
-                This is a production-grade deep learning system for automated skin lesion classification. It uses 
-                the HAM10000 dataset to train custom CNN and ResNet architectures that classify dermoscopic images 
-                into seven types of skin lesions. The system covers the full ML lifecycle: data loading and 
-                augmentation, model training with checkpointing, comprehensive evaluation, single-image and batch 
-                inference, a real-time camera service, and a REST API.
+                I trained a CNN and a ResNet to classify dermoscopic images into the seven HAM10000
+                categories. The project includes training checkpoints, a shared evaluation script, batch
+                inference and a camera demo served through Flask.
             </p>
 
             <figure class="content-figure">
@@ -198,16 +196,14 @@
             </figure>
 
             <p>
-                The project follows a modular design where each component has a single, well-defined responsibility. 
-                All hyperparameters are centralized in a single config file, training runs are logged with timestamps 
-                and configurations, and the system includes proper error handling and resource management throughout.
+                Both models read the same configuration file. Each training run records that configuration
+                and a timestamp so I can compare it with later runs.
             </p>
 
             <h2>Why I Built This</h2>
             <p>
-                Skin cancer is one of the most common cancers worldwide, and early detection dramatically improves 
-                treatment outcomes. I wanted to build a complete, end-to-end deep learning system that goes beyond 
-                a notebook experiment - something that could actually be deployed as a tool for preliminary screening.
+                I wanted to learn how much the architecture changes classification accuracy when the
+                training data and evaluation set stay the same.
             </p>
             <p>
                 This project also gave me a reason to implement custom CNN architectures from scratch, work with 
@@ -238,29 +234,29 @@
             </figure>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Custom CNN Architecture</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Custom CNN Architecture</h3>
                     <p>Sequential CNN with ~1.2M parameters. Uses 1x1 and kernel-sized convolutions instead of dense layers, progressive filter growth (32→256), and batch normalization throughout.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Custom ResNet</h3>
+                <div class="detail-item">
+                    <h3>Custom ResNet</h3>
                     <p>Residual network with ~2.5M parameters, skip connections via concatenation, L2 regularization, flexible input sizes, and transition layers with 1x1 convolutions.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Cyclic Learning Rate</h3>
+                <div class="detail-item">
+                    <h3>Cyclic Learning Rate</h3>
                     <p>Custom Keras callback implementing cyclic LR policy with triangular, triangular2, and exp_range modes to help escape local minima and speed up convergence.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Data Pipeline</h3>
+                <div class="detail-item">
+                    <h3>Data Pipeline</h3>
                     <p>Complete data loading with CSV metadata handling, train/val/test splitting, per-channel normalization using training statistics, and real-time augmentation via ImageDataGenerator.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Real-Time Camera Service</h3>
+                <div class="detail-item">
+                    <h3>Real-Time Camera Service</h3>
                     <p>Webcam-based live detection at ~5-10 FPS with visual overlays showing class name, confidence, and top-3 predictions. Supports screenshot capture and keyboard controls.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">REST API</h3>
+                <div class="detail-item">
+                    <h3>REST API</h3>
                     <p>Flask-based API with health check, file upload, and base64 image endpoints. CORS enabled, JSON responses, and support for multiple image formats.</p>
                 </div>
             </div>
@@ -511,22 +507,22 @@ print(<span class="keyword">f</span><span class="string">"Confidence: {result['c
                 (90×120).
             </p>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">~75%</h3>
-                    <p style="margin-bottom: 0;">Sequential CNN Accuracy</p>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>~75%</h3>
+                    <p>Sequential CNN Accuracy</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">~71%</h3>
-                    <p style="margin-bottom: 0;">Custom ResNet Accuracy</p>
+                <div class="detail-item">
+                    <h3>~71%</h3>
+                    <p>Custom ResNet Accuracy</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">7</h3>
-                    <p style="margin-bottom: 0;">Lesion Classes</p>
+                <div class="detail-item">
+                    <h3>7</h3>
+                    <p>Lesion Classes</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">10K+</h3>
-                    <p style="margin-bottom: 0;">Training Images</p>
+                <div class="detail-item">
+                    <h3>10K+</h3>
+                    <p>Training Images</p>
                 </div>
             </div>
 
@@ -538,74 +534,74 @@ print(<span class="keyword">f</span><span class="string">"Confidence: {result['c
 
             <h3>Model Comparison</h3>
             <div class="table-container">
-                <table style="width: 100%; border-collapse: collapse; background: var(--secondary-bg); border-radius: 10px; overflow: hidden;">
+                <table class="content-table">
                     <thead>
-                        <tr style="background: rgba(0, 212, 255, 0.1);">
-                            <th style="padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color);">Model</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Parameters</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Accuracy</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Optimizer</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Training Time</th>
+                        <tr>
+                            <th>Model</th>
+                            <th>Parameters</th>
+                            <th>Accuracy</th>
+                            <th>Optimizer</th>
+                            <th>Training Time</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Sequential CNN</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">~1.2M</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">~75%</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Adam (lr=0.001)</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">30-40 min</td>
+                            <td>Sequential CNN</td>
+                            <td>~1.2M</td>
+                            <td>~75%</td>
+                            <td>Adam (lr=0.001)</td>
+                            <td>30-40 min</td>
                         </tr>
                         <tr>
-                            <td style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Custom ResNet</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">~2.5M</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">~71%</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">SGD + Cyclic LR</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">25-35 min</td>
+                            <td>Custom ResNet</td>
+                            <td>~2.5M</td>
+                            <td>~71%</td>
+                            <td>SGD + Cyclic LR</td>
+                            <td>25-35 min</td>
                         </tr>
                         <tr>
-                            <td style="padding: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">EfficientNetB0 (extensible)</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">~5.3M</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">85-88%</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">Adam (2-stage)</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color); color: var(--text-secondary);">45-60 min</td>
+                            <td>EfficientNetB0 (extensible)</td>
+                            <td>~5.3M</td>
+                            <td>85-88%</td>
+                            <td>Adam (2-stage)</td>
+                            <td>45-60 min</td>
                         </tr>
                         <tr>
-                            <td style="padding: 1rem; color: var(--text-secondary);">Ensemble (extensible)</td>
-                            <td style="padding: 1rem; text-align: center; color: var(--text-secondary);">~15M+</td>
-                            <td style="padding: 1rem; text-align: center; color: var(--text-secondary);">90-93%</td>
-                            <td style="padding: 1rem; text-align: center; color: var(--text-secondary);">Mixed</td>
-                            <td style="padding: 1rem; text-align: center; color: var(--text-secondary);">2-3 hours</td>
+                            <td>Ensemble (extensible)</td>
+                            <td>~15M+</td>
+                            <td>90-93%</td>
+                            <td>Mixed</td>
+                            <td>2-3 hours</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
             <h2>Deployment Options</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Camera Service</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Camera Service</h3>
                     <p>Real-time webcam inference with visual overlays. Runs at ~5-10 FPS, shows top-3 predictions, supports screenshot saving and keyboard controls.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>python src/camera_service.py \
+                    <div class="code-block">
+                        <pre><code>python src/camera_service.py \
   --model models/sequential_best.h5 \
   --mode camera</code></pre>
                     </div>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">REST API</h3>
+                <div class="detail-item">
+                    <h3>REST API</h3>
                     <p>Flask API with <code>/predict</code> and <code>/predict_base64</code> endpoints. CORS enabled, JSON responses, supports multiple image formats.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>python src/camera_service.py \
+                    <div class="code-block">
+                        <pre><code>python src/camera_service.py \
   --model models/sequential_best.h5 \
   --mode api --port 5000</code></pre>
                     </div>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Batch Processing</h3>
+                <div class="detail-item">
+                    <h3>Batch Processing</h3>
                     <p>Process large datasets offline using the <code>SkinCancerPredictor</code> class. Supports single image, batch prediction, and top-K results.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>predictor = SkinCancerPredictor(
+                    <div class="code-block">
+                        <pre><code>predictor = SkinCancerPredictor(
     'models/sequential_best.h5')
 results = predictor.predict_batch(
     image_list)</code></pre>
@@ -640,10 +636,8 @@ results = predictor.predict_batch(
 
             <p>
                 <strong>Modular architecture for extensibility</strong><br>
-                The system is explicitly designed to make it easy to plug in transfer learning models 
-                (EfficientNet, Vision Transformers, DenseNet) for significantly higher accuracy. The baseline 
-                models are educational starting points; the architecture supports production-grade models with 
-                minimal changes.
+                The same pipeline can evaluate EfficientNet, Vision Transformers or DenseNet against
+                these two baselines.
             </p>
 
             <h2>My Contribution</h2>
@@ -702,22 +696,9 @@ results = predictor.predict_batch(
                 <li>Implement ensemble methods combining multiple architectures for production use</li>
             </ul>
 
-            <h2>Closing Note</h2>
-            <p>
-                I built this project as a learning exercise and a practical
-                demonstration of medical image classification. The baseline models are intentionally simple 
-                - they are meant as starting points that clearly show how custom architectures work, with a 
-                modular design that makes it straightforward to swap in more powerful models.
-            </p>
-            <p>
-                If you are interested in medical AI, deep learning architectures, or building end-to-end ML 
-                systems with proper evaluation and deployment, this case study covers the full pipeline from raw
-                data to a running API.
-            </p>
-
             <div class="resources">
                 <h3>Tools and technologies</h3>
-                <div class="tag-row" style="--domain: var(--d-vision);">
+                <div class="tag-row">
                     <span class="domain-pill">Computer Vision</span>
                     <span class="stack-tag">TensorFlow</span>
                     <span class="stack-tag">Keras</span>
@@ -734,7 +715,7 @@ results = predictor.predict_batch(
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

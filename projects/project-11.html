@@ -267,29 +267,29 @@ Loss = mean((Input - Output)²)  →  minimize reconstruction error</code></pre>
             </p>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Linear (PCA-style) Autoencoder</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Linear (PCA-style) Autoencoder</h3>
                     <p>One dense layer down, one back up, no activations, 199,712 parameters. Learns a PCA-like subspace and trains in about 2 min on a laptop CPU.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Convolutional Autoencoder</h3>
+                <div class="detail-item">
+                    <h3>Convolutional Autoencoder</h3>
                     <p>Four Conv2D + MaxPool blocks down to a 32-number code and four transposed convolutions back up. 843,171 parameters, lower error than the linear model at the same code size.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Denoising Autoencoder</h3>
+                <div class="detail-item">
+                    <h3>Denoising Autoencoder</h3>
                     <p>The same network with a 512-number code, trained on images with fresh Gaussian noise every epoch and the clean image as target.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Image Retrieval</h3>
+                <div class="detail-item">
+                    <h3>Image Retrieval</h3>
                     <p>Encode every image once, fit k-nearest neighbours on the codes, and return the closest images and their distances for any query.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Image Morphing</h3>
+                <div class="detail-item">
+                    <h3>Image Morphing</h3>
                     <p>Blend the codes of two images step by step and decode each step to get a transition between them.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">LFW or Your Own Images</h3>
+                <div class="detail-item">
+                    <h3>LFW or Your Own Images</h3>
                     <p>Five modes behind one command line tool. Trains on all 13,233 LFW faces by default, or on any folder of images with <code>--data-dir</code>.</p>
                 </div>
             </div>
@@ -458,22 +458,22 @@ morphed = interpolate_images(
             </div>
 
             <h2>Results</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">96×</h3>
-                    <p style="margin-bottom: 0;">Compression (3,072 → 32)</p>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>96×</h3>
+                    <p>Compression (3,072 → 32)</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">8%</h3>
-                    <p style="margin-bottom: 0;">Lower error, CNN vs linear</p>
+                <div class="detail-item">
+                    <h3>8%</h3>
+                    <p>Lower error, CNN vs linear</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">54%</h3>
-                    <p style="margin-bottom: 0;">Less noise after denoising</p>
+                <div class="detail-item">
+                    <h3>54%</h3>
+                    <p>Less noise after denoising</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color); text-align: center;">
-                    <h3 style="margin-top: 0; color: var(--accent-color); font-size: 2rem;">13,233</h3>
-                    <p style="margin-bottom: 0;">LFW faces</p>
+                <div class="detail-item">
+                    <h3>13,233</h3>
+                    <p>LFW faces</p>
                 </div>
             </div>
 
@@ -483,37 +483,37 @@ morphed = interpolate_images(
                 (Intel Core i7-14650HX, TensorFlow 2.21). MSE is on the held-out faces with pixels in [-0.5, 0.5].
             </p>
             <div class="table-container">
-                <table style="width: 100%; border-collapse: collapse; background: var(--secondary-bg); border-radius: 10px; overflow: hidden;">
+                <table class="content-table">
                     <thead>
-                        <tr style="background: rgba(0, 212, 255, 0.1);">
-                            <th style="padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color);">Model</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Code Size</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Parameters</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Test MSE</th>
-                            <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">Training Time (CPU)</th>
+                        <tr>
+                            <th>Model</th>
+                            <th>Code Size</th>
+                            <th>Parameters</th>
+                            <th>Test MSE</th>
+                            <th>Training Time (CPU)</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Linear (PCA)</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">32</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">199,712</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">0.0081</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">2 min</td>
+                            <td>Linear (PCA)</td>
+                            <td>32</td>
+                            <td>199,712</td>
+                            <td>0.0081</td>
+                            <td>2 min</td>
                         </tr>
                         <tr>
-                            <td style="padding: 1rem; border-bottom: 1px solid var(--border-color);">Convolutional</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">32</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">843,171</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">0.0074</td>
-                            <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border-color);">7 min</td>
+                            <td>Convolutional</td>
+                            <td>32</td>
+                            <td>843,171</td>
+                            <td>0.0074</td>
+                            <td>7 min</td>
                         </tr>
                         <tr>
-                            <td style="padding: 1rem;">Denoising (σ = 0.1)</td>
-                            <td style="padding: 1rem; text-align: center;">512</td>
-                            <td style="padding: 1rem; text-align: center;">1,826,691</td>
-                            <td style="padding: 1rem; text-align: center;">0.0046 (noisy input 0.0100)</td>
-                            <td style="padding: 1rem; text-align: center;">7 min</td>
+                            <td>Denoising (σ = 0.1)</td>
+                            <td>512</td>
+                            <td>1,826,691</td>
+                            <td>0.0046 (noisy input 0.0100)</td>
+                            <td>7 min</td>
                         </tr>
                     </tbody>
                 </table>
@@ -535,55 +535,55 @@ morphed = interpolate_images(
             </figure>
 
             <h2>Usage</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Setup and Demo</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Setup and Demo</h3>
                     <p>Create the Conda environment and run the one minute demo, which trains the linear model and saves a reconstruction.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>conda env create -f environment.yml
+                    <div class="code-block">
+                        <pre><code>conda env create -f environment.yml
 conda activate autoencoders
 python example_usage.py</code></pre>
                     </div>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Linear Mode</h3>
+                <div class="detail-item">
+                    <h3>Linear Mode</h3>
                     <p>Fast baseline. The quickest way to see an autoencoder train.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>python main.py --mode pca \
+                    <div class="code-block">
+                        <pre><code>python main.py --mode pca \
   --epochs 15 --code-size 32</code></pre>
                     </div>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Convolutional Mode</h3>
+                <div class="detail-item">
+                    <h3>Convolutional Mode</h3>
                     <p>Best reconstruction at 32 numbers. Saves the encoder, decoder and settings for later modes.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>python main.py --mode convolutional \
+                    <div class="code-block">
+                        <pre><code>python main.py --mode convolutional \
   --epochs 25 --code-size 32</code></pre>
                     </div>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Denoising Mode</h3>
+                <div class="detail-item">
+                    <h3>Denoising Mode</h3>
                     <p>Trains on noisy inputs with clean targets and a larger code.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>python main.py --mode denoising \
+                    <div class="code-block">
+                        <pre><code>python main.py --mode denoising \
   --code-size 512 --noise-sigma 0.1</code></pre>
                     </div>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Retrieval and Morphing</h3>
+                <div class="detail-item">
+                    <h3>Retrieval and Morphing</h3>
                     <p>Use a trained model. Its code and image size are read from <code>model_config.json</code>.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>python main.py --mode retrieval \
+                    <div class="code-block">
+                        <pre><code>python main.py --mode retrieval \
   --model-path saved_models
 python main.py --mode morphing \
   --model-path saved_models</code></pre>
                     </div>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Your Own Images</h3>
+                <div class="detail-item">
+                    <h3>Your Own Images</h3>
                     <p>Any folder of jpg, png, bmp, gif or webp files, subfolders included.</p>
-                    <div class="code-block" style="margin-top: 1rem;">
-                        <pre style="font-size: 0.8rem;"><code>python main.py --mode convolutional \
+                    <div class="code-block">
+                        <pre><code>python main.py --mode convolutional \
   --data-dir path/to/images</code></pre>
                     </div>
                 </div>
@@ -718,16 +718,15 @@ python main.py --mode morphing \
             </p>
 
             <div class="resources">
-                <h3>Resources &amp; Links</h3>
+                <h3>Resources</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/Autoencoders-Decoders-using-Keras" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-                    <a href="https://github.com/inboxpraveen/Autoencoders-Decoders-using-Keras/blob/master/docs/usage.md" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);" target="_blank" rel="noopener noreferrer">Usage Guide</a>
-                    <a href="https://github.com/inboxpraveen/Autoencoders-Decoders-using-Keras/blob/master/docs/architecture.md" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);" target="_blank" rel="noopener noreferrer">Architecture Guide</a>
-                    <a href="https://github.com/sponsors/inboxpraveen" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);" target="_blank" rel="noopener noreferrer">Sponsor</a>
+                    <a href="https://github.com/inboxpraveen/Autoencoders-Decoders-using-Keras/blob/master/docs/usage.md" class="demo-button" target="_blank" rel="noopener noreferrer">Usage Guide</a>
+                    <a href="https://github.com/inboxpraveen/Autoencoders-Decoders-using-Keras/blob/master/docs/architecture.md" class="demo-button" target="_blank" rel="noopener noreferrer">Architecture Guide</a>
+                    <a href="https://github.com/sponsors/inboxpraveen" class="demo-button" target="_blank" rel="noopener noreferrer">Sponsor</a>
                 </div>
 
-                <h4>Tags:</h4>
-                <div class="tag-row" style="--domain: var(--d-vision);">
+                <div class="tag-row">
                     <span class="domain-pill">Computer Vision</span>
                     <span class="stack-tag">TensorFlow</span>
                     <span class="stack-tag">Keras</span>
@@ -744,7 +743,7 @@ python main.py --mode morphing \
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

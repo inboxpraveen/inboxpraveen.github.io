@@ -239,29 +239,29 @@
             </p>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Three strategies, one engine</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Three strategies, one engine</h3>
                     <p>Keyword (BM25 on SQLite FTS5), semantic (any sentence-transformers model, several side by side) and hybrid, fused with reciprocal rank fusion or a weighted blend.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Evidence on every result</h3>
+                <div class="detail-item">
+                    <h3>Evidence on every result</h3>
                     <p>Retriever ranks, matched and covered query terms, cosine per model, reranker score, a confidence label, the page and character span, stage timings and a request id.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Watched folders with revisions</h3>
+                <div class="detail-item">
+                    <h3>Watched folders with revisions</h3>
                     <p>New files are indexed within seconds, edited files get a new revision, deleted files leave the index. A periodic rescan covers network shares where events never arrive.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Cross-encoder reranking</h3>
+                <div class="detail-item">
+                    <h3>Cross-encoder reranking</h3>
                     <p>A toggle in the UI and a flag in the API. The reranker reads query and passage together and its probability becomes the confidence, which is what pushes unrelated hits to zero.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Compare and measure</h3>
+                <div class="detail-item">
+                    <h3>Compare and measure</h3>
                     <p>The Compare page runs one query under up to four configurations side by side, and <code>contextsearch eval</code> scores strategies on your own labelled queries with recall, MRR, nDCG and latency.</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Built to be operated</h3>
+                <div class="detail-item">
+                    <h3>Built to be operated</h3>
                     <p>One process, one SQLite file. REST API with OpenAPI docs, API key auth, JSON errors with request ids, jobs with progress, Prometheus metrics, JSON logs, a CLI with <code>doctor</code>, a Dockerfile and CI on Linux and Windows.</p>
                 </div>
             </div>
@@ -615,13 +615,13 @@ contextsearch eval examples/labels.json --strategies lexical,dense,hybrid,hybrid
             </p>
 
             <div class="resources">
-                <h3 style="margin-top: 0;">Project Links</h3>
+                <h3>Project Links</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/context-search-engine" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-                    <a href="https://github.com/inboxpraveen/context-search-engine/tree/main/docs" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);" target="_blank" rel="noopener noreferrer">Documentation</a>
-                    <a href="mailto:inboxpraveen.17@gmail.com" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);">Contact Author</a>
+                    <a href="https://github.com/inboxpraveen/context-search-engine/tree/main/docs" class="demo-button" target="_blank" rel="noopener noreferrer">Documentation</a>
+                    <a href="mailto:inboxpraveen.17@gmail.com" class="demo-button">Contact Author</a>
                 </div>
-                <div class="tag-row" style="--domain: var(--d-llm);">
+                <div class="tag-row">
                     <span class="domain-pill">LLM &amp; RAG</span>
                     <span class="stack-tag">Python</span>
                     <span class="stack-tag">FastAPI</span>
@@ -639,7 +639,7 @@ contextsearch eval examples/labels.json --strategies lexical,dense,hybrid,hybrid
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

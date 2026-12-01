@@ -227,7 +227,7 @@
             <div class="container">
                 <div class="hero-content">
                     <h1>Projects</h1>
-                    <p class="hero-subtitle">Tools I maintain, experiments I share and systems I build at work. Each case study opens up the architecture and the decisions behind it.</p>
+                    <p class="hero-subtitle">My open-source tools and case studies from work, including transcription, document search and model serving.</p>
                 </div>
             </div>
         </section>
@@ -236,7 +236,7 @@
         <section id="projects" class="archive-collection">
             <div class="container" data-filter-root>
 
-                <h2 class="collection-heading">Project directory</h2>
+                <h2 class="sr-only">Project directory</h2>
                 <div class="filter-bar">
                     <label class="filter-search" for="projectSearch">
                         <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -248,24 +248,23 @@
                     <span class="filter-count" data-filter-count role="status" aria-atomic="true">16 projects</span>
                     <div class="filter-chips" role="group" aria-label="Filter projects by domain">
                         <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-                        <button class="filter-chip" type="button" data-filter="llm-rag" aria-pressed="false" style="--domain: var(--d-llm);"><span class="dot" aria-hidden="true"></span>LLM &amp; RAG</button>
-                        <button class="filter-chip" type="button" data-filter="document-ai" aria-pressed="false" style="--domain: var(--d-docai);"><span class="dot" aria-hidden="true"></span>Document AI</button>
-                        <button class="filter-chip" type="button" data-filter="speech-audio" aria-pressed="false" style="--domain: var(--d-speech);"><span class="dot" aria-hidden="true"></span>Speech &amp; Audio</button>
-                        <button class="filter-chip" type="button" data-filter="computer-vision" aria-pressed="false" style="--domain: var(--d-vision);"><span class="dot" aria-hidden="true"></span>Computer Vision</button>
-                        <button class="filter-chip" type="button" data-filter="classic-ml" aria-pressed="false" style="--domain: var(--d-ml);"><span class="dot" aria-hidden="true"></span>Classic ML</button>
-                        <button class="filter-chip" type="button" data-filter="learning-resource" aria-pressed="false" style="--domain: var(--d-learn);"><span class="dot" aria-hidden="true"></span>Learning Resource</button>
-                        <button class="filter-chip" type="button" data-filter="apps-tools" aria-pressed="false" style="--domain: var(--d-apps);"><span class="dot" aria-hidden="true"></span>Apps &amp; Tools</button>
+                        <button class="filter-chip" type="button" data-filter="llm-rag" aria-pressed="false">LLM &amp; RAG</button>
+                        <button class="filter-chip" type="button" data-filter="document-ai" aria-pressed="false">Document AI</button>
+                        <button class="filter-chip" type="button" data-filter="speech-audio" aria-pressed="false">Speech &amp; Audio</button>
+                        <button class="filter-chip" type="button" data-filter="computer-vision" aria-pressed="false">Computer Vision</button>
+                        <button class="filter-chip" type="button" data-filter="classic-ml" aria-pressed="false">Classic ML</button>
+                        <button class="filter-chip" type="button" data-filter="learning-resource" aria-pressed="false">Learning Resource</button>
+                        <button class="filter-chip" type="button" data-filter="apps-tools" aria-pressed="false">Apps &amp; Tools</button>
                     </div>
                 </div>
 
-                <div class="projects-grid" data-reveal-group>
-                <article class="project-card" data-domain="LLM &amp; RAG" data-search="thinkless python ai agents habits openai anthropic gemini bedrock google genai langchain langgraph rules small models gliner laya llm routing llm cost distillation decisions guardrails traces opentelemetry benchmarks pypi" style="--domain: var(--d-llm);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <div class="projects-grid">
+                <article class="project-card" data-domain="LLM &amp; RAG" data-search="thinkless python ai agents habits openai anthropic gemini bedrock google genai langchain langgraph rules small models gliner laya llm routing llm cost distillation decisions guardrails traces opentelemetry benchmarks pypi">
                     <div class="card-media">
                         <img src="projects/resources/thinkless/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                        <span class="domain-pill">LLM &amp; RAG</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">LLM &amp; RAG</span>
                         <div class="tag-row"><span class="stack-tag">Python</span><span class="stack-tag">Agents</span><span class="stack-tag">Evaluation</span></div>
                         <h3 class="project-title"><a href="https://inboxpraveen.github.io/ThinkLess/">ThinkLess</a></h3>
                         <p class="project-description">Teach an AI agent to handle routine decisions locally. ThinkLess learns from the existing LLM client, tests the alternatives, and traces each decision.</p>
@@ -276,13 +275,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="LLM &amp; RAG" data-search="easy-vllm easy vllm llm &amp; rag vanilla js javascript es modules github pages gpu vram memory calculator kv cache quantization fp8 awq gptq nvfp4 mxfp4 marlin quark bitsandbytes tensor parallel rocm cuda blackwell hopper ada ampere mi300x docker compose hugging face static site no install work out which vllm settings your gpu can actually run in the browser" style="--domain: var(--d-llm);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="LLM &amp; RAG" data-search="easy-vllm easy vllm llm &amp; rag vanilla js javascript es modules github pages gpu vram memory calculator kv cache quantization fp8 awq gptq nvfp4 mxfp4 marlin quark bitsandbytes tensor parallel rocm cuda blackwell hopper ada ampere mi300x docker compose hugging face static site no install work out which vllm settings your gpu can actually run in the browser">
                     <div class="card-media">
                         <img src="projects/resources/project-15/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                        <span class="domain-pill">LLM &amp; RAG</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">LLM &amp; RAG</span>
                         <div class="tag-row">
                             <span class="stack-tag">Vanilla JS</span>
                             <span class="stack-tag">vLLM</span>
@@ -301,13 +299,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="LLM &amp; RAG" data-search="cleanframe cleanframe-engine llm &amp; rag python pandas pyyaml pypi cli data cleaning data quality recipe yaml schema drift deterministic reproducible etl an llm writes the cleaning plan once; a yaml recipe replays it forever with zero api calls" style="--domain: var(--d-llm);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="LLM &amp; RAG" data-search="cleanframe cleanframe-engine llm &amp; rag python pandas pyyaml pypi cli data cleaning data quality recipe yaml schema drift deterministic reproducible etl an llm writes the cleaning plan once; a yaml recipe replays it forever with zero api calls">
                     <div class="card-media">
                         <img src="projects/resources/project-14/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                        <span class="domain-pill">LLM &amp; RAG</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">LLM &amp; RAG</span>
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
                             <span class="stack-tag">pandas</span>
@@ -326,13 +323,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Document AI" data-search="docuvera360 document ai agentic analytics text-to-sql erp oracle sap hana spreadsheets dashboards alerts vllm fastapi postgresql redis react on-prem llm rag" style="--domain: var(--d-docai);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Document AI" data-search="docuvera360 document ai agentic analytics text-to-sql erp oracle sap hana spreadsheets dashboards alerts vllm fastapi postgresql redis react on-prem llm rag">
                     <div class="card-media">
                         <img src="projects/resources/project-2/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                        <span class="domain-pill">Document AI</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Document AI</span>
                         <div class="tag-row">
                             <span class="stack-tag">vLLM</span>
                             <span class="stack-tag">FastAPI</span>
@@ -351,13 +347,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="LLM &amp; RAG" data-search="mom ai llm &amp; rag flask celery redis whisper openai sdk docker six speech-to-text providers including local whisper offline self-hosted no api key; an llm writes the minutes" style="--domain: var(--d-llm);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="LLM &amp; RAG" data-search="mom ai llm &amp; rag flask celery redis whisper openai sdk docker six speech-to-text providers including local whisper offline self-hosted no api key; an llm writes the minutes">
                     <div class="card-media">
                         <img src="projects/resources/project-8/Homepage.webp" alt="" width="1600" height="861" loading="lazy" decoding="async">
-                        <span class="domain-pill">LLM &amp; RAG</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">LLM &amp; RAG</span>
                         <div class="tag-row">
                             <span class="stack-tag">Flask</span>
                             <span class="stack-tag">Celery</span>
@@ -377,13 +372,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Speech &amp; Audio" data-search="speech annotation tool speech &amp; audio flask sqlite ffmpeg whisper parakeet indicconformer deepgram elevenlabs sarvam openai gemini docker conda folder to speech dataset team review resumable jobs self-hosted asr transcription annotation tool" style="--domain: var(--d-speech);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Speech &amp; Audio" data-search="speech annotation tool speech &amp; audio flask sqlite ffmpeg whisper parakeet indicconformer deepgram elevenlabs sarvam openai gemini docker conda folder to speech dataset team review resumable jobs self-hosted asr transcription annotation tool">
                     <div class="card-media">
                         <img src="projects/resources/project-4/Review.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
-                        <span class="domain-pill">Speech &amp; Audio</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Speech &amp; Audio</span>
                         <div class="tag-row">
                             <span class="stack-tag">Flask</span>
                             <span class="stack-tag">Whisper</span>
@@ -403,13 +397,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Speech &amp; Audio" data-search="audiofp speech &amp; audio python numpy flask sqlite postgresql ffmpeg shazam landmark fingerprinting self-hosted audio search pattern detection call recordings occurrences streaming stft" style="--domain: var(--d-speech);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Speech &amp; Audio" data-search="audiofp speech &amp; audio python numpy flask sqlite postgresql ffmpeg shazam landmark fingerprinting self-hosted audio search pattern detection call recordings occurrences streaming stft">
                     <div class="card-media">
                         <img src="projects/resources/project-7/Audio-Search-Light.webp" alt="" width="1499" height="812" loading="lazy" decoding="async">
-                        <span class="domain-pill">Speech &amp; Audio</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Speech &amp; Audio</span>
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
                             <span class="stack-tag">NumPy</span>
@@ -428,13 +421,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="LLM &amp; RAG" data-search="contextsearch context search engine llm &amp; rag python fastapi sqlite fts5 bm25 sentence-transformers embeddings hybrid search reciprocal rank fusion cross-encoder rerank folder watching revisions evidence confidence self-hosted" style="--domain: var(--d-llm);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="LLM &amp; RAG" data-search="contextsearch context search engine llm &amp; rag python fastapi sqlite fts5 bm25 sentence-transformers embeddings hybrid search reciprocal rank fusion cross-encoder rerank folder watching revisions evidence confidence self-hosted">
                     <div class="card-media">
                         <img src="projects/resources/project-1/search-evidence.webp" alt="" width="1532" height="784" loading="lazy" decoding="async">
-                        <span class="domain-pill">LLM &amp; RAG</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">LLM &amp; RAG</span>
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
                             <span class="stack-tag">SQLite FTS5</span>
@@ -453,13 +445,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Classic ML" data-search="movie recommendation system classic ml python django scikit-learn pandas nltk svd tf-idf cosine similarity top-k neighbours 26k film model 16mb about 1ms lookups" style="--domain: var(--d-ml);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Classic ML" data-search="movie recommendation system classic ml python django scikit-learn pandas nltk svd tf-idf cosine similarity top-k neighbours 26k film model 16mb about 1ms lookups">
                     <div class="card-media">
                         <img src="projects/resources/project-3/Homepage.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                        <span class="domain-pill">Classic ML</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Classic ML</span>
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
                             <span class="stack-tag">Django</span>
@@ -478,13 +469,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Computer Vision" data-search="skin cancer detection computer vision tensorflow keras flask opencv python cnn classifies dermoscopy images into 7 lesion types with no dense layers in the head" style="--domain: var(--d-vision);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Computer Vision" data-search="skin cancer detection computer vision tensorflow keras flask opencv python cnn classifies dermoscopy images into 7 lesion types with no dense layers in the head">
                     <div class="card-media">
                         <img src="projects/resources/project-12/Header.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                        <span class="domain-pill">Computer Vision</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Computer Vision</span>
                         <div class="tag-row">
                             <span class="stack-tag">TensorFlow</span>
                             <span class="stack-tag">Keras</span>
@@ -502,13 +492,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Learning Resource" data-search="py internals learning resource vanilla js html css github pages localstorage python lessons authored as memory snapshots you step through like a debugger" style="--domain: var(--d-learn);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Learning Resource" data-search="py internals learning resource vanilla js html css github pages localstorage python lessons authored as memory snapshots you step through like a debugger">
                     <div class="card-media">
                         <img src="projects/resources/project-13/Homepage.webp" alt="" width="1600" height="557" loading="lazy" decoding="async">
-                        <span class="domain-pill">Learning Resource</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Learning Resource</span>
                         <div class="tag-row">
                             <span class="stack-tag">Vanilla JS</span>
                             <span class="stack-tag">HTML</span>
@@ -527,13 +516,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Classic ML" data-search="fifa player recommendation system classic ml python flask numpy pandas chart.js docker ea sports fc 25 football soccer scouting cosine similarity over 35 standardized attributes; similar players in about 5 ms" style="--domain: var(--d-ml);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Classic ML" data-search="fifa player recommendation system classic ml python flask numpy pandas chart.js docker ea sports fc 25 football soccer scouting cosine similarity over 35 standardized attributes; similar players in about 5 ms">
                     <div class="card-media">
                         <img src="projects/resources/project-10/Home-Page-DarkTheme.webp" alt="" width="1600" height="700" loading="lazy" decoding="async">
-                        <span class="domain-pill">Classic ML</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Classic ML</span>
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
                             <span class="stack-tag">Flask</span>
@@ -552,13 +540,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Computer Vision" data-search="autoencoders &amp; decoders using keras computer vision tensorflow keras python scikit-learn numpy three autoencoders sharing one encoder/decoder interface, driven by a five-mode cli convolutional denoising autoencoder image compression image denoising image retrieval similarity search embeddings latent space morphing lfw" style="--domain: var(--d-vision);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Computer Vision" data-search="autoencoders &amp; decoders using keras computer vision tensorflow keras python scikit-learn numpy three autoencoders sharing one encoder/decoder interface, driven by a five-mode cli convolutional denoising autoencoder image compression image denoising image retrieval similarity search embeddings latent space morphing lfw">
                     <div class="card-media">
                         <img src="projects/resources/project-11/Header.webp" alt="" width="1600" height="520" loading="lazy" decoding="async">
-                        <span class="domain-pill">Computer Vision</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Computer Vision</span>
                         <div class="tag-row">
                             <span class="stack-tag">TensorFlow</span>
                             <span class="stack-tag">Keras</span>
@@ -577,13 +564,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Learning Resource" data-search="ml algorithms from scratch learning resource python numpy scikit-learn 28 machine learning algorithms in numpy from linear regression to xgboost and umap with runnable demos and guides that explain the maths" style="--domain: var(--d-learn);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Learning Resource" data-search="ml algorithms from scratch learning resource python numpy scikit-learn 28 machine learning algorithms in numpy from linear regression to xgboost and umap with runnable demos and guides that explain the maths">
                     <div class="card-media">
                         <img src="projects/resources/project-5/Header.webp" alt="" width="1280" height="640" loading="lazy" decoding="async">
-                        <span class="domain-pill">Learning Resource</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Learning Resource</span>
                         <div class="tag-row">
                             <span class="stack-tag">Python</span>
                             <span class="stack-tag">NumPy</span>
@@ -602,13 +588,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Apps &amp; Tools" data-search="habitflow apps &amp; tools flask sqlite chart.js pyinstaller xlsxwriter inno setup habit tracker with streaks and plain-language insights, excel export, a windows installer and a local json api that keeps all data in a local sqlite file" style="--domain: var(--d-apps);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Apps &amp; Tools" data-search="habitflow apps &amp; tools flask sqlite chart.js pyinstaller xlsxwriter inno setup habit tracker with streaks and plain-language insights, excel export, a windows installer and a local json api that keeps all data in a local sqlite file">
                     <div class="card-media">
                         <img src="projects/resources/project-6/Dashboard.webp" alt="" width="1499" height="812" loading="lazy" decoding="async">
-                        <span class="domain-pill">Apps &amp; Tools</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Apps &amp; Tools</span>
                         <div class="tag-row">
                             <span class="stack-tag">Flask</span>
                             <span class="stack-tag">SQLite</span>
@@ -627,13 +612,12 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-domain="Apps &amp; Tools" data-search="portfolio website apps &amp; tools html css vanilla js github pages the portfolio you are reading: static html, no framework, no build step" style="--domain: var(--d-apps);">
-                    <span class="card-rule" aria-hidden="true"></span>
+                <article class="project-card" data-domain="Apps &amp; Tools" data-search="portfolio website apps &amp; tools html css vanilla js github pages the portfolio you are reading: static html, no framework, no build step">
                     <div class="card-media">
                         <img src="projects/resources/project-9/Projects-Page.webp" alt="" width="1440" height="960" loading="lazy" decoding="async">
-                        <span class="domain-pill">Apps &amp; Tools</span>
                     </div>
                     <div class="card-body">
+                        <span class="domain-pill">Apps &amp; Tools</span>
                         <div class="tag-row">
                             <span class="stack-tag">HTML</span>
                             <span class="stack-tag">CSS</span>
@@ -664,14 +648,14 @@
         <!-- Contact -->
         <section id="contact">
             <div class="container">
-                <div class="section-head section-head--center" data-reveal>
+                <div class="section-head section-head--center">
                     <h2 class="section-heading">Get in touch</h2>
                     <p class="section-lede">
                         Email me to discuss a project or ask about an implementation.
                     </p>
                 </div>
 
-                <div class="contact-links" data-reveal>
+                <div class="contact-links">
                     <a href="mailto:inboxpraveen.17@gmail.com" class="contact-link">
                         <svg class="icon icon--lg" aria-hidden="true"><use href="#i-mail"></use></svg> Email
                     </a>
@@ -699,7 +683,7 @@
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

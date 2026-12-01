@@ -207,7 +207,7 @@
             </p>
             <p>
                 On Windows it installs like any other app. Download the setup file or the portable zip from the
-                <a href="https://github.com/inboxpraveen/Daily-Tracker/releases/latest" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+                <a href="https://github.com/inboxpraveen/Daily-Tracker/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
                 page, no Python needed. On macOS and Linux you run it from source.
             </p>
 
@@ -249,21 +249,21 @@
             </p>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Today and the Grid</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Today and the Grid</h3>
                     <p>A chip per habit with its streak, a progress ring, and a monthly grid where you can fill in a forgotten day</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Insights, Not Just Charts</h3>
+                <div class="detail-item">
+                    <h3>Insights, Not Just Charts</h3>
                     <p>Plain sentences about streaks, your weakest weekday and the habit dragging the month down, plus Chart.js trends</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Excel Export</h3>
+                <div class="detail-item">
+                    <h3>Excel Export</h3>
                     <p>Three formatted sheets for any month: Overview, Habit Tracker, and Habit Analysis</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Windows Installer</h3>
+                <div class="detail-item">
+                    <h3>Windows Installer</h3>
                     <p>A per-user setup file and a portable zip, built in the open on GitHub Actions</p>
                 </div>
             </div>
@@ -317,7 +317,7 @@
                 <img src="./resources/project-6/Excel-Export-2.webp" alt="Excel Export, the Habit Tracker sheet with a coloured grid, per-day totals and per-habit rates" width="1392" height="322" loading="lazy" decoding="async">
                 <figcaption>Habit Tracker sheet</figcaption>
             </figure>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
+            <div class="detail-grid">
                 <figure class="content-figure">
                     <img src="./resources/project-6/Excel-Export-1.webp" alt="Excel Export, the Overview sheet with summary figures, a daily breakdown and charts" width="1169" height="1186" loading="lazy" decoding="async">
                     <figcaption>Overview sheet</figcaption>
@@ -654,22 +654,11 @@ curl -OJ http://127.0.0.1:8050/api/backup</code></pre>
                 <li>A code-signed Windows installer, and installers for macOS and Linux</li>
             </ul>
 
-            <h2>Closing Note</h2>
-            <p>
-                HabitFlow is fully open source under the Apache 2.0 license. It was built as a personal side project to
-                solve a real problem and to share a working, understandable example with other developers.
-            </p>
-            <p>
-                If it helps you track your habits, gives you a reference for building a Flask app, or serves as a
-                starting point for your own tool, that is exactly what it was meant to do. If it saves you a subscription, you
-                can also sponsor the work on GitHub.
-            </p>
-            <p>
-                Bug reports, suggestions, and pull requests are welcome.
-            </p>
+            <h2 id="section-closing-note">Contributing to HabitFlow</h2>
+            <p>HabitFlow is available under the Apache 2.0 license. Bug reports, suggestions and pull requests are welcome in the repository.</p>
 
             <div class="resources">
-                <h3>Resources &amp; Links</h3>
+                <h3>Resources</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/Daily-Tracker" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
                     <a href="https://github.com/inboxpraveen/Daily-Tracker/releases/latest" class="demo-button" target="_blank" rel="noopener noreferrer">Download the Installer</a>
@@ -677,8 +666,7 @@ curl -OJ http://127.0.0.1:8050/api/backup</code></pre>
                     <a href="https://github.com/sponsors/inboxpraveen" class="demo-button" target="_blank" rel="noopener noreferrer">Sponsor</a>
                 </div>
 
-                <h4>Tags:</h4>
-                <div class="tag-row" style="--domain: var(--d-apps);">
+                <div class="tag-row">
                     <span class="domain-pill">Apps &amp; Tools</span>
                     <span class="stack-tag">Flask</span>
                     <span class="stack-tag">SQLite</span>
@@ -696,7 +684,7 @@ curl -OJ http://127.0.0.1:8050/api/backup</code></pre>
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

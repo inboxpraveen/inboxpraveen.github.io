@@ -5,7 +5,7 @@ A hand-built, dark-themed developer portfolio. Static HTML, one stylesheet, one 
 **Live:** [inboxpraveen.github.io](https://inboxpraveen.github.io)
 
 <p align="center">
-  <a href="https://inboxpraveen.github.io"><img src="assests/readme/home.webp" alt="Praveen Kumar’s portfolio with a featured speech article and selected work" width="900"></a>
+  <a href="https://inboxpraveen.github.io"><img src="assests/readme/home.webp" alt="Praveen Kumar’s portfolio with a speaker diarization experiment and selected work" width="900"></a>
 </p>
 
 ## Overview
@@ -28,14 +28,14 @@ Personal portfolio for Praveen Kumar, Principal AI Engineer & Solution Architect
 
 ## Features
 
-- **Homepage** with a featured speech article, three selected projects, recent engineering notes, experience and contact details
+- **Homepage** with a scoring comparison from the speaker diarization experiment, three selected projects, recent writing and contact details
 - **Filterable project grid** - seven domain filters plus free-text search (press <kbd>/</kbd>), with a live result count and URL hash sync
-- **Two-tier tag taxonomy** - one coloured domain pill per project (LLM & RAG, Document AI, Speech & Audio, Computer Vision, Classic ML, Learning Resource, Apps & Tools) plus neutral stack tags, used identically on cards and project pages
+- **Project categories** group the directory by domain. Each card lists the tools used on that project
 - **Deep project pages** - overview, motivation, architecture, screenshots, code walkthroughs and challenges, with an auto-generated table of contents, a reading-progress bar, and click-to-zoom screenshots
 - **Writing** - seven long-form technical articles that reuse the project page layout, with a searchable index, charts served as SVG, experiment scripts and source material linked from the articles
 - **Monochrome SVG icon set** injected from a single sprite, so nothing depends on how a given OS draws emoji
 - **WebP screenshots** - the image set went from 70 MB to 2.5 MB; originals are kept alongside
-- **Accessible by default** - skip link, `main` landmark, `aria-current` navigation, visible focus rings, keyboard-operable lightbox, and reveal animations that degrade gracefully when scripting is off
+- **Accessible by default** - skip link, `main` landmark, `aria-current` navigation, visible focus rings, a keyboard-operable lightbox and content that can be read with scripting disabled
 - **Respects `prefers-reduced-motion`** throughout
 - **Findable** - every page has a canonical URL, Open Graph and Twitter cards, and JSON-LD: a consistent author identity across the pages, WebSite on the landing page, ProfilePage on About, CollectionPage on the two indexes, BlogPosting with breadcrumbs on posts, SoftwareSourceCode with breadcrumbs on projects. the metadata script generates the sitemap and Atom feed. The repository also includes robots.txt and a hand-written llms.txt guide
 - **Zero dependencies** - no npm, no CDN, no webfonts; deployed straight to GitHub Pages
@@ -60,7 +60,6 @@ inboxpraveen.github.io/
 ├── assests/
 │   ├── favicon.ico
 │   ├── Original.png
-│   ├── speech-study.webp    # Homepage artwork for the diarization article
 │   ├── Resume.pdf
 │   └── readme/             # The screenshots above
 ├── projects/
@@ -78,37 +77,22 @@ Note: `assests/` is misspelled and stays that way - the path is baked into publi
 
 ## Design system
 
-Everything lives in `index.css`, driven by CSS custom properties:
+The stylesheet defines the page gutters, section spacing, type sizes, and colors. The pages use graphite surfaces, solid blue links, and system fonts.
 
-| Layer | Notes |
-|-------|-------|
-| **Surfaces** | `--primary-bg` through `--surface-3`, charcoal and forest surfaces with fine dividing rules |
-| **Accent** | `--accent-color` citron for primary actions, links and keyboard focus |
-| **Domain hues** | `--d-llm`, `--d-speech`, `--d-docai`, `--d-vision`, `--d-ml`, `--d-learn`, `--d-apps` - each card sets `--domain` once and its pill, top rule and hover glow all follow |
-| **Type** | System sans-serif for text, Georgia for the homepage surname and monospace for metadata |
-| **Motion** | Shared easings (`--ease-out-expo`, `--ease-spring`), all disabled under `prefers-reduced-motion` |
-
-<details>
-<summary>Featured cover artwork and generation prompt</summary>
-
-The built-in ImageGen tool created the [speech article cover](assests/speech-study.webp) with this prompt.
-
-> Landscape 3:2 editorial cover art about speaker diarization. A single flowing sound wave sculpted from extremely fine parallel luminous citron and pale sage filaments. It folds over itself in three large asymmetric overlapping loops, like a long-exposure oscilloscope trace or a bent translucent ribbon. Near-black forest background, understated film grain, crisp etched line details, deep shadow and beautiful dimensionality. The waveform sweeps horizontally edge to edge across the middle with the tallest loop in the center, leaving clean dark areas at the top and bottom. A restrained scientific print. No text, numbers, axes, lettering, UI or logos.
-
-</details>
+The two scoring conventions on the homepage use the first three rows of the [speaker diarization results](blogs/blog-5.html). Both views use the same scale. Selecting a convention updates the bars, the numbers and the description. The comparison also works with JavaScript disabled.
 
 ## site.js
 
-The shared script handles navigation, search and domain filters, scroll reveals, code copying, reading progress, the article contents list and the screenshot viewer. The public GitHub Pages origin also loads GoatCounter for page views and outbound clicks. All pages can be read with scripting disabled.
+The shared script handles navigation, search and domain filters, code copying, reading progress, the article contents list and the screenshot viewer. The public GitHub Pages origin also loads GoatCounter for page views and outbound clicks. All pages can be read with scripting disabled.
 
 ## Adding a new project
 
 1. Create `projects/project-N.html` from an existing page as the template
 2. Drop screenshots into `projects/resources/project-N/` and generate `.webp` versions
 3. Add a card to the `.projects-grid` in `all-projects.html`:
-   - set `data-domain` to one of the seven domains and `--domain` to the matching hue variable
+   - set `data-domain` to the project category
    - fill `data-search` with the title, domain, stack and a one-line hook so search finds it
-4. If the domain is new, add a chip to `.filter-chips` and a hue token to `index.css`
+4. If the domain is new, add a filter button to `.filter-chips`
 5. Run `python tools/site_meta.py` to refresh the sitemap and feed. Update `llms.txt` by hand if the project belongs in the guide
 
 No build step. Edit, commit, push.

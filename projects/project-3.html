@@ -210,9 +210,6 @@
             </p>
 
             <h2>The Challenge</h2>
-            <p>
-                Building a recommendation system that works at scale presents several key challenges:
-            </p>
             <ul>
                 <li><strong>Computational Scale:</strong> Comparing every film with every other grows quadratically: 50,000 films means 2.5 billion pairs</li>
                 <li><strong>Quality vs. Coverage:</strong> Balancing comprehensive coverage with recommendation relevance</li>
@@ -227,7 +224,7 @@
                 <img src="resources/project-3/Architecture.webp" alt="Architecture: an offline training pipeline of load, filter, features, TF-IDF with SVD and top-50 cosine neighbours writes a model directory that the Django app memory-maps and serves" width="1800" height="1100" loading="lazy" decoding="async">
             </figure>
             <div class="diagram-container">
-                <p style="margin-top: 1rem; color: var(--text-secondary); text-align: center;">
+                <p>
                     Feature Engineering → TF-IDF → SVD (500 dimensions) → Top-50 Cosine Neighbours → Memory-Mapped Lookup
                 </p>
             </div>
@@ -432,22 +429,16 @@ df, neighbors = trainer.train(
                 the model. A recommendation takes about 1.1ms in every row, because it reads one precomputed row.
             </p>
 
-            <h2>Live Demo</h2>
-            <div class="demo-section">
-                <h3>See the System in Action</h3>
-                <p>Type a partial title, pick a suggestion, and get fifteen similar films with match percentages, ratings and genres.</p>
-                <figure class="content-figure">
-                    <img src="resources/project-3/Application-Demo.gif" alt="Recording of the app: typing spirited, choosing Spirited Away and scrolling the recommendations" width="1100" height="545" loading="lazy" decoding="async">
-                </figure>
-                <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
-                    <a href="https://github.com/inboxpraveen/Movie-Recommendation-System" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-                    <a href="https://github.com/inboxpraveen/Movie-Recommendation-System#readme" class="demo-button" target="_blank" rel="noopener noreferrer" style="background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);">Documentation</a>
-                </div>
-            </div>
+            <h2 id="section-live-demo">Recommendation demo</h2>
+            <p>
+                <a href="resources/project-3/Application-Demo.gif">Watch the demo (GIF)</a> to see a search
+                for <em>Spirited Away</em> and the fifteen films it returns with match percentages, ratings
+                and genres.
+            </p>
 
             <h2>Deployment Options</h2>
             <p>
-                The system is deployment-ready with configurations for multiple platforms:
+                The repository includes configurations for these deployment options.
             </p>
 
             <h3>Quick Deploy to Render (Free Tier)</h3>
@@ -567,21 +558,21 @@ git push origin master
             </ul>
 
             <div class="resources">
-                <h3 style="margin-top: 0;">Project Links</h3>
+                <h3>Project Links</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/Movie-Recommendation-System" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-                    <a href="https://github.com/inboxpraveen/Movie-Recommendation-System#readme" class="demo-button" style="margin: 0; background: var(--secondary-bg); color: var(--accent-color); border: 1px solid var(--accent-color);" target="_blank" rel="noopener noreferrer">Full Documentation</a>
+                    <a href="https://github.com/inboxpraveen/Movie-Recommendation-System#readme" class="demo-button" target="_blank" rel="noopener noreferrer">Full Documentation</a>
                 </div>
                 
                 <h4>Technical Resources:</h4>
                 <ul>
-                    <li><a href="https://github.com/inboxpraveen/Movie-Recommendation-System/blob/master/PROJECT_GUIDE.md" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">Complete Project Guide</a></li>
-                    <li><a href="https://github.com/inboxpraveen/Movie-Recommendation-System/blob/master/training/guide.md" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">Model Training Guide</a></li>
-                    <li><a href="https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">TMDB Dataset (Kaggle)</a></li>
-                    <li><a href="https://github.com/sponsors/inboxpraveen" style="color: var(--accent-color);" target="_blank" rel="noopener noreferrer">Sponsor the project</a></li>
+                    <li><a href="https://github.com/inboxpraveen/Movie-Recommendation-System/blob/master/PROJECT_GUIDE.md" target="_blank" rel="noopener noreferrer">Complete Project Guide</a></li>
+                    <li><a href="https://github.com/inboxpraveen/Movie-Recommendation-System/blob/master/training/guide.md" target="_blank" rel="noopener noreferrer">Model Training Guide</a></li>
+                    <li><a href="https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies" target="_blank" rel="noopener noreferrer">TMDB Dataset (Kaggle)</a></li>
+                    <li><a href="https://github.com/sponsors/inboxpraveen" target="_blank" rel="noopener noreferrer">Sponsor the project</a></li>
                 </ul>
 
-                <div class="tag-row" style="--domain: var(--d-ml);">
+                <div class="tag-row">
                     <span class="domain-pill">Classic ML</span>
                     <span class="stack-tag">Python</span>
                     <span class="stack-tag">Django</span>
@@ -598,7 +589,7 @@ git push origin master
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

@@ -1,9 +1,4 @@
-/* =========================================================================
-   site.js — shared behaviour for every page on inboxpraveen.github.io
-   No dependencies of its own; the only thing it pulls in from elsewhere is
-       GoatCounter's count.js. Every other module no-ops when its
-   markup isn't on the page, so this single file is safe to include everywhere.
-   ========================================================================= */
+/* Shared interactions for the portfolio and its project and article pages. */
 
 (function () {
     'use strict';
@@ -16,10 +11,8 @@
     };
 
     /* ---------------------------------------------------------------------
-       1. Icon sprite
+       Icon sprite
        Injected once, referenced as <svg class="icon"><use href="#i-name"/></svg>.
-       Monochrome, currentColor, 24x24 grid. Replaces the emoji that used to
-       render differently on every operating system.
        --------------------------------------------------------------------- */
 
     var ICONS = {
@@ -34,13 +27,10 @@
         'tag': '<path d="M11.06 2.5H20a1.5 1.5 0 0 1 1.5 1.5v8.94a2 2 0 0 1-.59 1.42l-6.56 6.56a2 2 0 0 1-2.83 0l-8-8a2 2 0 0 1 0-2.83l6.12-6.12a2 2 0 0 1 1.42-.47Zm.35 1.5L4.58 10.8a.5.5 0 0 0 0 .7l8 8a.5.5 0 0 0 .7 0L20 12.8V4h-8.59ZM16.5 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/>',
         'building': '<path d="M4 2.75A.75.75 0 0 1 4.75 2h10.5a.75.75 0 0 1 .75.75V9h3.25a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-.75.75H4.75a.75.75 0 0 1-.75-.75V2.75ZM5.5 3.5v17h9v-17h-9Zm10.5 7v10h3v-10h-3ZM7.5 6h4.5v1.5H7.5V6Zm0 3.5h4.5V11H7.5V9.5Zm0 3.5h4.5v1.5H7.5V13Zm0 3.5h4.5V18H7.5v-1.5Z"/>',
         'target': '<path d="M12 2.75a.75.75 0 0 1 .75.75v1.29a7.22 7.22 0 0 1 6.46 6.46h1.29a.75.75 0 0 1 0 1.5h-1.29a7.22 7.22 0 0 1-6.46 6.46v1.29a.75.75 0 0 1-1.5 0v-1.29a7.22 7.22 0 0 1-6.46-6.46H3.5a.75.75 0 0 1 0-1.5h1.29a7.22 7.22 0 0 1 6.46-6.46V3.5a.75.75 0 0 1 .75-.75Zm0 3.5a5.75 5.75 0 1 0 0 11.5 5.75 5.75 0 0 0 0-11.5Zm0 3a2.75 2.75 0 1 1 0 5.5 2.75 2.75 0 0 1 0-5.5Z"/>',
-        'arrow-right': '<path d="M13.3 5.22a.75.75 0 0 1 1.06 0l6 6a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 0 1-1.06-1.06l4.72-4.72H4a.75.75 0 0 1 0-1.5h14.02L13.3 6.28a.75.75 0 0 1 0-1.06Z"/>',
-        'arrow-left': '<path d="M10.7 5.22a.75.75 0 0 0-1.06 0l-6 6a.75.75 0 0 0 0 1.06l6 6a.75.75 0 0 0 1.06-1.06L5.98 12.5H20a.75.75 0 0 0 0-1.5H5.98l4.72-4.72a.75.75 0 0 0 0-1.06Z"/>',
         'arrow-up': '<path d="M11.47 4.22a.75.75 0 0 1 1.06 0l6 6a.75.75 0 1 1-1.06 1.06l-4.72-4.72V20a.75.75 0 0 1-1.5 0V6.56l-4.72 4.72a.75.75 0 0 1-1.06-1.06l6-6Z"/>',
         'external': '<path d="M14 3.75a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V5.56l-8.22 8.22a.75.75 0 1 1-1.06-1.06L18.44 4.5h-3.69a.75.75 0 0 1-.75-.75ZM5 6h5a.75.75 0 0 1 0 1.5H5.5v11h11V14a.75.75 0 0 1 1.5 0v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/>',
         'search': '<path d="M10.75 3a7.75 7.75 0 1 1-4.72 13.9l-3.5 3.5a.75.75 0 0 1-1.06-1.06l3.5-3.5A7.75 7.75 0 0 1 10.75 3Zm0 1.5a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5Z"/>',
-        'code': '<path d="M9.3 4.55a.75.75 0 0 1 .65.84l-1.8 13.3a.75.75 0 1 1-1.49-.2l1.8-13.3a.75.75 0 0 1 .84-.64Zm7.24.65a.75.75 0 0 1 .84.64l1.8 13.3a.75.75 0 1 1-1.49.2l-1.8-13.3a.75.75 0 0 1 .65-.84ZM5.03 8.47a.75.75 0 0 1 0 1.06L2.56 12l2.47 2.47a.75.75 0 1 1-1.06 1.06l-3-3a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 0Zm14 0a.75.75 0 0 1 1.06 0l3 3a.75.75 0 0 1 0 1.06l-3 3a.75.75 0 1 1-1.06-1.06L21.44 12l-2.47-2.47a.75.75 0 0 1 0-1.06Z"/>',
-        'sparkle': '<path d="M12 2.5a.75.75 0 0 1 .72.54l1.16 3.94 3.94 1.16a.75.75 0 0 1 0 1.44l-3.94 1.16-1.16 3.94a.75.75 0 0 1-1.44 0l-1.16-3.94-3.94-1.16a.75.75 0 0 1 0-1.44l3.94-1.16.99-3.36a.75.75 0 0 1 .89-1.12Zm0 3.42-.66 2.26a.75.75 0 0 1-.51.5l-2.26.68 2.26.66c.25.08.44.26.51.51l.66 2.26.66-2.26a.75.75 0 0 1 .51-.51l2.26-.66-2.26-.67a.75.75 0 0 1-.51-.51L12 5.92ZM18.5 14a.6.6 0 0 1 .58.43l.5 1.7 1.7.5a.6.6 0 0 1 0 1.16l-1.7.5-.5 1.7a.6.6 0 0 1-1.16 0l-.5-1.7-1.7-.5a.6.6 0 0 1 0-1.16l1.7-.5.5-1.7a.6.6 0 0 1 .58-.43ZM6 15.5a.6.6 0 0 1 .58.43l.36 1.23 1.23.36a.6.6 0 0 1 0 1.16l-1.23.36-.36 1.23a.6.6 0 0 1-1.16 0l-.36-1.23-1.23-.36a.6.6 0 0 1 0-1.16l1.23-.36.36-1.23A.6.6 0 0 1 6 15.5Z"/>'
+        'code': '<path d="M9.3 4.55a.75.75 0 0 1 .65.84l-1.8 13.3a.75.75 0 1 1-1.49-.2l1.8-13.3a.75.75 0 0 1 .84-.64Zm7.24.65a.75.75 0 0 1 .84.64l1.8 13.3a.75.75 0 1 1-1.49.2l-1.8-13.3a.75.75 0 0 1 .65-.84ZM5.03 8.47a.75.75 0 0 1 0 1.06L2.56 12l2.47 2.47a.75.75 0 1 1-1.06 1.06l-3-3a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 0Zm14 0a.75.75 0 0 1 1.06 0l3 3a.75.75 0 0 1 0 1.06l-3 3a.75.75 0 1 1-1.06-1.06L21.44 12l-2.47-2.47a.75.75 0 0 1 0-1.06Z"/>'
     };
 
     function injectSprite() {
@@ -58,8 +48,19 @@
     }
 
     /* ---------------------------------------------------------------------
-       2. Navigation — mobile disclosure
+       Navigation — mobile disclosure
        --------------------------------------------------------------------- */
+
+    var activeAnimation;
+    motionQuery.addEventListener('change', function () {
+        if (motionQuery.matches && activeAnimation) activeAnimation.cancel();
+    });
+
+    function animateChange(element, frames) {
+        if (activeAnimation) activeAnimation.cancel();
+        if (!element || !element.animate || motionQuery.matches) return;
+        activeAnimation = element.animate(frames, { duration: 160, easing: 'ease-out' });
+    }
 
     function initNav() {
         var nav = $('nav.site-nav') || $('nav');
@@ -76,6 +77,12 @@
                 toggle.classList.toggle('is-open', open);
                 toggle.setAttribute('aria-expanded', String(open));
                 document.body.classList.toggle('nav-open', open);
+                if (open) {
+                    animateChange(links, [
+                        { opacity: 0.65, transform: 'translateY(-5px)' },
+                        { opacity: 1, transform: 'none' }
+                    ]);
+                }
             };
 
             toggle.addEventListener('click', function () {
@@ -105,51 +112,10 @@
                 setOpen(false);
             });
         }
-
     }
 
     /* ---------------------------------------------------------------------
-       3. Scroll reveal
-       Elements marked [data-reveal] (or the legacy .fade-in) animate in once.
-       Children of [data-reveal-group] get a staggered delay via --i.
-       --------------------------------------------------------------------- */
-
-    function initReveal() {
-        var targets = $$('[data-reveal], .fade-in');
-
-        // Group children are already hidden by CSS; here we only stagger them
-        // and add them to the observer list.
-        $$('[data-reveal-group]').forEach(function (group) {
-            $$(':scope > *', group).forEach(function (kid, i) {
-                kid.style.setProperty('--i', String(Math.min(i, 3)));
-                if (targets.indexOf(kid) === -1) targets.push(kid);
-            });
-        });
-
-        if (!targets.length) return;
-
-        if (motionQuery.matches || !('IntersectionObserver' in window)) {
-            targets.forEach(function (el) { el.classList.add('visible'); });
-            return;
-        }
-
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('visible');
-                io.unobserve(entry.target);
-            });
-        }, { rootMargin: '0px 0px 40px 0px' });
-
-        targets.forEach(function (el) { io.observe(el); });
-        document.addEventListener('focusin', function (e) {
-            var target = e.target.closest('[data-reveal], [data-reveal-group] > *, .fade-in');
-            if (target) target.classList.add('visible');
-        });
-    }
-
-    /* ---------------------------------------------------------------------
-       4. Scrollable code and tables, code copy buttons
+       Scrollable code and tables, code copy buttons
        --------------------------------------------------------------------- */
 
     function initContentControls() {
@@ -204,7 +170,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       5. Copyright year
+       Copyright year
        --------------------------------------------------------------------- */
 
     function initYear() {
@@ -214,24 +180,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       6. Pointer-tracked glow on cards
-       --------------------------------------------------------------------- */
-
-    function initGlow() {
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-
-        $$('[data-glow], .project-card, .featured-card').forEach(function (card) {
-            card.addEventListener('pointermove', function (e) {
-                if (motionQuery.matches) return;
-                var r = card.getBoundingClientRect();
-                card.style.setProperty('--glow-x', ((e.clientX - r.left) / r.width) * 100 + '%');
-                card.style.setProperty('--glow-y', ((e.clientY - r.top) / r.height) * 100 + '%');
-            });
-        });
-    }
-
-    /* ---------------------------------------------------------------------
-       7. Project filtering — domain chips + free-text search
+       Project filtering — domain chips + free-text search
        --------------------------------------------------------------------- */
 
     function initFilter() {
@@ -241,6 +190,7 @@
         var chips = $$('[data-filter]', root);
         var search = $('#projectSearch', root);
         var cards = $$('[data-domain]', root);
+        var results = cards.length ? cards[0].parentElement : null;
         var countEl = $('[data-filter-count]', root);
         var emptyEl = $('[data-filter-empty]', root);
 
@@ -258,11 +208,13 @@
 
         var apply = function () {
             var terms = (search && search.value || '').toLowerCase().split(/\s+/).filter(Boolean);
-            var shown = 0;
+            var shown = 0, changed = false;
 
             entries.forEach(function (entry) {
                 var domainOk = active === 'all' || entry.domain === active;
                 var match = domainOk && terms.every(function (term) { return entry.text.includes(term); });
+                var wasVisible = !entry.card.hidden;
+                if (wasVisible !== match) changed = true;
                 entry.card.hidden = !match;
                 entry.card.classList.toggle('is-filtered-out', !match);
                 if (match) shown++;
@@ -275,6 +227,9 @@
                     : shown + ' of ' + cards.length + ' ' + word;
             }
             if (emptyEl) emptyEl.hidden = shown !== 0;
+            if (changed && root.classList.contains('filter-ready')) {
+                animateChange(shown ? results : emptyEl, [{ opacity: 0.7 }, { opacity: 1 }]);
+            }
         };
 
         function selectDomain(value) {
@@ -343,7 +298,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       8. Reading progress bar (project detail pages)
+       Reading progress bar (project detail pages)
        --------------------------------------------------------------------- */
 
     function initProgress() {
@@ -361,7 +316,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       9. Back to top
+       Back to top
        --------------------------------------------------------------------- */
 
     function initBackToTop() {
@@ -382,59 +337,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       10. Count-up numbers
-       --------------------------------------------------------------------- */
-
-    function initCounters() {
-        var nodes = $$('[data-count-to]');
-        if (!nodes.length) return;
-
-        if (motionQuery.matches || !('IntersectionObserver' in window)) return;
-
-        var run = function (el) {
-            var target = parseFloat(el.getAttribute('data-count-to'));
-            var suffix = el.getAttribute('data-count-suffix') || '';
-            var start = null;
-            var dur = 900;
-            el.textContent = '0' + suffix;
-
-            var done = false;
-            var finish = function () {
-                if (done) return;
-                done = true;
-                el.textContent = target + suffix;
-            };
-
-            var step = function (ts) {
-                if (done) return;
-                if (start === null) start = ts;
-                var p = Math.min(1, (ts - start) / dur);
-                if (p >= 1 || motionQuery.matches) { finish(); return; }
-                el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-                requestAnimationFrame(step);
-            };
-
-            // Safety net: if rAF is throttled or never runs, the real number
-            // still lands rather than leaving a zero on screen.
-            setTimeout(finish, dur + 500);
-            requestAnimationFrame(step);
-        };
-
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                run(entry.target);
-                io.unobserve(entry.target);
-            });
-        }, { threshold: 0.5 });
-
-        // The real number stays in the markup until the animation actually
-        // starts, so a missed observer never leaves a zero on screen.
-        nodes.forEach(function (n) { io.observe(n); });
-    }
-
-    /* ---------------------------------------------------------------------
-       11. Screenshot lightbox (project detail pages)
+       Screenshot lightbox (project detail pages)
        --------------------------------------------------------------------- */
 
     function initLightbox() {
@@ -493,7 +396,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       12. Table of contents (article and project detail pages)
+       Table of contents (article and project detail pages)
        Auto-built from the h2s so long write-ups stay navigable.
        --------------------------------------------------------------------- */
 
@@ -574,7 +477,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       13. Analytics (GoatCounter)
+       Analytics (GoatCounter)
        Cookie-free page views, plus click events for outbound links, the
        resume download and the email link. Links are tagged before count.js
        loads, so it binds them on startup. Only the published portfolio should
@@ -637,14 +540,11 @@
         initAnalytics();
         injectSprite();
         initNav();
-        initReveal();
         initContentControls();
         initYear();
-        initGlow();
         initFilter();
         initProgress();
         initBackToTop();
-        initCounters();
         initLightbox();
         initToc();
         document.documentElement.classList.add('js-ready');

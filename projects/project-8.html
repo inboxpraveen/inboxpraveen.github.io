@@ -239,29 +239,29 @@
             </p>
 
             <h2>Key Features</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Six Transcription Backends</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <h3>Six Transcription Backends</h3>
                     <p>Deepgram, AssemblyAI, ElevenLabs, Sarvam AI, any OpenAI-compatible endpoint, or local Whisper. The first four return speaker labels</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">LLM Summarization</h3>
+                <div class="detail-item">
+                    <h3>LLM Summarization</h3>
                     <p>Works with any OpenAI-compatible API - OpenAI, Groq, OpenRouter, Ollama, and others</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Background Processing</h3>
+                <div class="detail-item">
+                    <h3>Background Processing</h3>
                     <p>Celery + Redis for async processing - upload and come back when it is done</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Docker-Ready Deployment</h3>
+                <div class="detail-item">
+                    <h3>Docker-Ready Deployment</h3>
                     <p>Full stack runs with a single <code>docker compose up</code> command</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Runs Without the Cloud</h3>
+                <div class="detail-item">
+                    <h3>Runs Without the Cloud</h3>
                     <p>Whisper locally, an LLM on Ollama, no CDN and no telemetry. The only outbound calls are the ones you configure</p>
                 </div>
-                <div style="background: var(--secondary-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; color: var(--accent-color);">Any Meeting Length</h3>
+                <div class="detail-item">
+                    <h3>Any Meeting Length</h3>
                     <p>Long audio is split for the transcriber; long transcripts are summarized in parts and merged, so the context window is not the ceiling</p>
                 </div>
             </div>
@@ -643,13 +643,12 @@ WITH_LOCAL_WHISPER=true docker compose up --build</code></pre>
             </p>
 
             <div class="resources">
-                <h3>Resources &amp; Links</h3>
+                <h3>Resources</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/LLM-Minutes-of-Meeting" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
                 </div>
                 
-                <h4>Tags:</h4>
-                <div class="tag-row" style="--domain: var(--d-llm);">
+                <div class="tag-row">
                     <span class="domain-pill">LLM &amp; RAG</span>
                     <span class="stack-tag">Flask</span>
                     <span class="stack-tag">Celery</span>
@@ -667,7 +666,7 @@ WITH_LOCAL_WHISPER=true docker compose up --build</code></pre>
             <div class="footer-grid">
                 <p class="footer-note">
                     &copy; <span data-year>2026</span> Praveen Kumar &middot;
-                    Static HTML, one stylesheet, no build step. <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    <a href="https://github.com/inboxpraveen/inboxpraveen.github.io" target="_blank" rel="noopener noreferrer">Site source</a>
                 </p>
                 <div class="footer-social">
                     <a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
