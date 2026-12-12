@@ -187,7 +187,7 @@
 
             <figure class="content-figure">
                 <picture>
-                    <source media="(max-width: 640px)" srcset="./resources/blog-8/decision-order-mobile.svg">
+                    <source media="(max-width: 640px)" srcset="./resources/blog-8/decision-order-mobile.svg" width="560" height="1522">
                     <img src="./resources/blog-8/decision-order.svg" alt="Eight decisions in order: 1 write the contract, 2 name the task shape, 3 list the constraints, 4 pick the architecture family, 5 build the eval set, 6 shortlist and test checkpoints, 7 choose the training, 8 size it and ship. A dashed arrow loops from step 6 back to step 2. The model itself is chosen at step 6." width="820" height="534" loading="lazy" decoding="async">
                 </picture>
                 <figcaption>The model is picked at step 6, and the dashed arrow is the loop back from it. Steps 1 to 4 need no GPU, and they're where most of the expensive mistakes get made.</figcaption>
@@ -409,7 +409,7 @@
 
             <figure class="content-figure">
                 <picture>
-                    <source media="(max-width: 640px)" srcset="./resources/blog-8/architectures-mobile.svg">
+                    <source media="(max-width: 640px)" srcset="./resources/blog-8/architectures-mobile.svg" width="560" height="2093">
                     <img src="./resources/blog-8/architectures.svg" alt="Three transformer families. Encoder-only: every token attends to every token; reads the whole input in both directions and writes nothing itself; one pass with no loop; for classification, NER, embeddings and reranking. Decoder-only: each token attends only to the past; writes one token at a time, so output length is the latency; for open answers, chat, reasoning and tools. Encoder-decoder: the output attends to all of the input and its own past; reads once, then decodes; for translation, speech to text, summaries and page to text." width="820" height="634" loading="lazy" decoding="async">
                 </picture>
                 <figcaption>The small grids are attention patterns: a filled cell means that row's token can look at that column's token. That one difference decides what each family is good at and what it costs.</figcaption>
@@ -771,7 +771,7 @@ words = <span class="function">sum</span>(<span class="function">len</span>(t.sp
 
             <figure class="content-figure">
                 <picture>
-                    <source media="(max-width: 640px)" srcset="./resources/blog-8/training-ladder-mobile.svg">
+                    <source media="(max-width: 640px)" srcset="./resources/blog-8/training-ladder-mobile.svg" width="560" height="1446">
                     <img src="./resources/blog-8/training-ladder.svg" alt="The training ladder, cheapest at the bottom. 0 no model: rules, lookups, SQL, a saved plan. 1 prompt it. 2 retrieval and tools, for knowledge gaps. 3 fine-tune an encoder, for a fixed label set at volume, with hundreds to a few thousand labels. 4 fine-tune a decoder with LoRA, for format, style and behaviour or to distil a big model into a small one. 5 preference tuning or RL with a checkable reward. 6 continued pretraining for a language or domain the model never read. 7 pretrain from scratch, when no model exists for the data." width="820" height="670" loading="lazy" decoding="async">
                 </picture>
                 <figcaption>Climb only as far as the gap you measured. Every rung costs more than the one below it in data, time and the work of keeping it current.</figcaption>

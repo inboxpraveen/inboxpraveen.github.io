@@ -30,9 +30,9 @@ Personal portfolio for Praveen Kumar, Principal AI Engineer & Solution Architect
 
 - **Homepage** with local time in Bengaluru, three selected projects, brief questions about my work, an interactive speaker scoring comparison, recent writing and contact details
 - **Day and night** both the sun in the illustration and the button in the header switch the theme. The site remembers the choice in local storage when available. The birds have a separate pause button.
-- **Filterable project grid** - seven domain filters plus free-text search (press <kbd>/</kbd>), with a live result count and URL hash sync
+- **Filterable project grid** with seven categories, text search (press <kbd>/</kbd>) and a live result count. On smaller screens a dropdown replaces the category buttons and keeps the selection when the device rotates.
 - **Project categories** group the directory by domain. A project can appear in several categories. Each card lists the tools used on that project
-- **Deep project pages** - overview, motivation, architecture, screenshots, code walkthroughs and challenges, with an auto-generated table of contents, a reading-progress bar, and click-to-zoom screenshots
+- **Project pages** cover motivation, architecture, screenshots, code walkthroughs and challenges. Each has an automatic table of contents and reading progress indicator. Click a screenshot on desktop or use **Expand** on touchscreens.
 - **Writing** - eight long-form technical articles that reuse the project page layout, with a searchable index, charts served as SVG, experiment scripts and source material linked from the articles
 - **Monochrome SVG icon set** injected from a single sprite, so nothing depends on how a given OS draws emoji
 - **WebP screenshots** keep the project pages small. Original PNGs are kept alongside the previews
@@ -57,6 +57,7 @@ inboxpraveen.github.io/
 ├── llms.txt                # Hand-written guide to the site
 ├── robots.txt
 ├── tools/
+│   ├── check_responsive.py # Optional Playwright layout and touch checks
 │   └── site_meta.py        # Regenerates sitemap.xml and feed.xml from the pages
 ├── assests/
 │   ├── favicon.ico
@@ -87,6 +88,16 @@ The two scoring conventions on the homepage use the first three rows of the [spe
 ## site.js
 
 The shared script handles navigation, search and domain filters, code copying, reading progress, the article contents list and the screenshot viewer. The public GitHub Pages origin also loads GoatCounter for page views and outbound clicks. All pages can be read with scripting disabled.
+
+## Checking responsive layouts
+
+The optional checks cover every page except the résumé redirect. They check page width, media bounds, homepage icon and button alignment, and touch interactions with filters and figures. The script starts a temporary local server and shuts it down when it finishes.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tools/check_responsive.py
+```
 
 ## Adding a new project
 

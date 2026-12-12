@@ -324,7 +324,7 @@
             <h2>Architecture</h2>
             <figure class="content-figure">
                 <picture>
-                    <source media="(max-width: 640px)" srcset="./resources/project-2/architecture-mobile.svg">
+                    <source media="(max-width: 640px)" srcset="./resources/project-2/architecture-mobile.svg" width="560" height="1480">
                     <img src="./resources/project-2/architecture.svg" alt="Docuvera360 architecture in six layers: clients, API, state (PostgreSQL and Redis), background services, on-prem models, and data and sources. The API enqueues jobs in PostgreSQL, background services claim them with FOR UPDATE SKIP LOCKED, call the models and the client's sources, and stream progress back through Redis." width="1200" height="1110" loading="lazy" decoding="async">
                 </picture>
                 <figcaption>The API signs people in, checks roles and enqueues. Everything slow happens in the background tier, which is also the only tier that calls the models and the client's data.</figcaption>

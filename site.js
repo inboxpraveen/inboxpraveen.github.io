@@ -55,6 +55,10 @@
         wrap.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
         wrap.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + parts + '</svg>';
         document.body.insertBefore(wrap, document.body.firstChild);
+        // Give symbol instances a square viewport on mobile WebKit too.
+        $$('svg.icon:not([viewBox])').forEach(function (icon) {
+            icon.setAttribute('viewBox', '0 0 24 24');
+        });
     }
 
     /* Shared motion settings */
@@ -198,7 +202,7 @@
         var links = $('#navLinks', nav);
 
         if (toggle && links) {
-            var mobile = window.matchMedia('(max-width: 768px)');
+            var mobile = window.matchMedia('(max-width: 900px), (max-width: 56.25em)');
             // Keep keyboard order aligned with the toolbar in both layouts.
             function arrangeLinks() {
                 if (mobile.matches) toggle.after(links);
@@ -329,6 +333,7 @@
         var results = cards.length ? cards[0].parentElement : null;
         var countEl = $('[data-filter-count]', root);
         var emptyEl = $('[data-filter-empty]', root);
+        var categorySelect;
 
         var active = 'all';
         var noun = root.getAttribute('data-filter-noun') || 'projects';
@@ -370,6 +375,7 @@
 
         function selectDomain(value) {
             active = value;
+            if (categorySelect) categorySelect.value = value;
             chips.forEach(function (chip) {
                 var selected = chip.getAttribute('data-filter') === value;
                 chip.classList.toggle('is-active', selected);
@@ -384,13 +390,28 @@
             catch (err) { /* Some file:// origins disallow history updates. */ }
         }
 
-        chips.forEach(function (chip) {
-            chip.addEventListener('click', function () {
-                selectDomain(chip.getAttribute('data-filter'));
-                apply();
-                storeDomain();
+        function changeDomain(value) {
+            selectDomain(value);
+            apply();
+            storeDomain();
+        }
+
+        // One source for both controls. Keep the filter when rotating the phone.
+        if (chips.length) {
+            categorySelect = document.createElement('select');
+            categorySelect.className = 'filter-select';
+            categorySelect.setAttribute('aria-label', 'Project category');
+            chips.forEach(function (chip) {
+                var value = chip.getAttribute('data-filter');
+                var label = value === 'all' ? 'All categories' : chip.textContent;
+                categorySelect.add(new Option(label, value));
+                chip.addEventListener('click', function () { changeDomain(value); });
             });
-        });
+            categorySelect.addEventListener('change', function () {
+                changeDomain(categorySelect.value);
+            });
+            countEl.before(categorySelect);
+        }
 
         if (search) {
             search.addEventListener('input', apply);
@@ -459,6 +480,9 @@
         var btn = $('[data-back-to-top]');
         if (!btn) return;
 
+        var footer = $('.footer-grid');
+        if (footer) footer.appendChild(btn);
+
         btn.addEventListener('click', function () {
             var homeLink = $('nav.site-nav .logo');
             if (homeLink) homeLink.focus({ preventScroll: true });
@@ -521,12 +545,15 @@
             var caption = $('figcaption', img.closest('.content-image, .content-figure'));
             var media = img.closest('picture') || img;
             var trigger = document.createElement('button');
-            trigger.className = 'lightbox-trigger is-zoomable';
+            trigger.className = 'lightbox-trigger';
             trigger.type = 'button';
             trigger.setAttribute('aria-haspopup', 'dialog');
             trigger.setAttribute('aria-label', 'Expand figure' + (img.alt ? ': ' + img.alt : ''));
-            media.before(trigger);
-            trigger.appendChild(media);
+            trigger.innerHTML = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">' +
+                '<path fill="none" stroke="currentColor" stroke-width="2" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>' +
+                '<span>Expand</span>';
+            media.parentElement.classList.add('expandable');
+            media.after(trigger);
             trigger.addEventListener('click', function () { open(img, trigger, caption); });
         });
     }
