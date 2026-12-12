@@ -37,6 +37,7 @@
     <link rel="icon" type="image/x-icon" href="../assests/favicon.ico">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assests/favicon.svg">
     <link rel="stylesheet" href="../index.css">
+    <script src="../site.js"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,14 +145,19 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
+            <a href="../index.html" class="logo" aria-label="PK. Praveen Kumar, home">PK<span>.</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
                 <li><a href="../all-blogs.html">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
-                <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                </button>
+                <a class="contact-button" href="../index.html#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+            </div>
             <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                 <span class="bars"></span>
             </button>
@@ -614,6 +620,5 @@ git push origin master
         <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
     </button>
 
-    <script src="../site.js" defer></script>
 </body>
 </html>

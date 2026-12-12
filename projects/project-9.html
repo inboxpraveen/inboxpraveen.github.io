@@ -37,6 +37,7 @@
     <link rel="icon" type="image/x-icon" href="../assests/favicon.ico">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assests/favicon.svg">
     <link rel="stylesheet" href="../index.css">
+    <script src="../site.js"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -139,14 +140,19 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="../index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
+            <a href="../index.html" class="logo" aria-label="PK. Praveen Kumar, home">PK<span>.</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="../all-projects.html" aria-current="location">Projects</a></li>
                 <li><a href="../all-blogs.html">Writing</a></li>
                 <li><a href="../about.html">About</a></li>
-                <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                </button>
+                <a class="contact-button" href="../index.html#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+            </div>
             <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                 <span class="bars"></span>
             </button>
@@ -217,7 +223,8 @@
             <h2>Design Decisions</h2>
             <p><strong>Give screenshots room.</strong> The directory offers a small preview of each project. In a write-up the same visitor may want to examine text, tables or model outputs in detail, so figures open in a larger viewer that also works with a keyboard.</p>
             <p><strong>Keep the reading column narrow.</strong> Long technical notes contain diagrams, tables and code alongside paragraphs. A bounded text column keeps line lengths manageable. Wide tables and snippets scroll inside their own containers on small screens.</p>
-            <p><strong>Respect the reader&rsquo;s motion settings.</strong> Interactive feedback and entrance transitions use the system motion preference. Direct links and native navigation remain usable with scripting disabled.</p>
+            <p><strong>Start with home.</strong> I live in Bengaluru, so the first thing you see is an illustration of Vidhana Soudha. The clock shows local time. The sun and moon double as a theme switch, and the choice carries through to the articles.</p>
+            <p><strong>Respect the reader&rsquo;s motion settings.</strong> The birds can be paused. If your device requests reduced motion, the skyline stays still and you can switch themes without a transition. Direct links and the speaker scoring comparison work with scripting disabled.</p>
 
             <h2>Challenges and lessons</h2>
             <p>The writing took longer than the first implementation. A repository can tell a reader how to install something, but a case study also has to explain why I chose an approach, how it failed and what the evaluation showed. Giving each project that space was the reason to build the portfolio in the first place.</p>
@@ -273,6 +280,5 @@
         <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
     </button>
 
-    <script src="../site.js" defer></script>
 </body>
 </html>

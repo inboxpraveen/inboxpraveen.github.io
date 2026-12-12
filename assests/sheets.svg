@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none" stroke="#265741" stroke-width="1.55">
+  <defs>
+    <g id="sheet">
+      <path fill="#cddfca" stroke-width="2" d="M0 0h205v205H0z"/>
+      <path d="M17.1 0v205M0 17.1h205"/>
+      <path d="M34.2 0v205M0 34.2h205"/>
+      <path d="M51.3 0v205M0 51.3h205"/>
+      <path d="M68.3 0v205M0 68.3h205"/>
+      <path d="M85.4 0v205M0 85.4h205"/>
+      <path d="M102.5 0v205M0 102.5h205"/>
+      <path d="M119.6 0v205M0 119.6h205"/>
+      <path d="M136.7 0v205M0 136.7h205"/>
+      <path d="M153.8 0v205M0 153.8h205"/>
+      <path d="M170.8 0v205M0 170.8h205"/>
+      <path d="M187.9 0v205M0 187.9h205"/>
+    </g>
+  </defs>
+  <use href="#sheet" transform="matrix(.97 .44 -.97 .44 310 274)"/>
+  <use href="#sheet" transform="matrix(.97 .44 -.97 .44 310 228)"/>
+  <use href="#sheet" transform="matrix(.97 .44 -.97 .44 310 182)"/>
+  <use href="#sheet" transform="matrix(.97 .44 -.97 .44 310 136)"/>
+  <use href="#sheet" transform="matrix(.97 .44 -.97 .44 310 90)"/>
+</svg>

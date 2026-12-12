@@ -1,11 +1,11 @@
 # Portfolio Website - Praveen Kumar
 
-A hand-built, dark-themed developer portfolio. Static HTML, one stylesheet, one script. No framework, no bundler, no build step.
+A personal portfolio with an illustrated view of Bengaluru and light and dark themes. Static HTML, one stylesheet, one script. No framework, no bundler, no build step.
 
 **Live:** [inboxpraveen.github.io](https://inboxpraveen.github.io)
 
 <p align="center">
-  <a href="https://inboxpraveen.github.io"><img src="assests/readme/home.webp" alt="Praveen Kumar’s portfolio with a speaker diarization experiment and selected work" width="900"></a>
+  <a href="https://inboxpraveen.github.io"><img src="assests/readme/home.webp" alt="Praveen Kumar’s portfolio with a Bengaluru skyline and three featured projects" width="900"></a>
 </p>
 
 ## Overview
@@ -28,17 +28,18 @@ Personal portfolio for Praveen Kumar, Principal AI Engineer & Solution Architect
 
 ## Features
 
-- **Homepage** with a scoring comparison from the speaker diarization experiment, three selected projects, recent writing and contact details
+- **Homepage** with local time in Bengaluru, three selected projects, brief questions about my work, an interactive speaker scoring comparison, recent writing and contact details
+- **Day and night** both the sun in the illustration and the button in the header switch the theme. The site remembers the choice in local storage when available. The birds have a separate pause button.
 - **Filterable project grid** - seven domain filters plus free-text search (press <kbd>/</kbd>), with a live result count and URL hash sync
-- **Project categories** group the directory by domain. Each card lists the tools used on that project
+- **Project categories** group the directory by domain. A project can appear in several categories. Each card lists the tools used on that project
 - **Deep project pages** - overview, motivation, architecture, screenshots, code walkthroughs and challenges, with an auto-generated table of contents, a reading-progress bar, and click-to-zoom screenshots
 - **Writing** - eight long-form technical articles that reuse the project page layout, with a searchable index, charts served as SVG, experiment scripts and source material linked from the articles
 - **Monochrome SVG icon set** injected from a single sprite, so nothing depends on how a given OS draws emoji
-- **WebP screenshots** - the image set went from 70 MB to 2.5 MB; originals are kept alongside
+- **WebP screenshots** keep the project pages small. Original PNGs are kept alongside the previews
 - **Accessible by default** - skip link, `main` landmark, `aria-current` navigation, visible focus rings, a keyboard-operable lightbox and content that can be read with scripting disabled
 - **Respects `prefers-reduced-motion`** throughout
 - **Findable** - every page has a canonical URL, Open Graph and Twitter cards, and JSON-LD: a consistent author identity across the pages, WebSite on the landing page, ProfilePage on About, CollectionPage on the two indexes, BlogPosting with breadcrumbs on posts, SoftwareSourceCode with breadcrumbs on projects. the metadata script generates the sitemap and Atom feed. The repository also includes robots.txt and a hand-written llms.txt guide
-- **Zero dependencies** - no npm, no CDN, no webfonts; deployed straight to GitHub Pages
+- **No build dependencies**. The site serves fonts and illustrations locally and deploys straight to GitHub Pages
 
 ## Project structure
 
@@ -59,7 +60,9 @@ inboxpraveen.github.io/
 │   └── site_meta.py        # Regenerates sitemap.xml and feed.xml from the pages
 ├── assests/
 │   ├── favicon.ico
-│   ├── Original.png
+│   ├── portfolio.png       # Social sharing preview
+│   ├── bengaluru.webp      # Skyline below the animated birds
+│   ├── fonts/              # Latin WOFF2 files and their OFL licenses
 │   ├── Resume.pdf
 │   └── readme/             # The screenshots above
 ├── projects/
@@ -77,7 +80,7 @@ Note: `assests/` is misspelled and stays that way - the path is baked into publi
 
 ## Design system
 
-The stylesheet defines the page gutters, section spacing, type sizes, and colors. The pages use graphite surfaces, solid blue links, and system fonts.
+The stylesheet defines both palettes, spacing and type sizes. Newsreader and DM Sans are self-hosted under the SIL Open Font License. The Bengaluru illustration was generated with OpenAI image generation. The sun, moon, stars and birds are independent CSS and SVG elements. The project covers use line drawings in `recall.svg`, `signal.svg` and `sheets.svg`.
 
 The two scoring conventions on the homepage use the first three rows of the [speaker diarization results](blogs/blog-5.html). Both views use the same scale. Selecting a convention updates the bars, the numbers and the description. The comparison also works with JavaScript disabled.
 
@@ -90,7 +93,7 @@ The shared script handles navigation, search and domain filters, code copying, r
 1. Create `projects/project-N.html` from an existing page as the template
 2. Drop screenshots into `projects/resources/project-N/` and generate `.webp` versions
 3. Add a card to the `.projects-grid` in `all-projects.html`:
-   - set `data-domain` to the project category
+   - set `data-domain` to the project category or a comma-separated list of categories
    - fill `data-search` with the title, domain, stack and a one-line hook so search finds it
 4. If the domain is new, add a filter button to `.filter-chips`
 5. Run `python tools/site_meta.py` to refresh the sitemap and feed. Update `llms.txt` by hand if the project belongs in the guide

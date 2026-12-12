@@ -16,10 +16,10 @@
     <meta property="og:description" content="The project exists; the write-up doesn't yet. It goes live once the architecture, the code walkthrough and the honest list of what broke are all written.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inboxpraveen.github.io/under-dev.html">
-    <meta property="og:image" content="https://inboxpraveen.github.io/assests/Original.png">
+    <meta property="og:image" content="https://inboxpraveen.github.io/assests/portfolio.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Praveen Kumar, Principal AI Engineer in Bengaluru, with the PK portfolio monogram">
+    <meta property="og:image:alt" content="Praveen Kumar, Principal AI Engineer and Solution Architect, beside an illustration of Bengaluru">
     <meta property="og:site_name" content="Praveen Kumar Portfolio">
     <meta property="og:locale" content="en_US">
     
@@ -27,14 +27,15 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Under Development - Praveen Kumar">
     <meta name="twitter:description" content="The project exists; the write-up doesn't yet. Check back once it's written.">
-    <meta name="twitter:image" content="https://inboxpraveen.github.io/assests/Original.png">
-    <meta name="twitter:image:alt" content="Praveen Kumar, Principal AI Engineer in Bengaluru, with the PK portfolio monogram">
+    <meta name="twitter:image" content="https://inboxpraveen.github.io/assests/portfolio.png">
+    <meta name="twitter:image:alt" content="Praveen Kumar, Principal AI Engineer and Solution Architect, beside an illustration of Bengaluru">
     
     <link rel="canonical" href="https://inboxpraveen.github.io/under-dev.html">
     <link rel="alternate" type="application/atom+xml" title="Praveen Kumar: notes from the workbench" href="https://inboxpraveen.github.io/feed.xml">
     <link rel="icon" type="image/x-icon" href="assests/favicon.ico">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assests/favicon.svg">
     <link rel="stylesheet" href="index.css">
+    <script src="site.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -42,14 +43,19 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
+            <a href="index.html" class="logo" aria-label="PK. Praveen Kumar, home">PK<span>.</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="all-projects.html">Projects</a></li>
                 <li><a href="all-blogs.html">Writing</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                </button>
+                <a class="contact-button" href="index.html#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+            </div>
             <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                 <span class="bars"></span>
             </button>
@@ -75,7 +81,6 @@
         </div>
     </footer>
 
-    <script src="site.js" defer></script>
 
 </body>
 </html>

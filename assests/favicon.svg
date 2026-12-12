@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
-  <title id="title">Praveen Kumar</title>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="#181b20" stroke="#515966" stroke-width="2"/>
-  <path fill="#eef0f3" fill-rule="evenodd" d="M9 16h13c8 0 13 4.5 13 12s-5 12-13 12h-5v9H9zm8 7v10h5c3.6 0 5.5-1.8 5.5-5s-1.9-5-5.5-5z"/>
-  <path fill="#94bcff" d="M37 16h7v12l7-12h8L49 32l11 17h-9l-7-12v12h-7z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PK">
+  <rect width="64" height="64" rx="13" fill="#1d1d19"/>
+  <g fill="#faf8f2">
+    <path fill-rule="evenodd" d="M4 16h15c8 0 13 3 13 10S27 37 19 37h-4v8l5 1v2H4v-2l4-1V19l-4-1zm11 3v15h3c4 0 6-3 6-8s-2-7-6-7z"/>
+    <path d="M28 16h15v2l-4 1v13l12-13-4-1v-2h13v2l-5 1-11 11 11 13-6 4-10-13v11l4 1v2H28v-2l4-1V19l-4-1z"/>
+  </g>
+  <circle cx="56" cy="46" r="4.5" fill="#ed572c"/>
 </svg>

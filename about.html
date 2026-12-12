@@ -14,10 +14,10 @@
     <meta property="og:description" content="Experience at TrellisSoft, from software engineering intern to principal engineer leading a team of 13 in Bengaluru.">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://inboxpraveen.github.io/about.html">
-    <meta property="og:image" content="https://inboxpraveen.github.io/assests/Original.png">
+    <meta property="og:image" content="https://inboxpraveen.github.io/assests/portfolio.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Praveen Kumar, Principal AI Engineer in Bengaluru, with the PK portfolio monogram">
+    <meta property="og:image:alt" content="Praveen Kumar, Principal AI Engineer and Solution Architect, beside an illustration of Bengaluru">
     <meta property="og:site_name" content="Praveen Kumar Portfolio">
     <meta property="og:locale" content="en_US">
 
@@ -26,14 +26,15 @@
     <meta name="twitter:creator" content="@InboxPraveen">
     <meta name="twitter:title" content="About Praveen Kumar | Principal AI Engineer">
     <meta name="twitter:description" content="Six years building speech intelligence, document processing and LLM automation for enterprise teams.">
-    <meta name="twitter:image" content="https://inboxpraveen.github.io/assests/Original.png">
-    <meta name="twitter:image:alt" content="Praveen Kumar, Principal AI Engineer in Bengaluru, with the PK portfolio monogram">
+    <meta name="twitter:image" content="https://inboxpraveen.github.io/assests/portfolio.png">
+    <meta name="twitter:image:alt" content="Praveen Kumar, Principal AI Engineer and Solution Architect, beside an illustration of Bengaluru">
 
     <link rel="canonical" href="https://inboxpraveen.github.io/about.html">
     <link rel="alternate" type="application/atom+xml" title="Praveen Kumar: notes from the workbench" href="https://inboxpraveen.github.io/feed.xml">
     <link rel="icon" type="image/x-icon" href="assests/favicon.ico">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assests/favicon.svg">
     <link rel="stylesheet" href="index.css">
+    <script src="site.js"></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,14 +104,19 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
+            <a href="index.html" class="logo" aria-label="PK. Praveen Kumar, home">PK<span>.</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="all-projects.html">Projects</a></li>
                 <li><a href="all-blogs.html">Writing</a></li>
                 <li><a href="about.html" aria-current="page">About</a></li>
-                <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                </button>
+                <a class="contact-button" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+            </div>
             <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                 <span class="bars"></span>
             </button>
@@ -124,19 +130,23 @@
             <div class="container">
                 <div class="hero-content">
                     <h1>Praveen Kumar</h1>
-                    <p class="hero-subtitle">Principal AI Engineer at TrellisSoft</p>
+                    <p class="hero-subtitle">Principal AI Engineer &amp; Solution Architect at TrellisSoft</p>
                     <p class="hero-description">
                         I build software for people who need to find answers in calls, documents and databases.
                         Two recent projects are a desktop transcription app that runs on a laptop CPU and a
                         <a href="projects/project-2.html">document analytics platform</a> that checks its own SQL.
                     </p>
+                    <div class="intro-actions">
+                        <a class="home-button" href="assests/Resume.pdf" download>Résumé <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a>
+                        <a class="home-text-link" href="#experience">My experience <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></a>
+                    </div>
                 </div>
                 <aside class="profile-card" aria-label="Profile at a glance">
                     <dl class="profile-facts">
                         <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
                         <div><dt>In AI since</dt><dd>2020</dd></div>
-                        <div><dt>Portfolio</dt><dd><a href="all-projects.html">16 projects and case studies</a></dd></div>
-                        <div><dt>Writing</dt><dd><a href="all-blogs.html">7 engineering articles</a></dd></div>
+                        <div><dt>Portfolio</dt><dd><a href="all-projects.html">17 projects and case studies</a></dd></div>
+                        <div><dt>Writing</dt><dd><a href="all-blogs.html">8 engineering articles</a></dd></div>
                     </dl>
 
                     <div class="tag-row">
@@ -190,10 +200,9 @@
                         <p class="timeline-when">August 2020 to June 2023</p>
                         <h3 class="timeline-what">AI Engineer, TrellisSoft</h3>
                         <p>
-                            NLP, speech recognition and computer vision models in production: chatbots,
-                            sentiment analysis, document recognition, with the semi-supervised data pipelines and
-                            retraining workflows that kept them current. Brainiac of the Quarter in 2021, Employee
-                            of the Quarter in 2022 and 2023.
+                            I built chatbots and models for speech recognition, sentiment analysis and document
+                            recognition. I also built the data pipelines to retrain them. I received Brainiac of
+                            the Quarter in 2021 and Employee of the Quarter in 2022 and 2023.
                         </p>
                     </div>
                     <div class="timeline-item">
@@ -326,6 +335,5 @@
         <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
     </button>
 
-    <script src="site.js" defer></script>
 </body>
 </html>

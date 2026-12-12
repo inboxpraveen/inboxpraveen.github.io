@@ -15,10 +15,10 @@
     <meta property="og:description" content="Praveen Kumar, Principal AI Engineer in Bengaluru. Explore projects and experiments in agent memory, speech, document AI, model training and inference.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inboxpraveen.github.io/">
-    <meta property="og:image" content="https://inboxpraveen.github.io/assests/Original.png">
+    <meta property="og:image" content="https://inboxpraveen.github.io/assests/portfolio.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Praveen Kumar, Principal AI Engineer in Bengaluru, with the PK portfolio monogram">
+    <meta property="og:image:alt" content="Praveen Kumar, Principal AI Engineer and Solution Architect, beside an illustration of Bengaluru">
     <meta property="og:site_name" content="Praveen Kumar Portfolio">
     <meta property="og:locale" content="en_US">
 
@@ -27,14 +27,16 @@
     <meta name="twitter:creator" content="@InboxPraveen">
     <meta name="twitter:title" content="Praveen Kumar - Principal AI Engineer &amp; Solution Architect">
     <meta name="twitter:description" content="Praveen Kumar, Principal AI Engineer in Bengaluru. Explore projects and experiments in agent memory, speech, document AI, model training and inference.">
-    <meta name="twitter:image" content="https://inboxpraveen.github.io/assests/Original.png">
-    <meta name="twitter:image:alt" content="Praveen Kumar, Principal AI Engineer in Bengaluru, with the PK portfolio monogram">
+    <meta name="twitter:image" content="https://inboxpraveen.github.io/assests/portfolio.png">
+    <meta name="twitter:image:alt" content="Praveen Kumar, Principal AI Engineer and Solution Architect, beside an illustration of Bengaluru">
 
     <link rel="canonical" href="https://inboxpraveen.github.io/">
     <link rel="alternate" type="application/atom+xml" title="Praveen Kumar: notes from the workbench" href="https://inboxpraveen.github.io/feed.xml">
     <link rel="icon" type="image/x-icon" href="assests/favicon.ico">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assests/favicon.svg">
+    <link rel="preload" as="image" href="assests/bengaluru.webp">
     <link rel="stylesheet" href="index.css">
+    <script src="site.js"></script>
 
     <script type="application/ld+json">
 {
@@ -118,14 +120,19 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-container">
-            <a href="index.html" class="logo" aria-label="Praveen Kumar, home">Praveen Kumar</a>
+            <a href="index.html" class="logo" aria-label="PK. Praveen Kumar, home">PK<span>.</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="all-projects.html">Projects</a></li>
                 <li><a href="all-blogs.html">Writing</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="https://github.com/inboxpraveen" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                </button>
+                <a class="contact-button" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+            </div>
             <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
                 <span class="bars"></span>
             </button>
@@ -133,25 +140,126 @@
     </nav>
 
     <main id="main" class="home-main">
-        <section class="intro container" aria-labelledby="intro-name">
-            <div class="intro-copy">
-                <h1 id="intro-name">Praveen Kumar</h1>
-                <p class="intro-role">Principal AI Engineer &amp; Solution Architect</p>
-                <p class="intro-description">At TrellisSoft in Bengaluru, I build systems that transcribe meetings and help people find answers in company documents.</p>
-                <div class="intro-actions">
-                    <a class="home-button" href="all-projects.html">Explore projects</a>
-                    <a class="home-text-link" href="assests/Resume.pdf">Résumé (PDF)</a>
+        <section class="intro" aria-labelledby="intro-name">
+            <div class="container">
+                <div class="intro-copy">
+                    <p class="local-time">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.9-8 12-8 12S4 15.9 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3"/></svg>
+                        Bengaluru, India <time data-local-time hidden></time>
+                    </p>
+                    <h1 id="intro-name">Praveen Kumar<span>.</span></h1>
+                    <p class="intro-role">Principal AI Engineer <em>&amp;</em> Solution Architect</p>
+                    <p class="intro-description">I lead a team of 13 engineers at <a href="about.html#experience">TrellisSoft</a>. We build tools that turn conversations into meeting notes and help people find answers in company documents.</p>
+                    <div class="intro-actions">
+                        <a class="home-button" href="#selected-work">View my work <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></a>
+                        <a class="resume-button" href="assests/Resume.pdf" download aria-label="Download résumé (PDF)">Résumé <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a>
+                    </div>
+                    <div class="intro-socials" role="group" aria-label="Connect with me">
+                        <a href="https://github.com/inboxpraveen" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+                        <a href="https://www.linkedin.com/in/praveen-kumar-inbox/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+                        <a href="https://x.com/InboxPraveen" aria-label="X" title="X"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></a>
+                        <a href="mailto:inboxpraveen.17@gmail.com" aria-label="Email Praveen" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-envelope"></use></svg></a>
+                    </div>
                 </div>
             </div>
-            <article class="experiment" aria-labelledby="experiment-heading">
+            <div class="city">
+                <div class="sky">
+                    <div class="stars"></div>
+                    <button type="button" class="sun" aria-label="Switch to dark mode" disabled></button>
+                    <img src="assests/bengaluru.webp" alt="" width="1536" height="1024" fetchpriority="high">
+                    <div class="flock" aria-hidden="true">
+                        <svg viewBox="0 0 40 18"><path id="swift" d="M0 1Q12 2 18 9Q25 1 40 2Q25 6 21 13L23 17L17 14Q9 5 0 1Z"/></svg>
+                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
+                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
+                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
+                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
+                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
+                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
+                    </div>
+                </div>
+                <button class="motion-control" type="button" aria-label="Pause animation" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="selected-work" class="home-section container" aria-labelledby="work-heading">
+            <div class="home-section-head">
+                <h2 id="work-heading">Selected work</h2>
+                <a class="home-text-link" href="all-projects.html">All projects <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+            </div>
+            <div class="work-grid">
+                <article class="work-tile">
+                    <a class="cover memory" href="projects/project-16.html">
+                        <h3>relock</h3>
+                        <span>Agent memory</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg>
+                        <img src="assests/recall.svg" width="480" height="300" alt="">
+                    </a>
+                    <p>When an API changes, an agent can keep making the same mistake. I built relock to replace the outdated rule and keep a history of every fix.</p>
+                </article>
+                <article class="work-tile">
+                    <a class="cover audio" href="projects/project-8.html">
+                        <h3>MoM AI</h3>
+                        <span>Speech recognition</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg>
+                        <img src="assests/signal.svg" width="480" height="300" alt="">
+                    </a>
+                    <p>I kept losing track of decisions in my meeting notes. This app takes a recording and pulls out what we agreed on and what to do next.</p>
+                </article>
+                <article class="work-tile">
+                    <a class="cover data" href="projects/project-14.html">
+                        <h3>CleanFrame</h3>
+                        <span>Data engineering</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg>
+                        <img src="assests/sheets.svg" width="480" height="300" alt="">
+                    </a>
+                    <p>Does your spreadsheet treat Bengaluru, Bangalore and BLR as three cities? I built CleanFrame to fix that once and reuse the recipe on next month’s file.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="short-version" class="home-section container split" aria-labelledby="about-heading">
+            <div>
+                <h2 id="about-heading">A little about me</h2>
+                <a class="home-text-link" href="about.html">Experience and toolkit <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+            </div>
+            <div class="questions">
+                <details open>
+                    <summary>How did I get here?</summary>
+                    <p>I joined TrellisSoft as an intern in January 2020, while I was finishing my computer science degree in Bengaluru. I started out building chatbots and speech recognition models. Today I lead the team and still spend time testing how those systems behave on real calls.</p>
+                </details>
+                <details>
+                    <summary>What does leading a team involve?</summary>
+                    <p>I work with engineers on how to share GPU time across customers and with product teams on what’s good enough to release. Before we hand a system over, I walk the team through a failure and show them how to trace it in the logs.</p>
+                </details>
+                <details>
+                    <summary>Where do I start on a new project?</summary>
+                    <p>For speech, I ask for a recording the recognizer struggles with. For document search, I ask which passage a reviewer would accept as evidence. Those examples become my first set of tests.</p>
+                </details>
+                <details>
+                    <summary>What do I explore on my own?</summary>
+                    <p>I like seeing what happens inside the tools I use. In <a href="projects/project-13.html">Py Internals</a>, you can step through Python and watch objects move through memory. I also spent time finding out <a href="blogs/blog-1.html">how fast I could run a language model on my laptop</a>.</p>
+                </details>
+            </div>
+        </section>
+
+        <section id="experiment" class="home-section container split" aria-labelledby="experiment-heading">
+            <div>
                 <h2 id="experiment-heading">Who spoke when?</h2>
-                <p>Diarization error on 16 held-out AMI meetings, with speech boundaries supplied.</p>
+                <p>In a meeting, two people often talk at once. Should a system lose points for missing the second voice?</p>
+                <p>I tested three ways of identifying speakers on the same 16 AMI meetings. Switch the rules for overlapping voices and timing to see how the results change.</p>
+                <a class="home-text-link" href="blogs/blog-5.html">Read the experiment <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+            </div>
+            <div class="experiment">
+                <h3>Speaker identification errors</h3>
+                <p>All three systems knew when speech started and stopped. Lower scores are better.</p>
                 <fieldset class="scoring">
-                    <legend>Scoring convention</legend>
-                    <input id="score-kaldi" type="radio" name="scoring" checked>
-                    <label for="score-kaldi">Kaldi</label>
-                    <input id="score-full" type="radio" name="scoring">
-                    <label for="score-full">Full</label>
+                    <legend class="sr-only">Scoring convention</legend>
+                    <input class="sr-only" id="score-kaldi" type="radio" name="scoring" checked>
+                    <label for="score-kaldi">Ignore overlap</label>
+                    <input class="sr-only" id="score-full" type="radio" name="scoring">
+                    <label for="score-full">Count overlap</label>
                     <ul class="score-plot" aria-label="Diarization error rate on a zero to 30 percent scale. Lower is better.">
                         <li style="--kaldi: 9.82; --full: 25.06">
                             <span>Stock back-end</span>
@@ -170,43 +278,15 @@
                         </li>
                     </ul>
                     <div class="score-axis" aria-hidden="true"><span>0%</span><span>30%</span></div>
-                    <p class="score-caption"><span class="kaldi-score">Excludes overlapping speech and allows 0.25 seconds at turn boundaries.</span><span class="full-score">Includes overlapping speech and scores turn boundaries without a tolerance.</span></p>
+                    <p class="score-caption" aria-live="polite"><span class="kaldi-score">Kaldi scoring ignores simultaneous speech and allows 0.25 seconds either side of a speaker change.</span><span class="full-score">Full scoring counts both voices and requires exact timing. The best system’s error rises from 3.17% to 20.97%.</span></p>
                 </fieldset>
-                <a class="home-text-link" href="blogs/blog-5.html">Read the experiment</a>
-            </article>
-        </section>
-
-        <section id="selected-work" class="home-section container" aria-labelledby="work-heading">
-            <div class="home-section-head">
-                <h2 id="work-heading">Selected work</h2>
-                <a class="home-text-link" href="all-projects.html">All projects</a>
-            </div>
-            <div class="work-grid">
-                <article class="work-tile">
-                    <div class="work-image"><img src="projects/resources/project-14/Quality-Report.webp" alt="Data quality report from a CleanFrame recipe" width="1080" height="1160" loading="lazy"></div>
-                    <p class="work-topic">Data engineering</p>
-                    <h3><a href="projects/project-14.html">CleanFrame</a></h3>
-                    <p>Turn a messy spreadsheet into a reusable cleaning recipe that runs offline in pandas.</p>
-                </article>
-                <article class="work-tile">
-                    <div class="work-image"><img src="projects/resources/project-16/Header.webp" alt="relock revises the orders API date rule from MM/DD/YYYY to YYYY-MM-DD" width="1600" height="900" loading="lazy"></div>
-                    <p class="work-topic">Agent memory</p>
-                    <h3><a href="projects/project-16.html">relock</a></h3>
-                    <p>When an API changes, replace the stale rule in your agent’s memory. The next recall returns the correction.</p>
-                </article>
-                <article class="work-tile">
-                    <div class="work-image"><img src="projects/resources/project-13/Interactive-Lab-Example.webp" alt="An interactive Python lesson showing code alongside its memory state" width="1600" height="860" loading="lazy"></div>
-                    <p class="work-topic">Interactive learning</p>
-                    <h3><a href="projects/project-13.html">Py Internals</a></h3>
-                    <p>Step through Python one line at a time and see what happens on the stack and the heap.</p>
-                </article>
             </div>
         </section>
 
         <section id="writing" class="home-section container" aria-labelledby="writing-heading">
             <div class="home-section-head">
-                <h2 id="writing-heading">Writing</h2>
-                <a class="home-text-link" href="all-blogs.html">All writing</a>
+                <h2 id="writing-heading">Recent writing</h2>
+                <a class="home-text-link" href="all-blogs.html">All writing <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
             </div>
             <div class="notes-list">
                 <article class="note-row">
@@ -230,29 +310,25 @@
             </div>
         </section>
 
-        <section id="short-version" class="home-section container" aria-labelledby="about-heading">
-            <div class="home-about">
-                <div>
-                    <h2 id="about-heading">How I work</h2>
-                </div>
-                <div>
-                    <p>A meeting transcript has to be easy to correct. A failed job has to be safe to retry. Those details take up much of my engineering time. I also maintain <a href="https://inboxpraveen.github.io/ThinkLess/">ThinkLess</a> for routing routine agent decisions and <a href="https://inboxpraveen.github.io/Cleanframe/">CleanFrame</a> for repeatable data cleaning.</p>
-                    <a class="home-text-link" href="about.html">Experience and toolkit</a>
-                </div>
+        <section id="contact" class="home-section container split" aria-labelledby="contact-heading">
+            <div>
+                <h2 id="contact-heading">Get in touch</h2>
+                <p>Have a question about an experiment, a project in mind, or a tricky recording? Email me.</p>
             </div>
-        </section>
-        <section id="contact" class="home-section container" aria-labelledby="contact-heading">
-            <div class="home-contact">
-                <h2 id="contact-heading">Contact</h2>
-                <div>
+            <div>
+                <div class="email">
                     <a class="email-link" href="mailto:inboxpraveen.17@gmail.com">inboxpraveen.17@gmail.com</a>
-                    <div class="profile-links-text" aria-label="Public profiles">
-                        <a href="https://github.com/inboxpraveen">GitHub</a>
-                        <a href="https://www.linkedin.com/in/praveen-kumar-inbox/">LinkedIn</a>
-                        <a href="https://huggingface.co/inboxpraveen">Hugging Face</a>
-                        <a href="https://pypi.org/user/inboxpraveen/">PyPI</a>
-                        <a href="https://x.com/InboxPraveen">X</a>
-                    </div>
+                    <button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address" hidden>
+                        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                    </button>
+                    <span class="copy-status" role="status"></span>
+                </div>
+                <div class="profile-links-text" aria-label="Public profiles">
+                    <a href="https://github.com/inboxpraveen">GitHub</a>
+                    <a href="https://www.linkedin.com/in/praveen-kumar-inbox/">LinkedIn</a>
+                    <a href="https://huggingface.co/inboxpraveen">Hugging Face</a>
+                    <a href="https://pypi.org/user/inboxpraveen/">PyPI</a>
+                    <a href="https://x.com/InboxPraveen">X</a>
                 </div>
             </div>
         </section>
@@ -262,9 +338,9 @@
         <div class="container footer-grid">
             <p class="footer-note">&copy; <span data-year>2026</span> Praveen Kumar</p>
             <p class="footer-note"><a href="feed.xml">Atom feed</a> &middot; <a href="https://github.com/inboxpraveen/inboxpraveen.github.io">Site source</a></p>
+            <a class="home-text-link" href="#main">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
         </div>
     </footer>
 
-    <script src="site.js" defer></script>
 </body>
 </html>
