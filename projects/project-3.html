@@ -228,14 +228,37 @@
             </ul>
 
             <h2>Technical Architecture</h2>
-            <figure class="content-figure">
-                <img src="resources/project-3/Architecture.webp" alt="Architecture: an offline training pipeline of load, filter, features, TF-IDF with SVD and top-50 cosine neighbours writes a model directory that the Django app memory-maps and serves" width="1800" height="1100" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="An offline training script writes a small model directory, and the Django app memory-maps it to answer searches">
+                <div class="flow-lane">
+                    <p class="flow-name">Offline <code>training/train.py</code></p>
+                    <ol class="flow-steps">
+                        <li><b>Load</b> Reads a TMDB-shaped CSV with genres, keywords, studios, overview and tagline.</li>
+                        <li><b>Filter</b> Keeps released films with at least 5, 50 or 500 votes. Drops duplicate titles.</li>
+                        <li><b>Features</b> Joins genres (counted twice), stemmed keywords, studios, countries, plot and tagline into one text.</li>
+                        <li><b>Vectorise</b> TF-IDF over one and two word terms, then SVD down to 500 dimensions.</li>
+                        <li><b>Neighbours</b> Cosine similarity in 1,024-row chunks. Keeps the top 50 per film.</li>
+                    </ol>
+                </div>
+                <p class="flow-link">writes the model files</p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Model directory <span>a demo model is committed</span></p>
+                    <ul class="flow-steps">
+                        <li><b>Film details</b> <code>movie_metadata.parquet</code> holds title, year, genres, rating and poster.</li>
+                        <li><b>Neighbours</b> <code>neighbors_idx.npy</code> and <code>neighbors_scores.npy</code> hold 50 ids and scores per film.</li>
+                        <li><b>Lookup and settings</b> <code>title_to_idx.json</code> maps titles to rows. <code>config.json</code> holds the movie count, top_k and SVD size.</li>
+                    </ul>
+                </div>
+                <p class="flow-link">read-only, memory-mapped</p>
+                <div class="flow-lane">
+                    <p class="flow-name">Online <span>Django app</span></p>
+                    <ol class="flow-steps">
+                        <li><b>Browser</b> A search box with autocomplete, and a progress bar while the model loads.</li>
+                        <li><b>Django views</b> Serve the page, search, model status and health check.</li>
+                        <li><b>Recommender</b> Matches the title by exact, prefix, substring, then fuzzy, and reads its row of neighbours.</li>
+                        <li><b>Response</b> 15 cards with rating, genres, similarity, poster, and Google and IMDb links.</li>
+                    </ol>
+                </div>
             </figure>
-            <div class="diagram-container">
-                <p>
-                    Feature Engineering → TF-IDF → SVD (500 dimensions) → Top-50 Cosine Neighbours → Memory-Mapped Lookup
-                </p>
-            </div>
 
             <h3>Core ML Pipeline</h3>
             <div class="tech-stack">

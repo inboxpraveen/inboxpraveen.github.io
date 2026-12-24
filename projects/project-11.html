@@ -303,13 +303,47 @@ Loss = mean((Input - Output)²)  →  minimize reconstruction error</code></pre>
             </div>
 
             <h2>Architecture</h2>
-            <figure class="content-figure">
-                <img src="./resources/project-11/Architecture.webp" alt="Architecture: data loading, the convolutional encoder and decoder with tensor shapes, the three model variants, and the retrieval and morphing applications" width="1600" height="1000" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="One data path feeds three autoencoders, with the convolutional network shown in detail, and the saved models drive retrieval and morphing">
+                <div class="flow-lane">
+                    <p class="flow-name">Data <code>main.py</code></p>
+                    <ol class="flow-steps">
+                        <li><b>Load</b> 13,233 LFW faces through scikit-learn, or your own folder with <code>--data-dir</code>.</li>
+                        <li><b>Prepare</b> Resizes to 32x32x3 and scales pixels to [-0.5, 0.5].</li>
+                        <li><b>Split</b> 90 percent to train, 10 percent to validate.</li>
+                    </ol>
+                </div>
+                <p class="flow-link">training images</p>
+                <div class="flow-lane">
+                    <p class="flow-name">Convolutional autoencoder <span>3x3 kernels, ReLU</span></p>
+                    <ol class="flow-steps">
+                        <li><b>Input</b> A 32x32x3 image.</li>
+                        <li><b>Encoder</b> Four Conv2D and MaxPool blocks: 16x16x32, 8x8x64, 4x4x128, 2x2x256. Then flattened to 1,024.</li>
+                        <li><b>Code</b> A linear dense layer of 32 or 512 numbers.</li>
+                        <li><b>Decoder</b> Dense 1,024, reshaped to 2x2x256. Transposed convolutions: 4x4x128, 8x8x64, 16x16x32.</li>
+                        <li><b>Output</b> A last transposed convolution gives 32x32x3, with linear output.</li>
+                    </ol>
+                </div>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Three models <span>one interface, MSE loss, Adamax</span></p>
+                    <ul class="flow-steps">
+                        <li><b>Linear</b> One dense layer down to 32 numbers and one back up, no activations. 199,712 parameters.</li>
+                        <li><b>Convolutional</b> The network above with a 32-number code. 843,171 parameters.</li>
+                        <li><b>Denoising</b> The same network with a 512-number code, fresh noise every epoch and a clean target. 1,826,691 parameters.</li>
+                    </ul>
+                </div>
+                <p class="flow-link"><span>convolutional and denoising runs save weights and <code>model_config.json</code></span></p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Use the trained model</p>
+                    <ul class="flow-steps">
+                        <li><b>Retrieval</b> Encodes every training image once, then finds the closest codes for a query with k-NN.</li>
+                        <li><b>Morphing</b> Blends the codes of two images step by step and decodes each blend.</li>
+                    </ul>
+                </div>
             </figure>
             <p>
-                The top band is the data path that every mode shares: LFW or your own folder, scaled to [-0.5, 0.5]
-                and split 90/10. The second band is the convolutional network with the shape after every block. The
-                third shows how the three models differ, and the bottom band shows what the saved encoder and decoder
+                The top lane is the data path that every mode shares: LFW or your own folder, scaled to [-0.5, 0.5]
+                and split 90/10. The second lane is the convolutional network with the shape after every block. The
+                third shows how the three models differ, and the bottom lane shows what the saved encoder and decoder
                 are used for.
             </p>
 

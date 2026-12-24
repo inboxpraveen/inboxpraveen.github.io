@@ -228,8 +228,25 @@
                 a test that runs the demo.
             </p>
 
-            <figure class="content-figure">
-                <img src="./resources/project-5/Architecture.webp" alt="Learning path through the 28 algorithms in five stages: foundations, core classifiers, unsupervised learning, boosting and specialised methods, with a panel showing that each folder holds an implementation, a guide and a smoke test" width="1600" height="1040" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="The 28 algorithms in five stages, in reading order, and the three things that come with each one">
+                <div class="flow-lane">
+                    <p class="flow-name">Learning path <span>28 algorithms in reading order</span></p>
+                    <ol class="flow-steps">
+                        <li><b>Foundations</b> 1 to 4. Linear, multiple, ridge and logistic regression.</li>
+                        <li><b>Core classifiers</b> 5 to 9. KNN, decision trees, random forests, SVM and Naive Bayes.</li>
+                        <li><b>Unsupervised</b> 10 to 14. k-Means, PCA, hierarchical clustering, Apriori and t-SNE.</li>
+                        <li><b>Boosting</b> 15 to 19. AdaBoost, gradient boosting, XGBoost, LightGBM and CatBoost.</li>
+                        <li><b>Specialised</b> 20 to 28. Isolation Forest, mixtures, UMAP, HMM, autoencoders, LDA, Prophet, ranking and matrix factorization.</li>
+                    </ol>
+                </div>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">With every algorithm</p>
+                    <ul class="flow-steps">
+                        <li><b>Implementation</b> One <code>.py</code> file in plain NumPy, with every parameter documented and a demo at the bottom.</li>
+                        <li><b>Guide</b> One <code>.md</code> file: a Quick Start with real output, the intuition, then the maths mapped onto the code.</li>
+                        <li><b>Test</b> A shared suite runs every demo as a script and fails on a non-zero exit code.</li>
+                    </ul>
+                </div>
             </figure>
 
             <div class="table-container">

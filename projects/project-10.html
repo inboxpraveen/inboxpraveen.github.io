@@ -284,8 +284,27 @@
                 The system is split into an offline training phase and an online serving phase. Training does the
                 cleaning and scaling once, so that a request only has to score one player against the rest.
             </p>
-            <figure class="content-figure">
-                <img src="./resources/project-10/Architecture.webp" alt="Architecture: training/train.py loads, cleans, standardizes and saves the CSVs as small model files; the Flask app loads them at import and the PlayerRecommender scores every player with one matrix-vector product, masks by position and age, and returns the top N to the browser as JSON" width="1800" height="1100" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="A training script turns the FC 25 CSV files into two small model files, and the Flask app loads them to answer each request">
+                <div class="flow-lane">
+                    <p class="flow-name">Offline <code>training/train.py</code></p>
+                    <ol class="flow-steps">
+                        <li><b>Load</b> Reads the FC 25 CSV files for men and women.</li>
+                        <li><b>Clean</b> Drops rows missing ratings, removes duplicate names and adds a position group.</li>
+                        <li><b>Standardize</b> Turns 35 numeric attributes into z-scores and keeps each mean and standard deviation.</li>
+                        <li><b>Save</b> Writes one compressed file per model: 1.9 MB for men, 0.2 MB for women.</li>
+                    </ol>
+                </div>
+                <p class="flow-link"><span><code>male_model.pkl</code> and <code>female_model.pkl</code>, loaded once at import</span></p>
+                <div class="flow-lane">
+                    <p class="flow-name">Online <span>Flask app, models held in memory</span></p>
+                    <ol class="flow-steps">
+                        <li><b>Request</b> The single-page frontend calls the JSON API.</li>
+                        <li><b>Find the player</b> <code>PlayerRecommender</code> resolves the name.</li>
+                        <li><b>Score</b> One matrix-vector product scores every player, in about 5 ms.</li>
+                        <li><b>Filter</b> Masks out other position groups and age gaps, then takes the top N.</li>
+                        <li><b>Show</b> The browser gets JSON and draws radar charts with Chart.js.</li>
+                    </ol>
+                </div>
             </figure>
             <ol>
                 <li><strong>Data preparation:</strong> The training script reads the FC 25 CSV, drops rows missing ratings, removes duplicate names, and assigns each player a position group: Goalkeeper, Defender, Midfielder or Forward.</li>

@@ -539,6 +539,9 @@ html:not(.gl) .career-line { display: none; }
 .flow-steps b { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .25rem; font-size: 1.14rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
 .flow-lane:not(.is-set) .flow-steps li:not(:last-child) b::after { content: ""; flex: none; width: 1.5rem; height: .72rem; background: var(--spot); clip-path: polygon(0 38%, 58% 38%, 58% 0, 100% 50%, 58% 100%, 58% 62%, 0 62%); }
 .flow-steps code { font-size: .86em; }
+@media (min-width: 600px) { .content-section .flow-steps:is(:has(> :nth-child(5):last-child), :has(> :nth-child(6):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .content-section .flow-steps:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem 1.15rem; } }
+@media (max-width: 599px) { .content-section .flow-steps { grid-template-columns: minmax(0, 1fr); } .flow-lane:not(.is-set) .flow-steps li:not(:last-child) b::after { rotate: 90deg; } }
 .content-section .flow-link { display: flex; align-items: center; gap: .7rem; margin: 0; padding: 0 0 .95rem; font: 500 1.02rem/1.35 var(--display); color: var(--ink-2); }
 .flow-link::before { content: ""; flex: none; width: .72rem; height: 1.5rem; background: var(--spot); clip-path: polygon(38% 0, 62% 0, 62% 58%, 100% 58%, 50% 100%, 0 58%, 38% 58%); }
 .flow-link.is-up::before { rotate: 180deg; }

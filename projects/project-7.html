@@ -290,8 +290,37 @@
             </figure>
 
             <h3>The shape of the pipeline</h3>
-            <figure class="content-figure">
-                <img src="./resources/project-7/Architecture.webp" alt="Diagram of the indexing and search flows around the fingerprint store" width="1800" height="900" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="Indexing turns audio files into hashes in the fingerprint store, and searching runs the same pipeline and looks its hashes up there">
+                <div class="flow-lane">
+                    <p class="flow-name">Index</p>
+                    <ol class="flow-steps">
+                        <li><b>Files</b> WAV, FLAC, MP3, OGG and AIFF. M4A and video need ffmpeg.</li>
+                        <li><b>Indexer</b> Scans the folder and checks for duplicates, as a background job with progress.</li>
+                        <li><b>Decode</b> Streams the audio in chunks at 11,025 Hz mono, so memory stays flat.</li>
+                        <li><b>Find peaks</b> Builds a spectrogram chunk by chunk and keeps its local maxima.</li>
+                        <li><b>Pair hashes</b> Pairs nearby peaks into 36-bit hashes, each with its frame.</li>
+                    </ol>
+                </div>
+                <p class="flow-link">writes hashes</p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Fingerprint store <span>an index from hash to track and frame</span></p>
+                    <ul class="flow-steps">
+                        <li><b>SQLite</b> The default.</li>
+                        <li><b>PostgreSQL</b> For several processes.</li>
+                        <li><b>In memory</b> For tests.</li>
+                    </ul>
+                </div>
+                <p class="flow-link is-up">looks up hashes</p>
+                <div class="flow-lane">
+                    <p class="flow-name">Search</p>
+                    <ol class="flow-steps">
+                        <li><b>Query</b> A short clip, a microphone recording or a whole call.</li>
+                        <li><b>Entry point</b> The API, command line and web UI all use the same engine.</li>
+                        <li><b>Same pipeline</b> Decodes, finds peaks and pairs hashes exactly as when indexing.</li>
+                        <li><b>Matcher</b> Shared hashes vote for a time offset, and the spikes are scored.</li>
+                        <li><b>Result</b> <code>identify</code> gives the best track, <code>occurrences</code> every span with its times.</li>
+                    </ol>
+                </div>
                 <figcaption>Indexing and searching share one pipeline. The fingerprint store sits between them.</figcaption>
             </figure>
 

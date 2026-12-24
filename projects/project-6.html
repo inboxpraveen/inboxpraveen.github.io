@@ -337,8 +337,45 @@
             </div>
 
             <h3>How the Pieces Fit</h3>
-            <figure class="content-figure">
-                <img src="./resources/project-6/Architecture.webp" alt="HabitFlow architecture: a browser tab talks JSON to a local Flask app, which reads and writes one SQLite file; a GitHub Actions pipeline tests, builds and packages the installer" width="1600" height="900" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="A browser tab talks to a local Flask app, which keeps its data in one SQLite file, and a separate pipeline builds each release">
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Browser tab <span>HTML, CSS and JavaScript</span></p>
+                    <ul class="flow-steps">
+                        <li><b>Today</b> Streak chips, a progress ring and the monthly grid.</li>
+                        <li><b>Dashboard</b> Insights, streaks, weekday rhythm and the yearly chart.</li>
+                        <li><b>Bundled assets</b> Chart.js and the fonts ship inside the app, so it makes no outside calls.</li>
+                    </ul>
+                </div>
+                <p class="flow-link">HTTP and JSON both ways, on 127.0.0.1 only</p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Flask app <code>app.py</code></p>
+                    <ul class="flow-steps">
+                        <li><b>Startup</b> Tries four ports and reuses a running copy. The packaged app exits 120 seconds after the tab closes.</li>
+                        <li><b>Guards</b> Rejects any request whose host is not localhost.</li>
+                        <li><b>Habits and check-ins</b> Add, edit, remove or restore a habit, and toggle a day.</li>
+                        <li><b>Insights and stats</b> Streaks, weekday rhythm, month and year.</li>
+                        <li><b>Backup and export</b> One JSON file to back up or restore, and an Excel workbook with three sheets.</li>
+                    </ul>
+                </div>
+                <p class="flow-link">reads and writes with sqlite3</p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">SQLite <code>habits.db</code></p>
+                    <ul class="flow-steps">
+                        <li><b>Habits</b> Name, emoji, colour, and the dates tracking started and stopped.</li>
+                        <li><b>Completions</b> One row per habit per day.</li>
+                    </ul>
+                </div>
+                <div class="flow-lane">
+                    <p class="flow-name">Release pipeline <span>GitHub Actions, on a version tag</span></p>
+                    <ol class="flow-steps">
+                        <li><b>Tag</b> Push a version tag.</li>
+                        <li><b>Test</b> Runs pytest on a clean runner.</li>
+                        <li><b>Build</b> PyInstaller makes a one-folder app.</li>
+                        <li><b>Smoke test</b> The built app must answer <code>/api/health</code>.</li>
+                        <li><b>Package</b> An Inno Setup installer and a portable zip.</li>
+                        <li><b>Release</b> Both files are attached on GitHub.</li>
+                    </ol>
+                </div>
                 <figcaption>One local process serves the pages and the API and keeps all state in one SQLite file. The release pipeline is a separate path that ends in a GitHub Release.</figcaption>
             </figure>
 

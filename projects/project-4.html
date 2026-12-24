@@ -298,14 +298,43 @@
 
             <h2>How It Works</h2>
 
-            <figure class="content-figure">
-                <img src="./resources/project-4/Architecture.webp" alt="Speech Annotation Tool architecture: a pipeline of scan, chunk, transcribe, review and export; one Python process with a Flask app, a job runner and engines that are local or hosted; and storage in SQLite and the data folder" width="1600" height="960" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="A recording goes from scan to export, one Python process does the work, and everything is stored on disk">
+                <div class="flow-lane">
+                    <p class="flow-name">Pipeline <span>what happens to a recording</span></p>
+                    <ol class="flow-steps">
+                        <li><b>Scan</b> Walks your folder and subfolders for new, changed and removed audio.</li>
+                        <li><b>Chunk</b> ffmpeg cuts long recordings into clips, at silences or in fixed windows.</li>
+                        <li><b>Transcribe</b> A local model or a hosted API writes the machine transcript.</li>
+                        <li><b>Review</b> People play the clip, fix the text, and approve or reject it.</li>
+                        <li><b>Export</b> CSV, XLSX, JSONL or a Hugging Face audio folder.</li>
+                    </ol>
+                </div>
+                <div class="flow-lane">
+                    <p class="flow-name">Run <span>one Python process, waitress and Flask</span></p>
+                    <ol class="flow-steps">
+                        <li><b>Browser</b> Review, projects, jobs, models and settings in plain HTML and JavaScript.</li>
+                        <li><b>Flask app</b> Serves the pages and the JSON API. Handles sign in, roles and edit claims.</li>
+                        <li><b>Job runner</b> Runs scan, transcribe and download jobs. Each record is a checkpoint, so it recovers after a crash.</li>
+                        <li><b>Engines</b> One entry point to local models such as faster-whisper, or hosted APIs such as Deepgram.</li>
+                    </ol>
+                </div>
+                <p class="flow-link">read and write</p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Store <span>everything is on disk</span></p>
+                    <ul class="flow-steps">
+                        <li><b>Your audio folder</b> Only read, never changed. Subfolders included.</li>
+                        <li><b>SQLite database</b> <code>data/app.db</code> holds users, projects, files, records, history, jobs and settings.</li>
+                        <li><b>Clips and cache</b> Clips cut from long files, and audio converted to 16 kHz.</li>
+                        <li><b>Models</b> Downloaded on first use or from the Models page.</li>
+                        <li><b>Exports and logs</b> Finished datasets, uploaded import files and the app log.</li>
+                    </ul>
+                </div>
             </figure>
             <p>
-                The top band is what happens to a recording: scan, chunk, transcribe, review, export. The middle band is the
+                The top lane is what happens to a recording: scan, chunk, transcribe, review, export. The middle lane is the
                 one Python process that does the work: a Flask app for pages and the JSON API, a job runner that runs the
                 first three stages in the background, and one entry point to the engines, which are local models or hosted
-                APIs. The bottom band is everything on disk: your audio folder, which is only read, the SQLite database and
+                APIs. The bottom lane is everything on disk: your audio folder, which is only read, the SQLite database and
                 the data folder with clips, models, exports and logs. There is no queue server and no separate database
                 to run.
             </p>

@@ -237,11 +237,24 @@
             </ul>
 
             <h2>System Architecture</h2>
-            <figure class="content-figure">
-                <picture>
-                    <source media="(max-width: 640px)" srcset="./resources/project-12/Architecture-mobile.webp" width="800" height="1440">
-                    <img src="./resources/project-12/Architecture.webp" alt="HAM10000 images and CSV labels feed CNN and ResNet training. Inference loads a saved checkpoint, applies training-set normalization, and returns class scores through a camera overlay, Flask JSON or batch prediction." width="1600" height="893" loading="lazy" decoding="async">
-                </picture>
+            <figure class="flow" role="group" aria-label="Training turns HAM10000 images into saved CNN and ResNet checkpoints, and inference loads one to classify new images">
+                <div class="flow-lane">
+                    <p class="flow-name">Training</p>
+                    <ol class="flow-steps">
+                        <li><b>Prepare HAM10000</b> Reads images and CSV labels, splits and normalizes them, and augments the training data.</li>
+                        <li><b>Train both models</b> A sequential CNN and a custom ResNet, validated and saved as H5 checkpoints.</li>
+                        <li><b>Evaluate</b> Compares accuracy and per-class F1, and inspects each confusion matrix.</li>
+                    </ol>
+                </div>
+                <p class="flow-link">saved CNN or ResNet weights</p>
+                <div class="flow-lane">
+                    <p class="flow-name">Inference</p>
+                    <ol class="flow-steps">
+                        <li><b>Load a checkpoint</b> Uses the saved weights and the same training-set normalization.</li>
+                        <li><b>Classify each image</b> Computes seven class probabilities and reads the top class and its confidence.</li>
+                        <li><b>Return predictions</b> Draws a camera overlay, returns JSON from Flask, or processes a batch of images.</li>
+                    </ol>
+                </div>
             </figure>
 
             <h2>Key Features</h2>

@@ -366,8 +366,33 @@
                 </table>
             </div>
 
-            <figure class="content-figure">
-                <img src="./resources/project-13/Architecture.webp" alt="Py Internals architecture: session.js and index.html are written by hand, the shared engine (Core, Animator, MemoryViz, Syntax) runs them in the browser, and a Python script generates the metadata that GitHub Pages serves" width="1600" height="1090" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="A contributor writes two files per session, the shared engine plays them in the browser, and a build script prepares what GitHub Pages serves">
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Write <span>what a contributor edits</span></p>
+                    <ul class="flow-steps">
+                        <li><b><code>session.js</code></b> The Python source and an ordered list of steps, each with one memory snapshot.</li>
+                        <li><b><code>index.html</code></b> The page itself: the written narrative, the lab markup, quiz cards and glossary links.</li>
+                    </ul>
+                </div>
+                <p class="flow-link">demos to play and markup to fill</p>
+                <div class="flow-lane">
+                    <p class="flow-name">Run <span>in the browser, no backend, no build step</span></p>
+                    <ol class="flow-steps">
+                        <li><b><code>PJ.Core</code></b> Sets up the lab, sidebar, keyboard and quizzes. Keeps progress in localStorage.</li>
+                        <li><b><code>PJ.Animator</code></b> Owns the step index and timer: play, pause, previous, next and speed.</li>
+                        <li><b>Draw the step</b> <code>PJ.MemoryViz</code> draws frames and heap objects. <code>PJ.Syntax</code> marks the line being explained.</li>
+                        <li><b>The lab</b> Shows the code panel, memory panel and step dots.</li>
+                    </ol>
+                </div>
+                <p class="flow-link is-up">served to the reader</p>
+                <div class="flow-lane">
+                    <p class="flow-name">Publish <span>run by the maintainer, output committed</span></p>
+                    <ol class="flow-steps">
+                        <li><b><code>tools/build_seo.py</code></b> Reads every page and the steps of each session.</li>
+                        <li><b>Generated files</b> Head tags, structured data, share cards, sitemap, feed and llms.txt.</li>
+                        <li><b>GitHub Pages</b> Serves the repository files exactly as they are.</li>
+                    </ol>
+                </div>
             </figure>
 
             <p>
