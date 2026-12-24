@@ -253,6 +253,22 @@
         o = vec4(mix(v_col.rgb, u_paper, f * .4) * a, a);
     }`;
 
+    // Lettering on a surface. The texture holds the halo in red and the letters in green.
+    const TEXT_VS = `#version 300 es
+    layout(location=0) in vec2 a_k; uniform mat4 u_vp, u_m; uniform vec4 u_box; out vec2 v_uv;
+    void main() {
+        vec2 k = vec2(a_k.x, a_k.y * .5 + .5);
+        gl_Position = u_vp * u_m * vec4(mix(u_box.xy, u_box.zw, k), 0., 1.);
+        gl_Position.z -= .0004 * gl_Position.w; v_uv = vec2(k.x, 1. - k.y);
+    }`;
+    const TEXT_FS = `#version 300 es
+    precision highp float; in vec2 v_uv; uniform sampler2D u_tex; uniform vec3 u_ink, u_halo; uniform vec2 u_amount; out vec4 o;
+    void main() {
+        vec2 c = texture(u_tex, v_uv, -.6).rg;
+        float a = max(c.g, c.r * u_amount.y);
+        o = vec4(mix(u_halo, u_ink, c.g), 1.) * a * u_amount.x;
+    }`;
+
     const WATER_VS = `#version 300 es
     layout(location=0) in vec2 a_k; uniform mat4 u_vp; uniform vec4 u_rect; out vec3 v_pos;
     void main() { v_pos = vec3(mix(u_rect.x, u_rect.z, a_k.x), 0., mix(u_rect.y, u_rect.w, a_k.y * .5 + .5)); gl_Position = u_vp * vec4(v_pos, 1.); }`;
@@ -287,6 +303,7 @@
 
     /* ------------------------------------------------------------- context */
 
+    const FACE = '"Anek Latin", system-ui, sans-serif', MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
     let gl, glc, prog, quad, shadow, refl, dead = false;
     const FLOATS = 24;
 
@@ -326,13 +343,39 @@
     function compile() {
         prog = {
             solid: program(SOLID_VS, SOLID_FS), edge: program(EDGE_VS, EDGE_FS), hull: program(HULL_VS, HULL_FS),
-            depth: program(DEPTH_VS, DEPTH_FS), line: program(LINE_VS, LINE_FS), water: program(WATER_VS, WATER_FS)
+            depth: program(DEPTH_VS, DEPTH_FS), line: program(LINE_VS, LINE_FS), water: program(WATER_VS, WATER_FS), text: program(TEXT_VS, TEXT_FS)
         };
         quad = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, quad);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), gl.STATIC_DRAW);
-        lineVao = null; waterVao = null; shadow = null; refl = null;
+        quadVao = null; lineVao = null; waterVao = null; shadow = null; refl = null; words.clear();
     }
+
+    /* Words are drawn once into a small texture and reused. */
+    const words = new Map(), EM = 72;
+    let slate;
+    function word(str, weight, mono) {
+        const key = weight + (mono ? 'm' : 's') + str; let w = words.get(key);
+        if (w) { words.delete(key); words.set(key, w); return w; }
+        slate = slate || document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const font = weight + ' ' + EM + 'px ' + (mono ? MONO : FACE), pad = 16;
+        slate.font = font;
+        const wide = Math.ceil(slate.measureText(str).width) + pad * 2, high = Math.ceil(EM * 1.3) + pad * 2, c = slate.canvas;
+        c.width = wide; c.height = high;
+        slate.fillStyle = '#000'; slate.fillRect(0, 0, wide, high);
+        slate.font = font; slate.textBaseline = 'middle'; slate.lineJoin = 'round'; slate.lineWidth = 20; slate.strokeStyle = '#f00'; slate.fillStyle = '#0f0';
+        slate.strokeText(str, pad, high / 2); slate.globalCompositeOperation = 'lighter'; slate.fillText(str, pad, high / 2); slate.globalCompositeOperation = 'source-over';
+        const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+        const smoother = gl.getExtension('EXT_texture_filter_anisotropic'); if (smoother) gl.texParameterf(gl.TEXTURE_2D, smoother.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+        words.set(key, w = { tex, wide: wide / EM, high: high / EM, pad: pad / EM });
+        if (words.size > 180) { const old = words.keys().next().value; gl.deleteTexture(words.get(old).tex); words.delete(old); }
+        return w;
+    }
+    // Letters measured before the page font arrived are drawn again.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (gl && !lost) words.forEach((w) => gl.deleteTexture(w.tex)); words.clear(); Engrave.refresh(); });
 
     function depthTarget(size) {
         if (shadow && shadow.size >= size) return shadow;
@@ -618,7 +661,7 @@
     /* -------------------------------------------------------------- stages */
 
     const stages = new Set();
-    let raf = 0, last = 0, paused = false, lineVao, lineBuf, waterVao;
+    let raf = 0, last = 0, paused = false, quadVao, lineVao, lineBuf, waterVao, slow = 0, quality = 1;
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver((list) => {
         list.forEach((e) => { const s = e.target.engraveStage; if (s) { s.visible = e.isIntersecting; if (s.visible) { s.dirty = true; wake(); } } });
     }, { rootMargin: '80px' }) : null;
@@ -640,6 +683,14 @@
         }
         get moving() { return !motionQuery.matches && !paused && (this.opts.animate === 'always' || (this.opts.animate === 'hover' && (this.input.inside || this.focus))); }
         poke() { this.dirty = true; wake(); }
+        // The visitor did something: play the response to its end, even when the drawings are paused.
+        kick() { this.kicked = true; this.since = this.t; this.poke(); if (this.opts.onkick) this.opts.onkick(); }
+        // With reduced motion the response is worked out without showing the steps.
+        settle() {
+            const p = this.plate, pal = this.opts.palette();
+            for (let n = 0; n < 700; n++) { this.t += .05; this.pen.begin(pal); p.draw(this.pen, this.t, this.state, this, .05); if (n > 3 && (p.busy ? !p.busy(this) : n > 60)) break; }
+            this.kicked = false;
+        }
         destroy() { stages.delete(this); if (observer) observer.unobserve(this.canvas); if (sizer) sizer.unobserve(this.canvas); this.canvas.engraveStage = null; }
         bind() {
             const c = this.canvas, i = this.input, zone = this.opts.zone || c, o = this.opts.orbit === undefined ? 1 : this.opts.orbit;
@@ -657,8 +708,8 @@
                 this.poke();
             });
             if (this.opts.passive) return;
-            c.addEventListener('pointerdown', (e) => { if (e.button) return; where(e); i.down = true; moved = 0; lx = e.clientX; ly = e.clientY; i.vy = 0; try { c.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ } if (this.plate.press) this.plate.press(this); });
-            const up = (e) => { if (!i.down) return; i.down = false; if (e.type === 'pointerup' && moved < 8) { const h = this.find(); if (this.plate.pick && h != null) this.plate.pick(h, this); else if (this.plate.tap) this.plate.tap(this); } if (this.plate.release) this.plate.release(this); this.poke(); };
+            c.addEventListener('pointerdown', (e) => { if (e.button) return; where(e); i.down = true; moved = 0; lx = e.clientX; ly = e.clientY; i.vy = 0; try { c.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ } if (this.plate.press) { this.plate.press(this); this.kick(); } });
+            const up = (e) => { if (!i.down) return; i.down = false; if (e.type === 'pointerup' && moved < 8) { const h = this.find(); if (this.plate.pick && h != null) { this.plate.pick(h, this); this.kick(); } else if (this.plate.tap) { this.plate.tap(this); this.kick(); } } if (this.plate.release) { this.plate.release(this); this.kick(); } this.poke(); };
             c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
             c.style.touchAction = 'pan-y'; if (o) c.style.cursor = 'grab';
         }
@@ -686,15 +737,17 @@
             const settle = Math.abs(i.x - i.sx) + Math.abs(i.y - i.sy) + Math.abs(i.vy) * 20;
             i.sx += (i.x - i.sx) * k; i.sy += (i.y - i.sy) * k;
             if (!i.down) { i.yaw += i.vy; i.vy *= Math.exp(-dt * 4); if (Math.abs(i.vy) < 1e-5) i.vy = 0; }
-            if (this.moving) this.t += dt;
-            const busy = this.plate.busy && this.plate.busy(this);
-            if (busy && !this.moving) this.t += motionQuery.matches ? 0 : 0;
-            if (this.moving || this.dirty || busy || settle > .004) { this.dirty = false; this.draw(dt); return true; }
-            return false;
+            if (this.kicked && motionQuery.matches) this.settle();
+            const run = this.moving || this.kicked;
+            if (!run && !this.dirty && settle <= .004) return false;
+            if (run) this.t += dt;
+            this.dirty = false; this.draw(run ? dt : 0);
+            if (this.kicked && this.t - this.since > .15 && !(this.plate.busy && this.plate.busy(this))) this.kicked = false;
+            return true;
         }
         draw(dt) {
             if (lost) return;
-            const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, this.opts.maxDpr || 2);
+            const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, this.opts.maxDpr || 2) * quality;
             if (this.fit) { this.w = c.clientWidth; this.h = c.clientHeight; this.fit = false; const W = Math.round(this.w * dpr), H = Math.round(this.h * dpr); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } }
             const W = c.width, H = c.height; if (!W || !H) return;
             const pal = this.opts.palette(), pen = this.pen, plate = this.plate;
@@ -719,6 +772,7 @@
         }
         write(x, dpr, pal) {
             for (const t of this.pen.words) {
+                if (!t.flat) continue;
                 const o = t.o, m = t.m, p0 = this.project([m[12], m[13], m[14]]); if (!p0) continue;
                 const col = this.pen.color(o.color || 'ink');
                 x.globalAlpha = o.alpha === undefined ? 1 : o.alpha;
@@ -726,18 +780,11 @@
                 x.fillStyle = 'rgb(' + col.map((c) => Math.round(c * 255)).join(',') + ')';
                 x.textAlign = o.align || 'center'; x.textBaseline = o.base || 'middle';
                 const face = (o.weight || 600) + ' ' , fam = o.mono ? 'ui-monospace, "Cascadia Mono", Consolas, monospace' : '"Anek Latin", system-ui, sans-serif';
-                if (t.flat) {
+                {
                     const s = o.size || 14; x.setTransform(dpr, 0, 0, dpr, p0[0] * dpr, p0[1] * dpr); x.font = face + s + 'px ' + fam;
                     if (o.halo !== false) { x.lineJoin = 'round'; x.lineWidth = o.halo || 4; const h = this.pen.color(o.back || 'paper'); x.strokeStyle = 'rgb(' + h.map((c) => Math.round(c * 255)).join(',') + ')'; x.strokeText(t.str, 0, 0); }
                     x.fillText(t.str, 0, 0); continue;
                 }
-                const e = .01, a = this.project([m[12] + m[0] * e, m[13] + m[1] * e, m[14] + m[2] * e]), b = this.project([m[12] - m[4] * e, m[13] - m[5] * e, m[14] - m[6] * e]); if (!a || !b) continue;
-                const ax = (a[0] - p0[0]) / e, ay = (a[1] - p0[1]) / e, bx = (b[0] - p0[0]) / e, by = (b[1] - p0[1]) / e;
-                if (!o.both && ax * by - ay * bx <= 0) continue;
-                const s = (o.size || .3) / 100; x.setTransform(ax * s * dpr, ay * s * dpr, bx * s * dpr, by * s * dpr, p0[0] * dpr, p0[1] * dpr); x.font = face + '100px ' + fam;
-                // Clear the hatching from around the letters
-                if (o.halo !== false) { x.lineJoin = 'round'; x.lineWidth = o.halo || 26; const h = this.pen.color(o.back || (o.color === 'deep' ? 'spot' : o.color === 'paper' ? 'ink' : 'paper')); x.strokeStyle = 'rgb(' + h.map((c) => Math.round(c * 255)).join(',') + ')'; x.strokeText(t.str, 0, 0); }
-                x.fillText(t.str, 0, 0);
             }
             x.globalAlpha = 1;
         }
@@ -807,6 +854,8 @@
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         }
 
+        letter(stage, pen);
+
         if (pen.nl) {
             if (!lineVao) {
                 lineVao = gl.createVertexArray(); gl.bindVertexArray(lineVao);
@@ -821,11 +870,35 @@
         gl.bindVertexArray(null); gl.disable(gl.SCISSOR_TEST);
     }
 
+    function letter(stage, pen) {
+        const list = pen.words.filter((w) => !w.flat && !(w.o.alpha <= 0) && w.str.trim()); if (!list.length) return;
+        const { p, u } = prog.text;
+        if (!quadVao) { quadVao = gl.createVertexArray(); gl.bindVertexArray(quadVao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
+        gl.activeTexture(gl.TEXTURE0); gl.useProgram(p); gl.bindVertexArray(quadVao); gl.depthMask(false); gl.cullFace(gl.BACK);
+        gl.uniformMatrix4fv(u.u_vp, false, stage.vp); gl.uniform1i(u.u_tex, 0);
+        list.forEach(({ str, m, o }) => {
+            const w = word(str, o.weight || 600, o.mono), s = o.size || .3, wide = w.wide * s, high = w.high * s, pad = w.pad * s;
+            const x = o.align === 'left' ? -pad : o.align === 'right' ? pad - wide : -wide / 2;
+            if (o.both) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
+            gl.bindTexture(gl.TEXTURE_2D, w.tex); gl.uniformMatrix4fv(u.u_m, false, m); gl.uniform4f(u.u_box, x, -high / 2, x + wide, high / 2);
+            gl.uniform3fv(u.u_ink, pen.color(o.color || 'ink')); gl.uniform3fv(u.u_halo, pen.color(o.back || (o.color === 'deep' ? 'spot' : o.color === 'paper' ? 'ink' : 'paper')));
+            gl.uniform2f(u.u_amount, o.alpha === undefined ? 1 : o.alpha, o.halo === false ? 0 : 1);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        });
+        gl.disable(gl.CULL_FACE); gl.depthMask(true);
+    }
+
     function wake() { if (!raf && !document.hidden) raf = requestAnimationFrame(loop); }
     function loop(now) {
-        raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-        let busy = false; stages.forEach((s) => { if (s.visible && s.frame(dt)) busy = true; });
-        if (busy) wake();
+        raf = 0;
+        const gap = now - last; if (gap < 12.5) return wake();
+        const dt = Math.min(.05, gap / 1000 || .016); last = now;
+        let drawn = 0; stages.forEach((s) => { if (s.visible && !(s.opts.covered && s.opts.covered()) && s.frame(dt)) drawn++; });
+        Engrave.drawn = drawn;
+        if (!drawn) return;
+        slow = gap < 200 && gap > 26 ? slow + 1 : Math.max(0, slow - 2);
+        if (slow > 45 && quality > .6) { quality *= .8; slow = 0; stages.forEach((s) => { s.fit = s.dirty = true; }); }
+        wake();
     }
     document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
     motionQuery.addEventListener('change', () => { stages.forEach((s) => s.poke()); });
@@ -839,6 +912,7 @@
         plate(name, def) { plates[name] = def; document.dispatchEvent(new CustomEvent('plate', { detail: name })); },
         stage(canvas, plate, opts) { return init() ? new Stage(canvas, plate, opts) : null; },
         supported() { return init(); },
+        wake, drawn: 0,
         refresh() { stages.forEach((s) => { s.dirty = true; }); wake(); },
         get paused() { return paused; },
         set paused(v) { paused = !!v; Engrave.refresh(); }

@@ -99,7 +99,7 @@ Engrave.plate('city', {
             g.at(-.35, .16, 0, () => { const lean = Math.sin(t * 1.6) * .16; g.rz(-lean); g.cyl(.2, .5, { tone: .3, seg: 14 }, .15); g.at(0, .66, 0, () => { g.ball(.13, { tone: .4 }); g.at(0, .06, 0, () => g.cyl(.24, .1, { seg: 16 }, .03)); }); g.line([[.12, .42, .1], [.62, .2 + lean, .3], [1.15, -.35 + lean * 1.4, .55]], { width: 2 }); });
         });
         // Birds and reeds
-        for (const b of s.birds) { const a = b[0] + t * .12, x = 13 + Math.cos(a) * b[1], y = 6.6 + b[2] + Math.sin(a * 2) * .4, z = -3 + Math.sin(a) * 3, f = Math.sin(t * b[4] + b[0] * 5) * (Math.sin(t * .5 + b[0]) > 0 ? .5 : .1) + .22, w = b[3]; g.at(x, y, z, () => g.line([[-w, f * w, 0], [-w * .45, f * w * .9 + .03, 0], [0, 0, 0], [w * .45, f * w * .9 + .03, 0], [w, f * w, 0]], { width: 2.1 })); }
+        for (const b of s.birds) { const a = b[0] + t * .12, x = 12 + Math.cos(a) * b[1], y = 5.9 + b[2] * .45 + Math.sin(a * 2) * .25, z = -3 + Math.sin(a) * 3, f = Math.sin(t * b[4] + b[0] * 5) * (Math.sin(t * .5 + b[0]) > 0 ? .5 : .1) + .22, w = b[3]; g.at(x, y, z, () => g.line([[-w, f * w, 0], [-w * .45, f * w * .9 + .03, 0], [0, 0, 0], [w * .45, f * w * .9 + .03, 0], [w, f * w, 0]], { width: 2.1 })); }
         for (const [x, z, h, p, lean] of s.reeds) { const l = [], sw = Math.sin(t * .9 + p) * .12; for (let i = 0; i <= 7; i++) { const k = i / 7; l.push([x + (lean + sw) * k * k, h * k - .1, z]); } g.line(l, { width: 1.8 }); }
     }
 });

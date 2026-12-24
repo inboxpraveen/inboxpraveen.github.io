@@ -1,14 +1,14 @@
 /* MoM AI: talk goes in as sound, minutes come out on paper.
    The meeting is made up. Decisions and tasks are printed, small talk is not. */
 (function () {
-    const { mix, ease, smooth, clamp } = Engrave;
+    const { mix, ease, smooth } = Engrave;
     const TALK = {
         decision: [['We launch on Friday', 0], ['Keep the old API until March', 1], ['One dashboard, not three', 0], ['Hire a second tester', 1]],
         task: [['Speaker 1 updates the docs', 1], ['Speaker 0 books the room', 0], ['Speaker 1 calls the vendor', 1], ['Speaker 0 fixes the login page', 0]],
         chat: [['Is anyone else hungry?', 1], ['You are on mute', 0], ['That was my dog, sorry', 1], ['Can you see my screen?', 0]]
     };
     const SCRIPT = ['decision', 'chat', 'task', 'task', 'chat', 'decision'];
-    const TAPE = -5.5, SLOT = -1.15, SPEED = 1.55, ROW = .33, PAGE = 8;
+    const TAPE = -5.5, SLOT = -1.15, SPEED = 1.55, ROW = .33;
 
     function say(stage, kind) {
         const s = stage.state, list = TALK[kind], n = s.used[kind] = (s.used[kind] || 0) + 1, [text, who] = list[(n - 1) % list.length];
@@ -18,28 +18,28 @@
         const back = s.clips.length ? Math.min(TAPE, s.clips[s.clips.length - 1].x - s.clips[s.clips.length - 1].bars.length * .15 - .55) : TAPE;
         s.clips.push({ kind, text, who, bars, x: back });
     }
+    // Every page has the same two sections. A new line goes into its own section and pushes the rest down.
     function print(s, kind, text) {
-        const head = kind === 'decision' ? 'Decisions' : 'Action items', rows = s.page;
-        if (rows.length + 2 > PAGE) { s.filed.push({ rows: s.page, at: s.clock }); if (s.filed.length > 4) s.filed.shift(); s.page = []; s.feed = 0; s.last = null; }
-        if (s.last !== head) { s.page.push([head, true]); s.last = head; }
-        s.page.push([text, false]);
+        if (s[kind].length > 3) { s.filed.push({ rows: rows(s), at: s.clock }); if (s.filed.length > 4) s.filed.shift(); s.decision = []; s.task = []; }
+        s[kind].push({ text, born: s.clock });
     }
+    const HEADS = [{ text: 'Decisions', head: true }, { text: 'Action items', head: true }];
+    const rows = (s) => [HEADS[0], ...s.decision, HEADS[1], ...s.task];
 
     Engrave.plate('project-8', {
         title: 'A machine that takes in speech as a strip of sound and prints the decisions and tasks on paper. Small talk goes in and nothing comes out',
         view: { at: [-1, 1.7, 0], dist: 17.4, yaw: .3, pitch: .3, fov: .5, aspect: 1.2, radius: 6.4, floor: 8, sun: [-.55, .8, .7], centre: [0, 1.4, 0] },
         still: 0,
-        setup(E) {
-            const s = { clips: [], page: [['Decisions', true], ['Move the demo to Tuesday', false], ['Action items', true], ['Speaker 0 sends the invite', false]], last: 'Action items', feed: 4, filed: [], used: {}, clock: 0, step: 0, wait: 0, touched: -99, hum: 0, said: '' };
+        setup() {
+            const s = { clips: [], decision: [{ text: 'Move the demo to Tuesday', born: -9 }], task: [{ text: 'Speaker 0 sends the invite', born: -9 }], feed: 4, filed: [], used: {}, clock: 0, step: 0, wait: 0, touched: -99, hum: 0, said: '' };
             const stage = { state: s }; say(stage, 'decision'); s.clips[0].x = -2.1; say(stage, 'chat'); say(stage, 'task'); s.step = 3;
-            s.horn = E.geo.lathe([[.16, 0], [.2, .5], [.34, .95], [.62, 1.3], [1.02, 1.5]], 36);
             return s;
         },
-        busy(stage) { const s = stage.state; return s.clips.length > 0 || s.feed < s.page.length - .01; },
+        busy(stage) { const s = stage.state; return s.clips.length > 0 || Math.abs(s.feed - rows(s).length) > .01; },
         draw(g, t, s, stage, dt) {
             s.clock += dt;
             if (stage.moving && t - s.touched > 7) { s.wait -= dt; if (s.wait < 0 && s.clips.length < 3) { say(stage, SCRIPT[s.step++ % SCRIPT.length]); s.wait = 1.2; } }
-            s.feed = Math.min(s.page.length, s.feed + dt * 2.4); s.hum = Math.max(0, s.hum - dt * 1.4);
+            const sheet = rows(s); s.feed = s.feed > sheet.length ? sheet.length : Math.min(sheet.length, s.feed + dt * 2.4); s.hum = Math.max(0, s.hum - dt * 1.4);
             g.ground(30);
             // The strip of sound
             g.at((TAPE + SLOT) / 2, .92, .1, () => g.box(SLOT - TAPE, .05, 1.1, {}));
@@ -66,10 +66,12 @@
                 const up = Math.max(.5, s.feed * ROW + .42), W = 2.55;
                 g.at(0, 1.86, -.1, () => {
                     g.rx(-.13); g.box(W, up, .035, {});
-                    s.page.forEach((r, i) => {
-                        const y = (s.feed - i) * ROW - .06; if (y < .1) return;
-                        g.at(-W / 2 + .16, y + .08, .03, () => g.text(r[0], { size: r[1] ? .225 : .178, align: 'left', weight: r[1] ? 800 : 500 }));
+                    sheet.forEach((r, i) => {
+                        r.slot = r.slot === undefined || r.head && s.fresh !== s.filed.length ? i : mix(r.slot, i, dt ? 1 - Math.exp(-dt * 9) : 0);
+                        const y = (s.feed - r.slot) * ROW - .06; if (y < .1) return;
+                        g.at(-W / 2 + .16, y + .08, .022, () => g.text(r.text, { size: r.head ? .225 : .178, align: 'left', weight: r.head ? 800 : 550, alpha: r.head ? 1 : smooth(.1, .5, s.clock - r.born) }));
                     });
+                    s.fresh = s.filed.length;
                 });
             });
             // Finished pages
@@ -77,7 +79,7 @@
                 const k = ease((s.clock - p.at) / 1.1), rest = i * .045;
                 g.push().move(mix(.55, 3.7, k), mix(3.4, .03 + rest, k) + Math.sin(k * Math.PI) * .7, mix(-.1, 1.05, k)).ry(mix(0, .22 + Math.sin(i * 4) * .1, k)).rx(mix(-.13, -Math.PI / 2, k));
                 g.box(2, 2.6, .03, { mid: true });
-                p.rows.forEach((r, j) => g.at(-.86, 1.08 - j * .29, .025, () => g.text(r[0], { size: r[1] ? .18 : .142, align: 'left', weight: r[1] ? 800 : 500 }))); g.pop();
+                p.rows.forEach((r, j) => g.at(-.86, 1.1 - j * .245, .022, () => g.text(r.text, { size: r.head ? .18 : .142, align: 'left', weight: r.head ? 800 : 550 }))); g.pop();
             });
         },
         note(stage) { return stage.state.touched >= 0 && stage.state.said ? stage.state.said : 'Sound goes in on the left. Decisions and tasks come out on paper.'; },

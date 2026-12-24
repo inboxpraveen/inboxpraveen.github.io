@@ -186,6 +186,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.0
 .sun:is(:hover, :focus-visible)::after { opacity: 1; scale: 1; }
 .sun:focus-visible { outline: 0; }
 .hero-name { z-index: 1; pointer-events: none; }
+/* Cut a dark edge around the letters where they cross the moon. */
+[data-theme="dark"] .hero-name { -webkit-text-stroke: .055em #0f1a2e; paint-order: stroke fill; }
 .sky canvas { z-index: 2; }
 .sky [data-stage] { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 /* The sun's handle sits above the drawing, the disc itself behind it. */
@@ -328,8 +330,8 @@ html:not(.gl) .voice .stage { display: none; }
 
 /* ------------------------------------- listings, about: page openings */
 .hero { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); }
-.hero h1, .unpublished-page h1 { font-size: clamp(4rem, 14.5vw, 15rem); font-weight: 800; line-height: .78; letter-spacing: -.06em; margin-left: -.045em; }
-.hero-subtitle { max-width: 32em; margin-top: 1.6rem; font: 400 clamp(1.2rem, 1.75vw, 1.6rem)/1.4 var(--text); color: var(--ink-2); text-wrap: pretty; }
+.hero h1, .unpublished-page h1 { font-size: clamp(4rem, 14.5vw, 15rem); font-weight: 800; line-height: .8; letter-spacing: -.036em; margin-left: -.045em; }
+.hero-subtitle { max-width: 32em; margin-top: clamp(1.6rem, 4.2vw, 4rem); font: 400 clamp(1.2rem, 1.75vw, 1.6rem)/1.4 var(--text); color: var(--ink-2); text-wrap: pretty; }
 .archive-feed, .back-button, .demo-button, .project-link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 .archive-feed, .back-button, .demo-button { display: inline-flex; align-items: center; min-height: 44px; gap: .45rem; }
 :is(.archive-feed, .back-button, .demo-button, .project-link):hover { text-decoration-thickness: 4px; }
@@ -578,8 +580,8 @@ html:not(.js-ready) :is(.filter-bar, .copy-button, [data-toc]) { display: none; 
     html:has(.home-main), html:has(.about-hero) { scroll-behavior: smooth; }
     @supports (animation-timeline: view()) {
         /* Headings open along Anek's width axis as they come into view. */
-        .home-section h2, .section-heading { animation: open both linear; animation-timeline: view(); animation-range: entry 0% cover 34%; }
-        @keyframes open { from { font-stretch: 75%; opacity: .35; } to { font-stretch: 100%; opacity: 1; } }
+        .home-section h2, .section-heading { animation: open both linear; animation-timeline: view(); animation-range: entry 0% entry 260%; }
+        @keyframes open { from { font-stretch: 75%; } to { font-stretch: 100%; } }
     }
 }
 @media (prefers-reduced-motion: reduce) {

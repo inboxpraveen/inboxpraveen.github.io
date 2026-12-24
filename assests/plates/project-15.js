@@ -10,7 +10,7 @@
         title: 'Blocks of model weights and KV cache dropping into a graphics card. Blocks that do not fit pile up above the rim',
         view: { at: [.85, 1.55, .1], dist: 18.6, yaw: .5, pitch: .4, fov: .5, aspect: 1.2, radius: 6.4, floor: 8.5, sun: [-.6, .9, .45], centre: [0, 1.6, 0] },
         still: 0,
-        setup() { return { gpu: 0, requests: 32, fp8: false, fp8w: false, blocks: [], rim: 2, wide: 4, deep: 3, spin: 0 }; },
+        setup() { return { gpu: 0, requests: 32, fp8: false, fp8w: false, blocks: Array.from({ length: 38 }, (_, i) => ({ y: Math.floor(i / 12) * .92, v: 0 })), rim: 2, wide: 4, deep: 3, spin: 0 }; },
         busy(stage) { const s = stage.state; return s.falling || Math.abs(s.rim - GPUS[s.gpu][1] / GPUS[s.gpu][2] / GPUS[s.gpu][3]) > .01; },
         draw(g, t, s, stage, dt) {
             const [name, gib, nx, nz] = GPUS[s.gpu], { w, k } = size(s), total = w + k, nw = Math.round(w), n = Math.min(96, Math.round(total)), cap = gib / nx / nz;

@@ -242,6 +242,7 @@
     function buildPanel(panel, plate, stage) {
         var note = el('p', 'stage-note');
         note.setAttribute('role', 'status');
+        note.setAttribute('aria-live', 'off');
         var controls = el('div', 'stage-controls');
         (plate.controls || []).forEach(function (c) {
             if (c.type === 'range') {
@@ -252,7 +253,7 @@
                     out.textContent = c.label + ': ' + text;
                     input.setAttribute('aria-valuetext', text);
                 };
-                input.addEventListener('input', function () { c.set(+input.value, stage); show(); stage.poke(); });
+                input.addEventListener('input', function () { c.set(+input.value, stage); show(); stage.kick(); });
                 label.appendChild(out); label.appendChild(input); controls.appendChild(label); show();
             } else if (c.type === 'choice') {
                 var group = el('div', 'choice');
@@ -262,7 +263,7 @@
                     b.type = 'button'; b.setAttribute('aria-pressed', String(i === (c.value || 0)));
                     b.addEventListener('click', function () {
                         $$('button', group).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-                        c.set(i, stage); stage.poke();
+                        c.set(i, stage); stage.kick();
                     });
                     group.appendChild(b);
                 });
@@ -270,7 +271,7 @@
             } else {
                 var button = el('button', '', c.label);
                 button.type = 'button';
-                button.addEventListener('click', function () { c.run(stage, button); stage.poke(); });
+                button.addEventListener('click', function () { c.run(stage, button); stage.kick(); });
                 controls.appendChild(button);
             }
         });
@@ -278,7 +279,35 @@
         panel.appendChild(note);
         panel.appendChild(controls);
         stage.opts.onnote = function (text) { note.textContent = text; };
+        // Read the caption aloud after the visitor acts, not each time the drawing moves on by itself.
+        var quiet;
+        stage.opts.onkick = function () {
+            note.setAttribute('aria-live', 'polite');
+            clearTimeout(quiet);
+            quiet = setTimeout(function () { note.setAttribute('aria-live', 'off'); }, 6000);
+        };
         stage.poke();
+    }
+
+    // The project panels on the home page stack like cards. One that lies under the next needs no drawing.
+    function covering(host) {
+        var panel = host.closest('.work-panel'), next = panel && panel.nextElementSibling;
+        return next && function () { return next.getBoundingClientRect().top <= panel.getBoundingClientRect().top + 1; };
+    }
+    function initPanels() {
+        var panels = $$('.work-panel');
+        if (!panels.length) return;
+        window.addEventListener('scroll', function () { if (window.Engrave) Engrave.wake(); }, { passive: true });
+        // Tabbing backwards into a covered panel brings it back into view.
+        panels.forEach(function (panel, i) {
+            var under = covering(panel.firstElementChild);
+            panel.addEventListener('focusin', function () {
+                if (!under || !under()) return;
+                var top = panel.parentElement.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(panel.parentElement).paddingTop);
+                for (var n = 0; n < i; n++) top += panels[n].offsetHeight;
+                window.scrollTo({ top: top, behavior: 'instant' });
+            });
+        });
     }
 
     function mount(host) {
@@ -297,6 +326,7 @@
                 animate: live ? 'always' : 'hover',
                 passive: !live,
                 zone: card || canvas,
+                covered: covering(host),
                 orbit: live ? 1 : 0,
                 spacing: key === 'city' ? 4.8 : live ? 4.4 : 3.7
             });
@@ -446,7 +476,8 @@
             var up = Math.sin(Math.PI * Math.min(1, Math.max(0, k))), under = k < 0 ? -k : k > 1 ? k - 1 : 0;
             var phone = sky.clientWidth < 700;
             sky.style.setProperty('--x', (.07 + k * .86).toFixed(4));
-            sky.style.setProperty('--y', ((phone ? .72 : .66) - up * (phone ? .27 : .43) + under * 2.2).toFixed(4));
+            // The moon keeps below the name, where it would be pale on pale.
+            sky.style.setProperty('--y', ((phone ? .72 : .66) - up * (phone ? .27 : dark() ? .3 : .43) + under * 2.2).toFixed(4));
             if (dark()) { sky.style.setProperty('--sky', '#0c1526'); sky.style.setProperty('--sky-low', '#1a2b49'); }
             else { sky.style.setProperty('--sky', skyAt(k, 1)); sky.style.setProperty('--sky-low', skyAt(k, 2)); }
             var text = clockText(Math.min(1, Math.max(0, k)));
@@ -1090,6 +1121,7 @@
         initBackToTop();
         initLightbox();
         initToc();
+        initPanels();
         initStages();
         document.documentElement.classList.add('js-ready');
     }

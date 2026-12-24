@@ -28,7 +28,7 @@
         title: 'A table of untidy cells. A bar sweeps across it and leaves every date, amount and city in one consistent form, holding one bad row back',
         view: { at: [1.05, .1, .1], dist: 17.6, yaw: -.3, pitch: .8, fov: .5, aspect: 1.2, radius: 5.8, floor: 7.4, sun: [-.65, .8, .35], centre: [0, .3, 0] },
         still: 0,
-        setup() { const s = { runs: 0, held: 0, touched: false }; start(s, 0, false); s.at = .34; s.arrive = 1; return s; },
+        setup() { const s = { runs: 0, held: 0, touched: false }; start(s, 0, false); s.at = .52; s.arrive = 1; return s; },
         busy(stage) { const s = stage.state; return s.arrive < 1 || (s.at < 1 && !s.stuck); },
         draw(g, t, s, stage, dt) {
             const n = s.rows.length, deep = n * (ROW + GAP);

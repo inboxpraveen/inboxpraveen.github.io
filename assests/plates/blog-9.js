@@ -1,8 +1,8 @@
 /* RelapseBench as a block of bars. Percentages are the ones published in the article's two figures. */
 (function () {
     const MODELS = ['Claude Haiku 5.5', 'DeepSeek V4.1 Flash', 'Kimi K3', 'GPT-6 Luna', 'Qwen3.8-27B', 'Qwen3.8-Flash', 'DaisyRose-27B', 'Inkling-2-Mini'];
-    const BY_MODEL = { names: ['Append notes', 'Gated notes', 'relock'], cols: MODELS, rows: [[62, 60, 49, 66, 71, 47, 77, 52], [76, 63, 62, 77, 94, 60, 96, 62], [99, 100, 100, 92, 100, 92, 100, 100]] };
-    const BY_LOAD = { names: ['Append notes', 'Append clause', 'Gated notes', 'relock'], cols: ['Fresh session', '1.5k tokens', '4k tokens', '8k tokens'], rows: [[45, 46, 46, 60], [5, 10, 11, 52], [50, 50, 52, 74], [94, 99, 98, 98]] };
+    const BY_MODEL = { names: ['Append notes', 'Gated append', 'relock'], cols: MODELS, rows: [[62, 60, 49, 66, 71, 47, 77, 52], [76, 63, 62, 77, 94, 60, 96, 62], [99, 100, 100, 92, 100, 92, 100, 100]] };
+    const BY_LOAD = { names: ['Append notes', 'Append clause', 'Gated append', 'relock'], cols: ['Fresh session', '1.5k tokens', '4k tokens', '8k tokens'], rows: [[45, 46, 46, 60], [5, 10, 11, 52], [50, 50, 52, 74], [94, 99, 98, 98]] };
     const VIEWS = [BY_MODEL, BY_LOAD], TALL = 3.3, { mix } = Engrave;
     Engrave.plate('blog-9', {
         title: 'Bars showing how often eight models used the corrected rule under each memory strategy. The relock row is close to 100 percent throughout',
