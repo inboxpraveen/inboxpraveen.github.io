@@ -383,7 +383,9 @@ html:not(.gl) .voice .stage { display: none; }
 .project-description { margin-top: .55rem; font: 400 1.12rem/1.45 var(--text); }
 .domain-pill { margin-top: .55rem; font-weight: 600; }
 .tag-row, .tech-list { display: flex; flex-wrap: wrap; gap: 0 .4rem; }
-.stack-tag, .tech-item { font-size: 1rem; }
+.tag-row { align-items: baseline; }
+.tag-row .domain-pill { margin-top: 0; }
+.tag-row .domain-pill, .stack-tag, .tech-item { font-size: 1rem; }
 .tag-row .stack-tag:has(+ .stack-tag)::after, .tech-item:has(+ .tech-item)::after { content: ","; }
 .card-body .tag-row { order: 2; margin-top: .5rem; opacity: .86; }
 .card-foot { order: 3; width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-top: auto; padding-top: .35rem; }

@@ -37,14 +37,16 @@ def check_layout(page, base):
             context = f"{route} at {width}x{height}, {scale}% text"
             # Mobile browsers can widen the layout viewport to accommodate overflow.
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, context
-            assert page.evaluate("""() => {
+            outside = page.evaluate("""() => {
                 const elements = document.querySelectorAll('.site-nav, .site-footer, .content-figure :is(img, .figure-svg), .flow, .stage, .stage-panel, pre');
                 // A chart is redrawn in the page's colours and its <img> is then hidden. The shelf scrolls sideways.
-                return [...elements].filter(el => el.checkVisibility() && !el.closest('.shelf')).every(el => {
+                return [...elements].filter(el => el.checkVisibility() && !el.closest('.shelf')).flatMap(el => {
                     const r = el.getBoundingClientRect();
-                    return r.height > 0 && r.left >= -1 && r.right <= innerWidth + 1;
+                    const fits = r.height > 0 && r.left >= -1 && r.right <= innerWidth + 1;
+                    return fits ? [] : [[el.outerHTML.slice(0, 120), r.left, r.right, r.height]];
                 });
-            }"""), context
+            }""")
+            assert not outside, (context, outside)
             if scale == 100:
                 split = page.evaluate("""() => [...document.querySelectorAll('h1, h2, h3')].filter(h => h.checkVisibility()).flatMap(h => {
                     const words = [], walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
