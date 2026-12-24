@@ -372,7 +372,11 @@
         var box = $('.page-header .container'), title = $('.page-title');
         if (!box || !title) return;
 
-        if (page.classList.contains('is-article')) {
+        if (!page.classList.contains('is-article')) {
+            // Short names are set large, long ones shrink until their longest word fits the column.
+            var name = title.textContent.trim(), longest = Math.max.apply(null, name.split(/\s+/).map(function (w) { return w.length; }));
+            title.style.setProperty('--len', name.length < 10 ? name.length : Math.max(longest, 10));
+        } else {
             var parts = title.textContent.trim().match(/^(.{10,90}?)([:?])\s+(.+)$/);
             if (parts) {
                 title.textContent = parts[1] + (parts[2] === '?' ? '?' : '');
@@ -476,7 +480,7 @@
         function choose(button) {
             var keys = button.parentElement.dataset.used.split(' ');
             buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-            title.textContent = button.textContent + (keys.length > 1 ? ' in ' + keys.length + ' pieces of work' : ' in one piece of work');
+            title.textContent = 'Where I used ' + button.textContent;
             list.replaceChildren.apply(list, keys.slice(0, 4).map(stamp));
             more.replaceChildren();
             keys.slice(4).forEach(function (key, i, rest) {

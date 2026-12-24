@@ -36,7 +36,7 @@
             }
             stage.cam.x = s.x;
             const night = g.pal.dark, pane = night ? { fill: 'spot' } : { fill: 'ink' };
-            g.at(0, -.1, 0, () => g.box(80, .1, 26, { tone: -.2 }));
+            g.at(0, -.1, 0, () => g.box(80, .1, 26, { tone: g.pal.dark ? .62 : -.2 }));
             for (const [x, h, w, z, tank] of s.town) g.at(x, 0, z, () => { g.box(w, h, 1.2, { hatch: Math.PI / 2, tone: -.05 }); if (tank) g.at(w * .2, h, 0, () => g.cyl(.18, .3, { seg: 14 })); });
 
             // Viaduct
@@ -60,7 +60,8 @@
                 const here = s.target === i && s.open > .5;
                 g.at(0, 0, -1.35, () => g.box(4, .34, .8, {}));
                 for (const k of [-1.7, 1.7]) { for (const z of [-1.28, 1.24]) g.at(k, -.1, z, () => g.box(.09, 1.78, .09, {})); }
-                g.mesh(s.roof, { tone: .02, hatch: Math.PI / 2 });
+                g.mesh(s.roof, { tone: .16, hatch: Math.PI / 2 });
+                for (const [y, z] of [[1.62, 1.3], [2.2, .42], [2.235, -.12]]) g.line([[-2, y, z], [2, y, z]], { width: z > 1 ? 2.2 : 1.5 });
                 for (const k of [-2, 2]) { const a = []; for (let n = 0; n <= 14; n++) a.push([k, 1.62 + Math.sin(Math.PI * n / 14) * .62, -Math.cos(Math.PI * n / 14) * 1.3]); g.line(a, { width: 2.2 }); }
                 g.at(0, 1.42, 1.42, () => { g.box(1.7, .66, .07, { fill: here ? 'spot' : 'ink' }); g.at(0, .33, .05, () => g.text(year, { size: .56, weight: 800, color: here ? 'deep' : 'paper' })); g.hit(i, .8); });
                 g.at(0, .5, .6, () => g.hit(i, 1.1));

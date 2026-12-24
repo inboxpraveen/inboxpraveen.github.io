@@ -406,8 +406,8 @@ html:not(.gl) .voice .stage { display: none; }
 
 /* --------------------------------------------------------------- about */
 .about-hero .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.8rem, 4vw, 3.75rem) clamp(2rem, 7vw, 7rem); align-items: end; }
-.about-hero h1 { grid-column: 1 / -1; font-size: clamp(4rem, 14.9vw, 15.6rem); }
-.hero-role { font: 700 clamp(1.45rem, 2.4vw, 2.3rem)/1.05 var(--display); letter-spacing: -.02em; }
+.about-hero h1 { grid-column: 1 / -1; font-size: clamp(4rem, 13.9vw, 13rem); }
+.hero-role { font: 700 clamp(1.45rem, 1.95vw, 1.9rem)/1.1 var(--display); letter-spacing: -.02em; }
 .about-intro .hero-description { max-width: 34em; margin-top: 1rem; }
 .about-intro .intro-actions { margin-top: 1.6rem; }
 .profile-facts { border-top: 1.5px solid var(--ink); }
@@ -446,7 +446,8 @@ html:not(.gl) .career-line { display: none; }
 .tool-work > p { font-weight: 600; font-size: 1.15rem; }
 .tool-stamps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.1rem; margin-top: .9rem; list-style: none; }
 .tool-stamps a { display: block; }
-.tool-stamps .card-media { display: block; }
+.tool-stamps .card-media { display: block; background: none; }
+.tool-stamps:has(li:only-child) { grid-template-columns: minmax(0, 1fr); }
 .tool-stamps strong { display: block; margin-top: .5rem; font-weight: 700; font-size: 1.12rem; line-height: 1.15; }
 .tool-stamps a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .16em; }
 .tool-more { margin-top: 1.1rem; color: var(--ink-2); font-weight: 400; }
@@ -454,6 +455,7 @@ html:not(.gl) .career-line { display: none; }
 @media (min-width: 900px) { .tool-work { position: sticky; top: calc(var(--nav-h) + 1.25rem); } }
 @media (max-width: 899px) {
     .about-hero .container, .career .section-head, .tool-grid { grid-template-columns: minmax(0, 1fr); }
+    .about-hero h1 { font-size: 25.5vw; }
     .career-line { position: sticky; top: var(--nav-h); z-index: 1; margin-top: 1rem; background: var(--paper); border-bottom: 3px solid var(--ink); }
     .career-line .stage { height: min(15.5rem, 40svh); }
     .timeline { grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 14vw, 5rem); padding-block: 2rem 1.5rem; }
@@ -470,7 +472,7 @@ html:not(.gl) .career-line { display: none; }
 /* ------------------------------------------- case studies and articles */
 .page-header { background: var(--paper); color: var(--ink); overflow: clip; }
 .page-header .container { position: relative; padding-block: clamp(.5rem, 1.4vw, 1.25rem) clamp(1.5rem, 3vw, 2.5rem); }
-.page-title { font-size: clamp(2.9rem, 7.6vw, 7.6rem); font-weight: 800; line-height: .88; letter-spacing: -.034em; margin: .35em 0 0 -.03em; overflow-wrap: anywhere; }
+.page-title { font-size: clamp(2.9rem, 82vw / (var(--len, 11) * .54), 21vw); font-weight: 800; line-height: .88; letter-spacing: -.034em; margin: .35em 0 0 -.03em; overflow-wrap: anywhere; }
 .page-title .subtitle { display: block; margin: .5em 0 0 .03em; font: 400 clamp(1.25rem, 1.75vw, 1.65rem)/1.32 var(--text); letter-spacing: -.005em; max-width: 26em; text-wrap: pretty; }
 .is-article .page-title { font-size: clamp(2.5rem, 5.2vw, 5.3rem); line-height: .94; letter-spacing: -.03em; }
 .page-lede { margin-top: 1.4rem; max-width: 27em; font: 400 clamp(1.2rem, 1.6vw, 1.5rem)/1.4 var(--text); text-wrap: pretty; }
@@ -485,6 +487,7 @@ html:not(.gl) .career-line { display: none; }
     .gl[data-plate] .page-header .container { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1rem, 2.5vw, 3rem); min-height: min(calc(100svh - var(--nav-h) - 3.5rem), 47rem); }
     .gl[data-plate] .page-header .container > * { grid-column: 1; }
     .gl[data-plate] .page-header .page-stage { grid-column: 2; grid-row: 1 / -1; }
+    .page-title { font-size: clamp(2.9rem, 43vw / (var(--len, 11) * .54), min(11.5vw, 11.5rem)); }
     .page-header .page-meta { align-self: end; }
     .page-stage .stage { min-height: 24rem; margin: 0 calc(var(--pad) * -.8) 0 0; }
 }
@@ -622,6 +625,7 @@ html:not(.js-ready) :is(.filter-bar, .copy-button, [data-toc]) { display: none; 
 .unpublished-page h1 { font-size: clamp(3rem, 9vw, 9rem); line-height: .88; }
 .unpublished-page p { max-width: 34em; margin: 1.4rem 0; font: 400 1.3rem/1.45 var(--text); }
 .unpublished-page .cta-button { margin-top: 1.6rem; }
+@media (min-width: 900px) { .gl .unpublished-page .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; } .unpublished-page .work-stage { min-height: 34rem; } }
 
 /* -------------------------------------------------------------- motion */
 @view-transition { navigation: auto; }
