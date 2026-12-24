@@ -523,14 +523,39 @@ html:not(.gl) .career-line { display: none; }
 [data-theme="dark"] .content-section .string { color: #f0cd86; }
 .content-figure, .diagram-container { margin: 2.2rem 0; }
 .content-figure img, .diagram-container img { margin-inline: auto; }
+/* How something fits together: lanes of steps, as text that wraps. */
+.flow { display: grid; gap: 0; }
+.flow figcaption { margin-top: 1rem; }
+.flow-lane { padding: .95rem 0 1.15rem; border-top: 3px solid var(--ink); }
+.flow-name { margin: 0 0 .8rem; font: 700 1.3rem/1.15 var(--display); letter-spacing: -.02em; }
+.flow-name code { margin-left: .5rem; font-weight: 400; letter-spacing: 0; }
+.flow-name span { margin-left: .6rem; font-weight: 400; font-size: 1.02rem; letter-spacing: 0; color: var(--ink-2); }
+.content-section .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 1rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.content-section .flow-steps li { margin: 0; padding-top: .6rem; border-top: 1.5px solid var(--ink); font: 400 1.02rem/1.38 var(--display); color: var(--ink-2); }
+.flow-steps b { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .25rem; font-size: 1.14rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.flow-lane:not(.is-set) .flow-steps li:not(:last-child) b::after { content: ""; flex: none; width: 1.5rem; height: .72rem; background: var(--spot); clip-path: polygon(0 38%, 58% 38%, 58% 0, 100% 50%, 58% 100%, 58% 62%, 0 62%); }
+.flow-steps code { font-size: .86em; }
+.content-section .flow-link { display: flex; align-items: center; gap: .7rem; margin: 0; padding: 0 0 .95rem; font: 500 1.02rem/1.35 var(--display); color: var(--ink-2); }
+.flow-link::before { content: ""; flex: none; width: .72rem; height: 1.5rem; background: var(--spot); clip-path: polygon(38% 0, 62% 0, 62% 58%, 100% 58%, 50% 100%, 0 58%, 38% 58%); }
+.flow-link.is-up::before { rotate: 180deg; }
+:root { --c1: #1f63c6; --c2: #a35c00; --c3: #8a45c4; --c4: #1a7a4f; --c5: #c23327; }
+:root[data-theme="dark"] { --c1: #5b9bf0; --c2: #c98a2c; --c3: #a879ea; --c4: #3aa876; --c5: #f07a6a; }
+.figure-svg { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }
+.is-recut { display: none !important; }
+/* Where a chart cannot be redrawn, its dark file is at least printed on this page's paper. */
+.content-figure img[src$=".svg"] { filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply; }
+[data-theme="dark"] .content-figure img[src$=".svg"] { filter: none; mix-blend-mode: screen; }
+/* The old title cards, for browsers that cannot draw the opening. */
+.gl:not([data-plate="project-15"]) .content-figure:has(img[src$="Header.webp"]) { display: none; }
+@media (max-width: 699px) { .figure-svg.is-wide { --figure-min: 620px; } }
 .content-figure figcaption { margin-top: .7rem; font: 400 1.05rem/1.4 var(--display); color: var(--ink-2); }
 .expandable { display: grid; grid-template-columns: minmax(0, 1fr); }
-.expandable > :is(picture, img), .lightbox-trigger { grid-area: 1 / 1 / 2 / -1; min-width: 0; }
+.expandable > :is(picture, img, .figure-svg), .lightbox-trigger { grid-area: 1 / 1 / 2 / -1; min-width: 0; }
 .lightbox-trigger { z-index: 1; cursor: zoom-in; }
 .lightbox-trigger > * { display: none; }
 @media (max-width: 900px), (any-pointer: coarse) {
     .expandable { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
-    .lightbox-trigger { grid-area: 2 / 2; align-self: start; display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+    .lightbox-trigger { grid-area: 2 / 2; align-self: start; display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font: 600 1rem var(--display); cursor: pointer; }
     .lightbox-trigger > * { display: block; }
     .expandable figcaption { grid-area: 2 / 1; }
     .copy-button { min-height: 44px; }
@@ -577,7 +602,7 @@ html:not(.gl) .career-line { display: none; }
     .toc-list a.is-current::before { background: var(--spot); opacity: 1; scale: 1; }
     .content-section { grid-column: 4; grid-row: 2; max-width: none; padding-inline: 0; }
     .content-section > * { max-width: var(--measure); }
-    .content-section > :is(.content-figure, .table-container, .diagram-container, .lab, .detail-grid, .tech-stack) { max-width: none; }
+    .content-section > :is(.content-figure, .flow, .table-container, .diagram-container, .lab, .detail-grid, .tech-stack) { max-width: none; }
     .page-container:not(:has(.toc-list)) .content-section { grid-column: 2 / 5; }
 }
 
@@ -611,6 +636,7 @@ dialog.lightbox { position: fixed; inset: 0; width: 100%; height: 100dvh; max-wi
 dialog.lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 1rem; }
 dialog.lightbox::backdrop { background: var(--paper); }
 .lightbox img { flex: none; max-width: min(100%, 90rem); max-height: calc(100dvh - 7rem); object-fit: contain; }
+.lightbox .figure-svg { flex: none; width: min(100%, 90rem); --figure-min: 900px; }
 .lightbox-caption { max-width: min(100%, 60ch); text-align: center; font-size: 1.05rem; }
 .lightbox-close { position: fixed; top: .6rem; right: var(--pad); width: 46px; height: 46px; border: 1.5px solid var(--ink); background: var(--paper); font-size: 1.6rem; line-height: 1; }
 @media (max-width: 900px), (any-pointer: coarse) { dialog.lightbox { padding-inline: .5rem; } .lightbox img { max-height: none; } }

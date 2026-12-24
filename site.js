@@ -994,6 +994,85 @@
        Screenshot lightbox (project detail pages)
        --------------------------------------------------------------------- */
 
+    /* ---------------------------------------------------------------------
+       Charts and diagrams are SVG files. Draw them into the page in its own
+       inks, so they follow the paper colour and the day or night theme.
+       The names of the hues stay true, because the articles refer to them.
+       --------------------------------------------------------------------- */
+
+    var CHART_INKS = {
+        '--c1': '10a3c2 3987e5 4fd8ff 75bcff',
+        '--c2': 'bd8630 d95926 f5b656 e5ba76 f1c76a',
+        '--c3': '8266ee a99bff',
+        '--c4': '37a06d 199e70 5fd6a4 4cb37e 7ed2c5',
+        '--c5': 'e06b63 ff8fa8'
+    };
+    function chartInk(hex) {
+        for (var name in CHART_INKS) if (CHART_INKS[name].indexOf(hex) >= 0) return 'var(' + name + ')';
+        // Greys keep their distance from the background: near black is paper, near white is ink.
+        var n = parseInt(hex, 16), y = [n >> 16, n >> 8 & 255, n & 255].reduce(function (sum, v, i) {
+            return sum + Math.pow(v / 255, 2.2) * [.2126, .7152, .0722][i];
+        }, 0);
+        var light = 116 * Math.cbrt(Math.max(y, .0089)) - 16, share = Math.min(100, Math.round((light - 7) / 88 * 122));
+        if (share >= 4 && share < 18) share = 18;
+        return share < 4 ? 'var(--paper)' : share > 96 ? 'var(--ink)' : 'color-mix(in oklab, var(--ink) ' + share + '%, var(--paper))';
+    }
+    function recut(svg) {
+        return svg.slice(svg.indexOf('<svg'))
+            .replace(/#([0-9a-f]{6})\b/gi, function (all, hex) { return chartInk(hex.toLowerCase()); })
+            .replace(/rgba\((\d+), ?(\d+), ?(\d+), ?([\d.]+)\)/g, function (all, r, g, b, a) {
+                var hex = [r, g, b].map(function (v) { return (+v + 256).toString(16).slice(1); }).join('');
+                return 'color-mix(in srgb, ' + chartInk(hex) + ' ' + Math.round(a * 100) + '%, transparent)';
+            })
+            .replace(/-apple-system, ?/g, '')
+            .replace(/(&quot;|')?Segoe UI(&quot;|')?/g, "'Anek Latin', 'Segoe UI'")
+            .replace(/letter-spacing: ?[\d.]+em/g, 'letter-spacing: 0');
+    }
+    function figureHost(img, markup) {
+        var host = el('div', 'figure-svg'), root = host.attachShadow({ mode: 'open' });
+        host.setAttribute('role', 'img');
+        host.setAttribute('aria-label', img.alt || '');
+        if (markup) fillFigure(root, markup);
+        return host;
+    }
+    function fillFigure(root, markup) {
+        root.innerHTML = '<style>svg { display: block; width: 100%; height: auto; margin-inline: auto; } text { font-variant-numeric: tabular-nums; } rect { rx: 0; ry: 0; }</style>' + markup;
+        var svg = $('svg', root), width = svg.viewBox.baseVal.width;
+        svg.style.maxWidth = Math.round(width * 1.45) + 'px';
+        svg.style.minWidth = 'min(' + Math.round(Math.min(width, 620)) + 'px, var(--figure-min, 0px))';
+    }
+    function initFigures() {
+        if (!window.fetch || !window.IntersectionObserver || !Element.prototype.attachShadow || location.protocol === 'file:') return;
+        var near = new IntersectionObserver(function (list) {
+            list.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); e.target.draw(); } });
+        }, { rootMargin: '900px 0px' });
+        $$('.content-figure img').forEach(function (img) {
+            if (!/\.svg$/.test(img.getAttribute('src'))) return;
+            var media = img.closest('picture') || img, sources = $$('source[media]', media);
+            var host = figureHost(img);
+            host.style.aspectRatio = img.getAttribute('width') + ' / ' + img.getAttribute('height');
+            host.classList.toggle('is-wide', !sources.length);
+            host.draw = function () {
+                var small = sources.find(function (s) { return window.matchMedia(s.media).matches; });
+                fetch(small ? small.srcset : img.src).then(function (r) {
+                    if (!r.ok) throw new Error(r.status);
+                    return r.text();
+                }).then(function (text) {
+                    img.recut = recut(text);
+                    fillFigure(host.shadowRoot, img.recut);
+                    host.style.aspectRatio = '';
+                }).catch(function () { host.remove(); media.classList.remove('is-recut'); });
+            };
+            sources.forEach(function (s) {
+                window.matchMedia(s.media).addEventListener('change', function () { if (img.recut) host.draw(); });
+            });
+            media.classList.add('is-recut');
+            media.after(host);
+            near.observe(host);
+            window.addEventListener('beforeprint', function () { if (!img.recut) { host.remove(); media.classList.remove('is-recut'); } });
+        });
+    }
+
     function initLightbox() {
         var images = $$('.content-image img, .content-figure img');
         if (!images.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
@@ -1025,7 +1104,11 @@
         var open = function (img, trigger, caption) {
             if (!box) build();
             lastFocus = trigger;
-            boxImg.src = img.currentSrc || img.src;
+            var drawn = $('.figure-svg', box);
+            if (drawn) drawn.remove();
+            boxImg.hidden = !!img.recut;
+            if (img.recut) boxImg.after(figureHost(img, img.recut));
+            else boxImg.src = img.currentSrc || img.src;
             boxImg.alt = img.alt || '';
             boxCap.textContent = caption ? caption.textContent : '';
             boxCap.hidden = !boxCap.textContent;
@@ -1047,7 +1130,7 @@
                 '<path fill="none" stroke="currentColor" stroke-width="2" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>' +
                 '<span>Expand</span>';
             media.parentElement.classList.add('expandable');
-            media.after(trigger);
+            (media.classList.contains('is-recut') ? media.nextElementSibling : media).after(trigger);
             trigger.addEventListener('click', function () { open(img, trigger, caption); });
         });
     }
@@ -1224,6 +1307,7 @@
         initFilter();
         initProgress();
         initBackToTop();
+        initFigures();
         initLightbox();
         initToc();
         initPanels();
