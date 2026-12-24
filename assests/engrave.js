@@ -127,7 +127,7 @@
     const SOLID_FS = `#version 300 es
     precision highp float;
     in vec3 v_pos, v_nor; in vec2 v_uv; in vec4 v_sh; flat in vec4 v_fill; flat in vec4 v_par;
-    uniform vec3 u_ink, u_paper, u_deep; uniform float u_space, u_flat, u_mirror; uniform vec4 u_edgefade;
+    uniform vec3 u_ink, u_paper, u_deep; uniform float u_space, u_flat, u_mirror; uniform vec4 u_edgefade; uniform vec2 u_view;
     out vec4 o;
     ${HATCH} ${SHADE}
     void main() {
@@ -141,6 +141,9 @@
         float tone = mix(1. - light, light, invert);
         tone = pow(clamp(tone, 0., 1.), u_lamp.w);
         tone *= 1. - f;
+        bool ghost = v_fill.a < .5;
+        // At night the floor is a faint pool of light, not a lit sheet.
+        if (ghost && u_dark > .5) tone *= .36;
         float ca = cos(v_par.y), sa = sin(v_par.y);
         float wob = .85 + .3 * noise(v_pos.xy * 3.1 + v_pos.zz * 2.3);
         float space = u_space * v_par.z;
@@ -149,7 +152,11 @@
         float deep = smoothstep(.5, .95, tone);
         if (deep > .001) ink = max(ink, hatch(dot(v_pos, vec3(.62, .55, .56)) + 7., deep * .5 * wob, space * 1.12));
         float hold = 1.;
-        if (u_edgefade.w > 0. && v_fill.a < .5) hold = 1. - smoothstep(u_edgefade.w * .45, u_edgefade.w, distance(v_pos, u_edgefade.xyz));
+        if (ghost) {
+            if (u_edgefade.w > 0.) hold = 1. - smoothstep(u_edgefade.w * .45, u_edgefade.w, distance(v_pos, u_edgefade.xyz));
+            vec2 rim = min(gl_FragCoord.xy, u_view - gl_FragCoord.xy) / u_view;
+            hold *= smoothstep(0., .16, rim.x) * smoothstep(0., .12, rim.y);
+        }
         ink *= hold;
         vec3 line = mix(mix(u_deep, u_ink, step(.5, v_par.w)), u_paper, f * .55);
         vec3 base = mix(v_fill.rgb, u_paper, f * .8);
@@ -727,7 +734,10 @@
                 const e = .01, a = this.project([m[12] + m[0] * e, m[13] + m[1] * e, m[14] + m[2] * e]), b = this.project([m[12] - m[4] * e, m[13] - m[5] * e, m[14] - m[6] * e]); if (!a || !b) continue;
                 const ax = (a[0] - p0[0]) / e, ay = (a[1] - p0[1]) / e, bx = (b[0] - p0[0]) / e, by = (b[1] - p0[1]) / e;
                 if (!o.both && ax * by - ay * bx <= 0) continue;
-                const s = (o.size || .3) / 100; x.setTransform(ax * s * dpr, ay * s * dpr, bx * s * dpr, by * s * dpr, p0[0] * dpr, p0[1] * dpr); x.font = face + '100px ' + fam; x.fillText(t.str, 0, 0);
+                const s = (o.size || .3) / 100; x.setTransform(ax * s * dpr, ay * s * dpr, bx * s * dpr, by * s * dpr, p0[0] * dpr, p0[1] * dpr); x.font = face + '100px ' + fam;
+                // Clear the hatching from around the letters
+                if (o.halo !== false) { x.lineJoin = 'round'; x.lineWidth = o.halo || 26; const h = this.pen.color(o.back || (o.color === 'deep' ? 'spot' : o.color === 'paper' ? 'ink' : 'paper')); x.strokeStyle = 'rgb(' + h.map((c) => Math.round(c * 255)).join(',') + ')'; x.strokeText(t.str, 0, 0); }
+                x.fillText(t.str, 0, 0);
             }
             x.globalAlpha = 1;
         }
@@ -750,7 +760,7 @@
         list.forEach(([g, b]) => { gl.bindVertexArray(g.vao); gl.drawElementsInstanced(gl.TRIANGLES, g.count, gl.UNSIGNED_INT, 0, b.n); });
         gl.disable(gl.POLYGON_OFFSET_FILL);
 
-        const lamp = stage.lamp || view.lamp || [.42, .74, .92, 1], far = view.fog || [0, 1, 0], fog = [far[0] * stage.cam.reach, far[1] * stage.cam.reach, far[2]];
+        const lamp = stage.lamp || (pal.dark ? view.night || [.2, .62, .92, 1.2] : view.lamp || [.42, .74, .92, 1]), far = view.fog || [0, 1, 0], fog = [far[0] * stage.cam.reach, far[1] * stage.cam.reach, far[2]];
         const solid = (mirror, flat) => {
             const { p, u } = prog.solid; gl.useProgram(p);
             gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sm.tex); gl.uniform1i(u.u_shadow, 0);
@@ -759,7 +769,7 @@
             gl.uniform4fv(u.u_lamp, lamp); gl.uniform4f(u.u_fog, fog[0], fog[1], 0, fog[2]); gl.uniform1f(u.u_dark, pal.dark ? 1 : 0);
             gl.uniform3fv(u.u_ink, rgb(pal.ink)); gl.uniform3fv(u.u_paper, rgb(pal.paper)); gl.uniform3fv(u.u_deep, rgb(pal.deep || pal.ink));
             gl.uniform1f(u.u_space, (stage.opts.spacing || 4.4) * dpr);
-            gl.uniform4f(u.u_edgefade, at[0], 0, at[2], view.floor || R * 1.5);
+            gl.uniform4f(u.u_edgefade, at[0], 0, at[2], view.floor || R * 1.5); gl.uniform2f(u.u_view, W, H);
             list.forEach(([g, b]) => { gl.bindVertexArray(g.vao); gl.drawElementsInstanced(gl.TRIANGLES, g.count, gl.UNSIGNED_INT, 0, b.n); });
         };
 
