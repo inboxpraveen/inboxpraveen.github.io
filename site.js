@@ -431,6 +431,7 @@
             stage = e.detail;
             stage.opts.onpick = go;
             if (stage.moving) stage.state.x = 9;
+            host.appendChild(pauseButton());
             align();
             go(want);
         });
@@ -502,6 +503,49 @@
         });
         narrow.addEventListener('change', place);
         choose(buttons.find(function (b) { return b.textContent === 'vLLM'; }) || buttons[0]);
+    }
+
+    // How a drawing is made: the same scene pulled as four proofs, each with one more step cut into the plate.
+    function initProofs() {
+        $$('[data-proof]').forEach(function (figure) {
+            if (!page.classList.contains('gl')) return figure.remove();
+            var host = el('div', 'stage'), group = el('div', 'choice'), stage;
+            var steps = [['Outline', 0, 0, 0], ['Shading', 1, 0, 0], ['Shadow', 1, 1, 0], ['Colour', 1, 1, 1]];
+            var now = { cut: 1, shadow: 1, colour: 1 }, goal = steps[3], raf = 0, before;
+            function step(t) {
+                var k = motionQuery.matches ? 1 : Math.min(1, (t - (before || t)) / 180), left = 0;
+                before = t;
+                ['cut', 'shadow', 'colour'].forEach(function (name, i) {
+                    now[name] += (goal[i + 1] - now[name]) * k;
+                    if (Math.abs(goal[i + 1] - now[name]) < .01) now[name] = goal[i + 1]; else left++;
+                });
+                if (stage) stage.poke();
+                raf = left ? requestAnimationFrame(step) : 0;
+                if (!raf) before = 0;
+            }
+            host.dataset.stage = figure.dataset.proof;
+            host.addEventListener('stageready', function (e) {
+                stage = e.detail;
+                stage.opts.animate = 'never';
+                stage.opts.proof = now;
+            });
+            var controls = el('div', 'stage-controls');
+            group.setAttribute('role', 'group');
+            group.setAttribute('aria-label', 'Steps in the drawing');
+            steps.forEach(function (s, i) {
+                var b = el('button', '', s[0]);
+                b.type = 'button';
+                b.setAttribute('aria-pressed', String(i === 3));
+                b.addEventListener('click', function () {
+                    $$('button', group).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+                    goal = s;
+                    if (!raf) raf = requestAnimationFrame(step);
+                });
+                group.appendChild(b);
+            });
+            controls.appendChild(group);
+            figure.prepend(host, controls);
+        });
     }
 
     // A stamp grows into the page it opens.
@@ -1301,6 +1345,7 @@
         initCity();
         initCareer();
         initToolkit();
+        initProofs();
         initEmail();
         initContentControls();
         initYear();

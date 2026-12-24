@@ -127,7 +127,7 @@
     const SOLID_FS = `#version 300 es
     precision highp float;
     in vec3 v_pos, v_nor; in vec2 v_uv; in vec4 v_sh; flat in vec4 v_fill; flat in vec4 v_par;
-    uniform vec3 u_ink, u_paper, u_deep; uniform float u_space, u_flat, u_mirror; uniform vec4 u_edgefade; uniform vec2 u_view;
+    uniform vec3 u_ink, u_paper, u_deep; uniform float u_space, u_flat, u_mirror, u_cut; uniform vec4 u_edgefade; uniform vec2 u_view;
     out vec4 o;
     ${HATCH} ${SHADE}
     void main() {
@@ -157,7 +157,7 @@
             vec2 rim = min(gl_FragCoord.xy, u_view - gl_FragCoord.xy) / u_view;
             hold *= smoothstep(0., .16, rim.x) * smoothstep(0., .12, rim.y);
         }
-        ink *= hold;
+        ink *= hold * u_cut;
         vec3 line = mix(mix(u_deep, u_ink, step(.5, v_par.w)), u_paper, f * .55);
         vec3 base = mix(v_fill.rgb, u_paper, f * .8);
         float a = max(v_fill.a, ink);
@@ -755,7 +755,10 @@
             const c = this.canvas, dpr = Math.max(Math.min(1, window.devicePixelRatio || 1), Math.min(window.devicePixelRatio || 1, this.opts.maxDpr || 2) * quality);
             if (this.fit) { this.w = c.clientWidth; this.h = c.clientHeight; this.fit = false; const W = Math.round(this.w * dpr), H = Math.round(this.h * dpr); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } }
             const W = c.width, H = c.height; if (!W || !H) return;
-            const pal = this.opts.palette(), pen = this.pen, plate = this.plate;
+            const pen = this.pen, plate = this.plate, proof = this.opts.proof;
+            let pal = this.opts.palette();
+            // A proof is an unfinished print: shading, shadow and colour can each be held back.
+            if (proof && proof.colour < 1) pal = Object.assign({}, pal, { spot: pal.spot.map((c, k) => mix(pal.paper[k], c, proof.colour)), deep: pal.deep.map((c, k) => mix(pal.ink[k], c, proof.colour)) });
             pen.begin(pal);
             plate.draw(pen, this.t, this.state, this, dt || 0);
             const v = plate.view || {}, i = this.input, cam = this.cam;
@@ -812,12 +815,14 @@
         list.forEach(([g, b]) => { gl.bindVertexArray(g.vao); gl.drawElementsInstanced(gl.TRIANGLES, g.count, gl.UNSIGNED_INT, 0, b.n); });
         gl.disable(gl.POLYGON_OFFSET_FILL);
 
-        const lamp = stage.lamp || (pal.dark ? view.night || [.2, .62, .92, 1.2] : view.lamp || [.42, .74, .92, 1]), far = view.fog || [0, 1, 0], fog = [far[0] * stage.cam.reach, far[1] * stage.cam.reach, far[2]];
+        const proof = stage.opts.proof;
+        let lamp = stage.lamp || (pal.dark ? view.night || [.2, .62, .92, 1.2] : view.lamp || [.42, .74, .92, 1]), far = view.fog || [0, 1, 0], fog = [far[0] * stage.cam.reach, far[1] * stage.cam.reach, far[2]];
+        if (proof) lamp = [lamp[0], lamp[1], lamp[2] * proof.shadow, lamp[3]];
         const solid = (mirror, flat) => {
             const { p, u } = prog.solid; gl.useProgram(p);
             gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sm.tex); gl.uniform1i(u.u_shadow, 0);
             gl.uniformMatrix4fv(u.u_vp, false, stage.vp); gl.uniformMatrix4fv(u.u_light, false, L);
-            gl.uniform1f(u.u_mirror, mirror); gl.uniform1f(u.u_flat, flat); gl.uniform3fv(u.u_sun, sun); gl.uniform3fv(u.u_eye, eye);
+            gl.uniform1f(u.u_mirror, mirror); gl.uniform1f(u.u_flat, flat); gl.uniform1f(u.u_cut, proof ? proof.cut : 1); gl.uniform3fv(u.u_sun, sun); gl.uniform3fv(u.u_eye, eye);
             gl.uniform4fv(u.u_lamp, lamp); gl.uniform4f(u.u_fog, fog[0], fog[1], 0, fog[2]); gl.uniform1f(u.u_dark, pal.dark ? 1 : 0);
             gl.uniform3fv(u.u_ink, rgb(pal.ink)); gl.uniform3fv(u.u_paper, rgb(pal.paper)); gl.uniform3fv(u.u_deep, rgb(pal.deep || pal.ink));
             gl.uniform1f(u.u_space, (stage.opts.spacing || 4.4) * dpr);

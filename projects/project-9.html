@@ -181,7 +181,7 @@
                     </div>
                     <div class="meta-item">
                         <svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>
-                        <span>HTML • CSS • JavaScript • GitHub Pages</span>
+                        <span>HTML • CSS • JavaScript • WebGL 2 • GitHub Pages</span>
                     </div>
                 </div>
             </div>
@@ -194,42 +194,65 @@
         <div class="content-section">
             <h2>Project Overview</h2>
             <p>I wanted a place to explain what sits behind a working system. A GitHub repository holds the implementation. A case study gives me room to describe the original problem, show the architecture, and explain what I learned when I put it to work.</p>
+            <p>Each project and article opens with a small machine that shows its main idea. <a href="project-16.html">relock</a> is a padlock whose rules can be swapped. <a href="project-14.html">CleanFrame</a> pulls a squeegee over a messy table. <a href="project-15.html">Easy-vLLM</a> stacks a model&rsquo;s memory onto a graphics card until it no longer fits. They are 3D scenes drawn as line engravings, and they respond when you press something.</p>
             <figure class="content-figure">
-                <img src="./resources/project-9/Main-Page.webp" alt="Portfolio home page introducing Praveen Kumar and his work" width="1440" height="960" loading="lazy" decoding="async">
-                <figcaption>The home page introduces my work and gives visitors a direct route into the projects and writing.</figcaption>
+                <img src="./resources/project-9/Main-Page.webp" alt="Portfolio home page: the Vidhana Soudha drawn as an engraving across a lake, with the name Praveen Kumar behind its dome" width="1440" height="900" loading="lazy" decoding="async">
+                <figcaption>The home page. The sun can be dragged along its arc, and taking it below the horizon turns the site to night.</figcaption>
             </figure>
 
-            <h2>Browsing the archive</h2>
+            <h2>How the Drawings Work</h2>
+            <p>The renderer is one file, <code>assests/engrave.js</code>. It uses WebGL 2 directly, without a 3D library. There are no image textures or model files either. Every shape is built from a few lines of code, so a whole scene is usually smaller than one screenshot.</p>
+            <figure class="content-figure proofs" data-proof="project-2">
+                <figcaption>The same drawing pulled as four proofs. Printers did this to check a plate before cutting further into it.</figcaption>
+            </figure>
+            <p><strong>Outline.</strong> Sharp edges are found when a shape is built, by comparing the directions of neighbouring faces. Round shapes have no sharp edges, so they get a contour from a slightly larger copy of themselves drawn behind.</p>
+            <p><strong>Shading.</strong> There are no greys. The shader works out how much light reaches a point and draws a line there whose thickness depends on the answer. The lines are spaced in screen pixels, so they stay even when an object is close or far away. In dark areas a second set crosses the first.</p>
+            <p><strong>Shadow.</strong> The scene is drawn once from the position of the sun to find out what the light reaches. The lines get thicker everywhere else.</p>
+            <p><strong>Colour.</strong> A drawing has three inks: paper, line and one accent. They come from the page&rsquo;s stylesheet. At night the paper goes dark and the lines are cut the other way round, so they describe the light and not the shadow.</p>
+
+            <h2>Keeping It Light</h2>
+            <p>The project directory shows 17 drawings on one page, and browsers limit how many 3D contexts a page may open. So one hidden context draws every scene in turn and copies each result to an ordinary canvas.</p>
+            <ul>
+                <li>A drawing runs only while it is on screen. The ones in the directory hold still until you point at them.</li>
+                <li>Code for a drawing is loaded when the page scrolls near it.</li>
+                <li>On a machine that cannot keep up, the drawing first gives up resolution, then half of its frames, and then stops moving.</li>
+                <li>Each large drawing has a pause button, and a device set to reduced motion gets a still picture.</li>
+                <li>Without WebGL 2 the page shows the earlier pictures. Without JavaScript the text, tables and links are all still there.</li>
+            </ul>
+
+            <h2>Browsing the Archive</h2>
             <p>The <a href="../all-projects.html">project directory</a> includes open-source tools, experiments and professional case studies. Visitors can search by name or technology and narrow the list by domain. A link to a filtered category can be shared directly.</p>
             <figure class="content-figure">
-                <img src="./resources/project-9/Projects-Page.webp" alt="Project directory with a search field, domain filters and project previews" width="1440" height="960" loading="lazy" decoding="async">
+                <img src="./resources/project-9/Projects-Page.webp" alt="Project directory with a search field, domain filters and a drawn stamp for each project" width="1440" height="900" loading="lazy" decoding="async">
                 <figcaption>Search and category filters work together, with the result count beside the search field.</figcaption>
             </figure>
             <p>The <a href="../all-blogs.html">writing archive</a> collects longer experiments. Each article has a table of contents generated from its headings. On a wide screen it sits beside the text. On a phone the reader can expand it, choose a section and continue reading.</p>
 
             <h2>Site Architecture</h2>
-            <p>Every page has its own HTML file and URL. The pages share a stylesheet for typography, color, spacing and layout. A single script adds the menu, filters, reading progress, code-copy controls and figure viewer. The content and links are available as soon as the HTML arrives.</p>
+            <p>Every page has its own HTML file and URL. The pages share a stylesheet and a script that adds the menu, filters, reading progress, code-copy controls, figure viewer and drawings. The content and links are available as soon as the HTML arrives.</p>
             <ul>
                 <li><code>index.html</code> introduces the portfolio and selected work.</li>
                 <li><code>all-projects.html</code> and <code>all-blogs.html</code> hold the searchable archives.</li>
                 <li><code>projects/</code> and <code>blogs/</code> hold the individual pages and their figures.</li>
                 <li><code>about.html</code> brings my background, experience, public profiles and r&eacute;sum&eacute; together.</li>
                 <li><code>index.css</code> and <code>site.js</code> supply the shared design and interactions.</li>
+                <li><code>assests/engrave.js</code> is the renderer, and <code>assests/plates/</code> has one file for each drawing.</li>
             </ul>
             <figure class="content-figure">
-                <img src="./resources/project-9/About-Page.webp" alt="About page showing Praveen Kumar's background and public profile links" width="1440" height="960" loading="lazy" decoding="async">
-                <figcaption>The About page connects the work to the person and experience behind it.</figcaption>
+                <img src="./resources/project-9/About-Page.webp" alt="About page showing four jobs as stations on an elevated metro line" width="1440" height="900" loading="lazy" decoding="async">
+                <figcaption>On the About page my career is a metro line. The train goes to the role you point at.</figcaption>
             </figure>
 
             <h2>Design Decisions</h2>
-            <p><strong>Give screenshots room.</strong> The directory offers a small preview of each project. In a write-up the same visitor may want to examine text, tables or model outputs in detail, so figures open in a larger viewer that also works with a keyboard.</p>
+            <p><strong>Give every project its own colours.</strong> The stamp in the directory, the header of the page and the drawing inside it use the same three inks. A page that opens from a stamp looks like the stamp unfolded.</p>
+            <p><strong>Give screenshots room.</strong> In a write-up the visitor may want to examine text, tables or model outputs in detail, so figures open in a larger viewer that also works with a keyboard. Charts are SVG files that take on the page&rsquo;s colours.</p>
             <p><strong>Keep the reading column narrow.</strong> Long technical notes contain diagrams, tables and code alongside paragraphs. A bounded text column keeps line lengths manageable. Wide tables and snippets scroll inside their own containers on small screens.</p>
-            <p><strong>Start with home.</strong> I live in Bengaluru, so the first thing you see is an illustration of Vidhana Soudha. The clock shows local time. The sun and moon double as a theme switch, and the choice carries through to the articles.</p>
-            <p><strong>Respect the reader&rsquo;s motion settings.</strong> The birds can be paused. If your device requests reduced motion, the skyline stays still and you can switch themes without a transition. Direct links and the speaker scoring comparison work with scripting disabled.</p>
+            <p><strong>Start with home.</strong> I live in Bengaluru, so the first thing you see is Vidhana Soudha. The clock shows local time, and the sun stands where that time puts it.</p>
 
-            <h2>Challenges and lessons</h2>
+            <h2>Challenges and Lessons</h2>
             <p>The writing took longer than the first implementation. A repository can tell a reader how to install something, but a case study also has to explain why I chose an approach, how it failed and what the evaluation showed. Giving each project that space was the reason to build the portfolio in the first place.</p>
-            <p>Working without a component library made repeated design decisions visible. As the portfolio grew, moving colors, spacing and typography into shared CSS properties became more valuable than any individual visual effect. A change to text contrast or a reading width now carries through the whole archive.</p>
+            <p>Working without a component library made repeated design decisions visible. As the portfolio grew, moving colours, spacing and typography into shared CSS properties became more valuable than any individual visual effect. A change to text contrast or a reading width now carries through the whole archive.</p>
+            <p>The home page drawing was the slow one. On an integrated laptop GPU it needed about 28 milliseconds a frame, which is too much to ask for a background. It now redraws 30 times a second when nobody is touching it and speeds up when someone does.</p>
 
             <h2>Publishing</h2>
             <p>GitHub Pages serves the HTML, CSS, JavaScript and local assets directly. There is no application build step. Each case study and article includes a canonical URL and structured metadata. The <a href="../feed.xml">Atom feed</a> lets readers follow new writing.</p>
@@ -246,6 +269,7 @@
                     <span class="stack-tag">HTML</span>
                     <span class="stack-tag">CSS</span>
                     <span class="stack-tag">Vanilla JS</span>
+                    <span class="stack-tag">WebGL 2</span>
                     <span class="stack-tag">GitHub Pages</span>
                 </div>
             </div>

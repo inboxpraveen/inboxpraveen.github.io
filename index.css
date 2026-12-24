@@ -422,6 +422,7 @@ html:not(.gl) .voice .stage { display: none; }
 .career .section-head { display: grid; grid-template-columns: auto minmax(0, 36em); align-items: end; justify-content: space-between; gap: 1rem clamp(2rem, 6vw, 6rem); margin-bottom: 0; }
 .career .section-lede { margin-top: 0; }
 .career-line .stage { height: clamp(18rem, 35vw, 42rem); }
+.career-line .motion-control { position: absolute; right: var(--pad); bottom: .4rem; z-index: 1; background: var(--paper); border: 1.5px solid var(--ink); }
 html:not(.gl) .career-line { display: none; }
 .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: .5rem; }
 .timeline-item { padding-right: clamp(1rem, 2.2vw, 2.5rem); }
@@ -523,6 +524,9 @@ html:not(.gl) .career-line { display: none; }
 [data-theme="dark"] .content-section .string { color: #f0cd86; }
 .content-figure, .diagram-container { margin: 2.2rem 0; }
 .content-figure img, .diagram-container img { margin-inline: auto; }
+.proofs .stage { height: clamp(19rem, 44vw, 33rem); }
+.proofs .stage-controls { justify-content: center; }
+.proofs figcaption { max-width: 38em; margin-inline: auto; }
 /* How something fits together: lanes of steps, as text that wraps. */
 .flow { display: grid; gap: 0; }
 .flow figcaption { margin-top: 1rem; }
