@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SIZES = [
     (320, 640, 125), (360, 800, 100), (375, 812, 100), (390, 844, 150),
     (412, 915, 100), (800, 360, 100), (768, 1024, 100), (1024, 768, 100),
-    (1440, 900, 100),
+    (1440, 900, 100), (1920, 1080, 100),
 ]
 
 
@@ -45,6 +45,17 @@ def check_layout(page, base):
                     return r.height > 0 && r.left >= -1 && r.right <= innerWidth + 1;
                 });
             }"""), context
+            if scale == 100:
+                split = page.evaluate("""() => [...document.querySelectorAll('h1, h2, h3')].filter(h => h.checkVisibility()).flatMap(h => {
+                    const words = [], walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+                    for (let node; node = walk.nextNode();) for (const m of node.data.matchAll(/[^\\s-]+/g)) {
+                        const range = document.createRange();
+                        range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+                        if (new Set([...range.getClientRects()].map(r => Math.round(r.top))).size > 1) words.push(m[0]);
+                    }
+                    return words;
+                })""")
+                assert not split, (context, split)
             if width == 360:
                 shifted = page.evaluate("""async () => {
                     const figures = [...document.querySelectorAll('.content-figure img')].filter(img => img.checkVisibility());

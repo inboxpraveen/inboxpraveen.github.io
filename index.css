@@ -163,7 +163,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.0
 .has-hero.is-scrolled .site-nav, .has-hero .site-nav:has(.nav-links.active) { background: var(--paper); }
 .sky {
     position: relative; isolation: isolate; overflow: hidden;
-    height: clamp(27rem, max(100svh - 13.5rem, min(31rem, 76svh)), 54rem);
+    --sky-h: clamp(27rem, max(100svh - 13.5rem, min(31rem, 76svh)), 54rem); height: var(--sky-h);
     background: linear-gradient(var(--sky, #dfeae9), var(--sky-low, #eaf0ee));
 }
 .sky canvas, .sky > img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -176,6 +176,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.0
     display: flex; justify-content: space-between; align-items: baseline;
     font-size: min(10.7vw, 10.6rem, 20svh); font-weight: 800; line-height: .82; letter-spacing: -.034em;
 }
+/* The building grows with the window's height and the name with its width. Keep the K off the turret beside the dome. */
+@media (min-width: 1200px) { .hero-name { font-size: min(10.7vw, 10.6rem, 20svh, (min(42.5rem, 50vw - var(--pad)) - .75rem - var(--sky-h) * .202) / 3.184); } }
 .hero-name span:first-child { font-stretch: 84%; margin-left: -.05em; }
 .hero-name span:last-child { font-stretch: 114%; }
 .sun {
@@ -196,7 +198,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.0
 .sun-grip { position: absolute; z-index: 3; left: calc(var(--x, .7) * 100%); top: calc(var(--y, .3) * 100%); width: clamp(6.5rem, 14vw, 13rem); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; cursor: grab; touch-action: none; }
 .sun-grip:active { cursor: grabbing; }
 .sun-grip:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
-.sky-note { position: absolute; z-index: 3; right: var(--pad); bottom: .9rem; display: flex; align-items: center; gap: .35rem; }
+.sky-note { position: absolute; z-index: 3; right: max(var(--pad), (100vw - var(--wide)) / 2 + var(--pad)); bottom: .9rem; display: flex; align-items: center; gap: .35rem; }
 .sky-note p { padding: .3rem .7rem .22rem; background: var(--paper); font-weight: 550; font-size: .98rem; font-variant-numeric: tabular-nums; }
 .motion-control { background: var(--paper); font-size: .95rem; width: 44px; height: 44px; }
 .hero-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) auto; gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; padding-block: clamp(1.4rem, 2.6vw, 2.2rem) clamp(2.5rem, 5vw, 4rem); }
@@ -228,7 +230,9 @@ html:not(.js-ready) .intro-socials { display: none; }
 #selected-work { padding-block: clamp(2rem, 4vw, 3.5rem) 0; }
 .work-panel { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
 .work-copy { padding: clamp(1.5rem, 4vw, 4rem) 0 clamp(1.5rem, 4vw, 4rem) max(var(--pad), calc((100vw - var(--wide)) / 2 + var(--pad))); }
-.work-panel h3 { font-size: clamp(3rem, 7.2vw, 7.4rem); font-weight: 800; line-height: .84; letter-spacing: -.034em; }
+/* On very wide screens the words keep the width they have at 1520px and the drawing takes the rest. */
+@media (min-width: 1520px) { .work-panel { grid-template-columns: calc((100vw - var(--wide)) / 2 + 39.6rem) minmax(0, 1fr); } }
+.work-panel h3 { font-size: clamp(3rem, 7.2vw, 6.6rem); font-weight: 800; line-height: .84; letter-spacing: -.034em; }
 .work-copy p { max-width: 27em; margin-top: 1.4rem; font: 400 clamp(1.15rem, 1.5vw, 1.4rem)/1.42 var(--text); text-wrap: pretty; }
 .work-panel .button { margin-top: 1.7rem; }
 .work-stage { position: relative; align-self: stretch; min-height: 24rem; display: flex; flex-direction: column; }
@@ -476,7 +480,7 @@ html:not(.gl) .career-line { display: none; }
 /* ------------------------------------------- case studies and articles */
 .page-header { background: var(--paper); color: var(--ink); overflow: clip; }
 .page-header .container { position: relative; padding-block: clamp(.5rem, 1.4vw, 1.25rem) clamp(1.5rem, 3vw, 2.5rem); }
-.page-title { font-size: clamp(2.9rem, 82vw / (var(--len, 11) * .54), 21vw); font-weight: 800; line-height: .88; letter-spacing: -.034em; margin: .35em 0 0 -.03em; overflow-wrap: anywhere; }
+.page-title { font-size: clamp(2.1rem, 82vw / (var(--len, 11) * .54), 21vw); font-weight: 800; line-height: .88; letter-spacing: -.034em; margin: .35em 0 0 -.03em; overflow-wrap: anywhere; }
 .page-title .subtitle { display: block; margin: .5em 0 0 .03em; font: 400 clamp(1.25rem, 1.75vw, 1.65rem)/1.32 var(--text); letter-spacing: -.005em; max-width: 26em; text-wrap: pretty; }
 .is-article .page-title { font-size: clamp(2.5rem, 5.2vw, 5.3rem); line-height: .94; letter-spacing: -.03em; }
 .page-lede { margin-top: 1.4rem; max-width: 27em; font: 400 clamp(1.2rem, 1.6vw, 1.5rem)/1.4 var(--text); text-wrap: pretty; }
@@ -491,7 +495,8 @@ html:not(.gl) .career-line { display: none; }
     .gl[data-plate] .page-header .container { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1rem, 2.5vw, 3rem); min-height: min(calc(100svh - var(--nav-h) - 3.5rem), 47rem); }
     .gl[data-plate] .page-header .container > * { grid-column: 1; }
     .gl[data-plate] .page-header .page-stage { grid-column: 2; grid-row: 1 / -1; }
-    .page-title { font-size: clamp(2.9rem, 43vw / (var(--len, 11) * .54), min(11.5vw, 11.5rem)); }
+    /* The column stops widening with the page, so the title stops too. */
+    .page-title { font-size: clamp(2.9rem, min(43vw, 38.7rem) / (var(--len, 11) * .54), min(11.5vw, 11.5rem)); }
     .gl[data-plate] .page-header .page-meta { grid-row: 4; align-self: end; }
     .page-stage .stage { min-height: 24rem; margin: 0 calc(var(--pad) * -.8) 0 0; }
 }
@@ -685,7 +690,7 @@ body:has(#contact) .footer-social { display: none; }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 @media print {
-    :root, :root[data-theme="dark"], [data-ink], [data-theme="dark"] [data-ink] { color-scheme: light; --paper: white; --ink: black; }
+    :root, [data-ink], .page-header { color-scheme: light; --paper: white !important; --ink: black !important; }
     .site-nav, .site-footer, .sky > :not(h1), .intro-socials, .hero-act, .back-button, .back-to-top, .progress-track, .toc, .copy-button, .filter-bar, .skip-link, .stage, .stage-panel, .page-stage, .next-plate, .lightbox-trigger, .copy-email { display: none !important; }
     .sky { height: auto; background: none; }
     .hero-name, [data-theme="dark"] .hero-name { position: static; display: block; font-size: 44pt; -webkit-text-stroke: 0; }
