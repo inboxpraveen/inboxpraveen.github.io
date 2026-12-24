@@ -242,7 +242,8 @@ html:not(.js-ready) .intro-socials { display: none; }
 .stage-controls .choice button + button { margin-left: -1.5px; }
 .stage-controls label { display: grid; gap: .1rem; font-size: 1rem; font-weight: 550; font-variant-numeric: tabular-nums; }
 .stage-controls input[type="range"] { width: 13rem; max-width: 60vw; }
-@media (max-width: 480px) { .stage-controls .choice { flex: 1 1 auto; flex-wrap: nowrap; } .stage-controls .choice button { flex: 1 1 auto; padding-inline: .55rem; } }
+@media (max-width: 480px) { .stage-controls .choice { flex: 1 1 auto; flex-wrap: nowrap; } .stage-controls .choice button { flex: 1 1 auto; padding-inline: .4rem; } }
+.unpublished-page .work-stage { padding-inline: 0; }
 input[type="range"] { -webkit-appearance: none; appearance: none; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 9px) 0 50% / 100% 9px no-repeat; cursor: pointer; }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; background: var(--spot); border: 1.5px solid var(--ink); }
 input[type="range"]::-moz-range-thumb { width: 12px; height: 26px; background: var(--spot); border: 1.5px solid var(--ink); border-radius: 0; }
