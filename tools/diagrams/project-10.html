@@ -1,0 +1,33 @@
+<h1>How the player recommender is put together</h1>
+<p class="lede">Training scales the ratings and saves them. Similarity is worked out when somebody asks.</p>
+<section class="lane">
+  <h2>Offline training <small><code>training/train.py</code></small></h2>
+  <div class="row">
+    <div class="box"><h3>Load</h3><p>FC 25 ratings from two CSV files, one for men and one for women</p></div><i class="to"></i>
+    <div class="box"><h3>Clean</h3><p>Drop rows without ratings and repeated names, add a position group</p></div><i class="to"></i>
+    <div class="box"><h3>Standardize</h3><p>35 attributes, each with mean 0 and variance 1</p></div>
+  </div>
+</section>
+<i class="down" style="--at: 85%">saves</i>
+<section class="lane">
+  <div class="row"><div class="box"><h3>Model files</h3><p><code>male_model.pkl</code> and <code>female_model.pkl</code> hold the scaled attributes and the player table. There is no stored similarity matrix.</p></div></div>
+</section>
+<i class="down" style="--at: 62%">loaded when the app starts</i>
+<section class="lane">
+  <h2>Online app <small><code>run.py</code> or gunicorn</small></h2>
+  <div class="row">
+    <div class="box"><h3>Browser</h3><p>One page in plain JavaScript, radar charts with Chart.js</p></div><i class="to"></i>
+    <div class="box"><h3>Flask API</h3><p>Search, recommend, compare, player details, top players and stats</p></div><i class="to"></i>
+    <div class="box key"><h3>PlayerRecommender</h3><p>Compares one player with all others by cosine similarity</p></div><i class="to"></i>
+    <div class="box"><h3>Best matches</h3><p>Filtered by position group and age gap, then the top N</p></div>
+  </div>
+</section>
+<section class="lane">
+  <h2>In numbers</h2>
+  <div class="row">
+    <div class="box"><p class="num">17,609</p><p>players: 16,034 men and 1,575 women</p></div>
+    <div class="box"><p class="num">About 0.5 s</p><p>to train both models on a laptop</p></div>
+    <div class="box"><p class="num">1.9 MB</p><p>for the men’s model, down from 1.97 GB in version 2.0</p></div>
+    <div class="box"><p class="num">About 5 ms</p><p>for one recommendation, down from about 2.2 s</p></div>
+  </div>
+</section>

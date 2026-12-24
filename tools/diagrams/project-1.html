@@ -1,0 +1,32 @@
+<h1>How contextsearch is put together</h1>
+<p class="lede">One Python process around one SQLite file. Indexing writes the file and searching reads it.</p>
+<section class="lane">
+  <div class="row">
+    <div class="box"><h3>Browser UI</h3><p>Search, compare, manage sources, follow jobs</p></div><i class="to"></i>
+    <div class="box"><h3>FastAPI app</h3><p>Routes under <code>/api/v1</code>, optional API key, JSON errors</p></div><i class="to back"></i>
+    <div class="box"><h3>Other programs</h3><p>Any HTTP client, such as curl or your own app</p></div><i class="gap"></i>
+    <div class="box"><h3>CLI and library</h3><p><code>contextsearch</code> commands or a Python import</p></div>
+  </div>
+</section>
+<div class="downs"><i></i><i class="down">calls</i><i></i><i class="down">calls directly</i></div>
+<section class="lane">
+  <div class="row">
+    <div class="box"><h3>Engine</h3><p>Opens one data folder and owns everything below: search, sources, uploads, jobs and health.</p></div>
+  </div>
+</section>
+<div class="downs"><i class="down">search</i><i></i><i class="down">index jobs</i></div>
+<section class="lane">
+  <div class="row">
+    <div class="box"><h3>Searcher</h3><p>Keyword and semantic lists, fused. Reranking is optional. Every hit carries its evidence.</p></div><i class="to"></i>
+    <div class="box key"><h3>SQLite store</h3><p>Documents, revisions, pages, chunks, the FTS5 keyword index and vectors. One file in WAL mode.</p></div><i class="to back"></i>
+    <div class="box"><h3>Ingest worker</h3><p>One background thread. Scans folders, follows file events, indexes what changed.</p></div>
+  </div>
+</section>
+<div class="downs"><i class="down">cosine search</i><i></i><i class="down">read a file</i></div>
+<section class="lane">
+  <div class="row">
+    <div class="box"><h3>Vectors in memory</h3><p>One float32 matrix per model, loaded from the store at start. Exact search.</p></div>
+    <div class="box"><h3>Models</h3><p>Searcher and worker share the embedding models. A cross-encoder reranks.</p></div>
+    <div class="box"><h3>Readers and chunker</h3><p>PDF, DOCX, PPTX, HTML and text. Images with OCR on. Chunks keep their character offsets.</p></div>
+  </div>
+</section>

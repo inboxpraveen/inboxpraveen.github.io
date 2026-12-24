@@ -1,0 +1,27 @@
+<h1>How AudioFP is put together</h1>
+<p class="lede">Indexing writes the hashes and searching reads them. Both go through the same steps.</p>
+<section class="lane">
+  <h2>Index</h2>
+  <div class="row">
+    <div class="box"><h3>Files</h3><p>WAV, FLAC, MP3, OGG and AIFF. M4A and video need ffmpeg</p></div><i class="to"></i>
+    <div class="box"><h3>Indexer</h3><p>Folder scan, duplicate check, background job with progress</p></div><i class="to"></i>
+    <div class="box"><h3>Streaming decode</h3><p>Chunks at 11,025 Hz mono, flat memory</p></div><i class="to"></i>
+    <div class="box"><h3>STFT and peaks</h3><p>Chunked spectrogram, local maxima</p></div><i class="to"></i>
+    <div class="box"><h3>Pair hashes</h3><p>Nearby peaks become <span class="nb">36-bit</span> hashes with a frame</p></div>
+  </div>
+</section>
+<i class="down before" style="--at: 93%">hash, track and frame</i>
+<section class="lane">
+  <div class="row"><div class="box key"><h3>Fingerprint store</h3><p>SQLite by default, PostgreSQL for several processes, in memory for tests. An inverted index from each hash to its track and frame.</p></div></div>
+</section>
+<i class="down" style="--at: 64%">rows with the same hash</i>
+<section class="lane">
+  <h2>Search</h2>
+  <div class="row">
+    <div class="box"><h3>Query</h3><p>A short clip, a microphone recording or a whole call</p></div><i class="to"></i>
+    <div class="box"><h3>API, CLI, web page</h3><p>One engine behind all three</p></div><i class="to"></i>
+    <div class="box"><h3>Same pipeline</h3><p>Decode, peaks and hashes exactly as when indexing</p></div><i class="to"></i>
+    <div class="box"><h3>Matcher</h3><p>Shared hashes vote for a time offset, spikes are scored</p></div><i class="to"></i>
+    <div class="box"><h3>Result</h3><p>The best track, or every occurrence with its time span</p></div>
+  </div>
+</section>

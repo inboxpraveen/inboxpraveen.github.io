@@ -1,0 +1,37 @@
+<h1>How MoM AI is put together</h1>
+<p class="lede">The web process takes the upload. A separate worker turns it into a transcript and minutes.</p>
+<section class="lane">
+  <div class="row">
+    <div class="box"><h3>Browser</h3><p>Upload a recording, watch progress, cancel or retry</p></div><i class="to"></i>
+    <div class="box"><h3>Web process</h3><p>Flask. Saves the file, creates the meeting, queues a job</p></div><i class="to"></i>
+    <div class="box"><h3>Redis</h3><p>Holds the job until a worker is free</p></div>
+  </div>
+</section>
+<i class="down" style="--at: 69%">job</i>
+<section class="lane">
+  <h2>Celery worker</h2>
+  <div class="row">
+    <div class="box"><h3>Convert</h3><p>ffmpeg makes a temporary 16 kHz mono WAV</p></div><i class="to"></i>
+    <div class="box"><h3>Transcribe</h3><p>Sends the audio to the speech provider you chose</p></div><i class="to"></i>
+    <div class="box key"><h3>Write minutes</h3><p>Long transcripts are noted in parts, then merged</p></div><i class="to"></i>
+    <div class="box"><h3>Finish</h3><p>Marks the meeting done and deletes the temporary WAV</p></div>
+  </div>
+</section>
+<div class="downs"><i></i><i class="down">audio</i><i class="down">transcript</i><i></i></div>
+<section class="lane">
+  <h2>Providers you choose</h2>
+  <div class="row">
+    <div class="box"><h3>Speech, one of six</h3><p>Deepgram, AssemblyAI, ElevenLabs Scribe and Sarvam AI can label speakers. An OpenAI-compatible endpoint or local Whisper cannot.</p></div>
+    <div class="box"><h3>LLM</h3><p>Any OpenAI-compatible chat API, hosted or on your own machine, for example with Ollama.</p></div>
+  </div>
+</section>
+<div class="downs"><i></i><i></i><i class="down">transcript and minutes</i><i></i></div>
+<section class="lane">
+  <h2>On disk</h2>
+  <div class="row">
+    <div class="box"><h3>Recordings</h3><p><code>uploads/</code> Deleted after 30 days by default</p></div><i class="gap"></i>
+    <div class="box"><h3>Keys, models, logs</h3><p>API keys are encrypted. Whisper models are cached</p></div><i class="gap"></i>
+    <div class="box"><h3>Database</h3><p><code>mom.db</code> Transcripts and minutes stay after the recording is gone</p></div><i class="to"></i>
+    <div class="box"><h3>Export</h3><p>Minutes as Markdown, transcript as plain text</p></div>
+  </div>
+</section>

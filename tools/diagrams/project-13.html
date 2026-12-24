@@ -1,0 +1,30 @@
+<h1>How Py Internals fits together</h1>
+<p class="lede">A lesson is data written by hand. One small engine plays all 10 sessions in the browser.</p>
+<section class="lane">
+  <h2>What a contributor writes <small>two files in <code>sessions/NN-topic/</code></small></h2>
+  <div class="row">
+    <div class="box key"><h3>Demos</h3><p><code>session.js</code> holds the Python code and its steps. Each step has a memory snapshot and the lines it explains.</p></div>
+    <div class="box"><h3>Page</h3><p><code>index.html</code> holds the written lesson, the lab markup and the quiz cards.</p></div>
+  </div>
+</section>
+<i class="down" style="--at: 8%">read by the script</i>
+<section class="lane">
+  <h2>What the maintainer publishes</h2>
+  <div class="row">
+    <div class="box"><h3>Generator</h3><p><code>tools/build_seo.py</code> reads the pages and, through node, the steps</p></div><i class="to"></i>
+    <div class="box x2"><h3>Generated files</h3><p>Head tags and session links in the pages, share cards, sitemap, feed, robots, manifest and <code>llms.txt</code> files. All are committed.</p></div><i class="to"></i>
+    <div class="box"><h3>GitHub Pages</h3><p>Serves the repository as it is, with no build step</p></div>
+  </div>
+</section>
+<i class="down" style="--at: 85%">static files</i>
+<section class="lane">
+  <h2>What runs in the browser <small>no backend</small></h2>
+  <div class="row">
+    <div class="box"><h3>Animator</h3><p>Holds the current step, the timer, the controls and the keyboard</p></div><i class="to"></i>
+    <div class="box"><h3>Core</h3><p>Passes each step to the two panels, runs the quizzes and keeps progress in <code>localStorage</code></p></div><i class="to"></i>
+    <div class="stack">
+      <div class="box"><h3>Syntax</h3><p>Marks the lines of code that the step explains</p></div>
+      <div class="box"><h3>MemoryViz</h3><p>Draws the frames, objects and reference counts</p></div>
+    </div>
+  </div>
+</section>

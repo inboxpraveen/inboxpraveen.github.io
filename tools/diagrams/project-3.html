@@ -1,0 +1,26 @@
+<h1>How the movie recommender is put together</h1>
+<p class="lede">Training works out every film’s neighbours once. The website only looks them up.</p>
+<section class="lane">
+  <h2>Offline training <small><code>training/train.py</code></small></h2>
+  <div class="row">
+    <div class="box"><h3>Load</h3><p>TMDB films from one CSV file</p></div><i class="to"></i>
+    <div class="box"><h3>Filter</h3><p>Released films with 5, 50 or 500 votes or more, no repeated titles</p></div><i class="to"></i>
+    <div class="box"><h3>Describe</h3><p>Genres, keywords, studios, countries, plot and tagline as one text</p></div><i class="to"></i>
+    <div class="box"><h3>Vectorize</h3><p>TF-IDF on words and pairs, then SVD to 500 numbers</p></div><i class="to"></i>
+    <div class="box"><h3>Compare</h3><p>Cosine similarity in chunks, top 50 kept per film</p></div>
+  </div>
+</section>
+<i class="down" style="--at: 85%">writes</i>
+<section class="lane">
+  <div class="row"><div class="box key"><h3>Model directory</h3><p><code>neighbors_idx.npy</code> and <code>neighbors_scores.npy</code> hold 50 neighbours per film. <code>movie_metadata.parquet</code> holds the film details, <code>title_to_idx.json</code> maps a title to its row and <code>config.json</code> records the settings. A demo model with 6,248 films is in the repository.</p></div></div>
+</section>
+<i class="down" style="--at: 60%">read only</i>
+<section class="lane">
+  <h2>Online app <small>Django on gunicorn, one worker with four threads</small></h2>
+  <div class="row">
+    <div class="box"><h3>Browser</h3><p>Search box with autocomplete, progress bar while the model loads</p></div><i class="to"></i>
+    <div class="box"><h3>Django views</h3><p>The search page, plus JSON for autocomplete, model status and health</p></div><i class="to"></i>
+    <div class="box"><h3>MovieRecommender</h3><p>Finds the title by exact, prefix, substring or fuzzy match, then reads its row</p></div><i class="to"></i>
+    <div class="box"><h3>Results page</h3><p>15 films with poster, rating, genres and similarity</p></div>
+  </div>
+</section>

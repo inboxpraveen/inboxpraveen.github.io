@@ -1,0 +1,26 @@
+<h1>From a query to evidence</h1>
+<p class="lede">The default is a hybrid search. Each method makes its own list, then the lists are merged.</p>
+<section class="lane">
+  <h2>Find</h2>
+  <div class="row">
+    <div class="box"><h3>Query</h3><p>Text, strategy, number of results and filters</p></div><i class="to"></i>
+    <div class="box"><h3>Keyword search</h3><p>BM25 on SQLite FTS5. All terms first, then any term</p></div><i class="to"></i>
+    <div class="box"><h3>Semantic search</h3><p>The query embedding is compared with every stored vector, once per model</p></div>
+  </div>
+</section>
+<i class="down before" style="--at: 97%">one ranked list per method</i>
+<section class="lane">
+  <h2>Rank</h2>
+  <div class="row">
+    <div class="box"><h3>Fusion</h3><p>Reciprocal rank fusion with k = 60, or a weighted blend</p></div><i class="to"></i>
+    <div class="box"><h3>Rerank</h3><p>Optional. A cross-encoder rereads the top 30 candidates</p></div><i class="to"></i>
+    <div class="box"><h3>Assemble</h3><p>Snippets, a confidence label and one result per document</p></div>
+  </div>
+</section>
+<i class="down before" style="--at: 97%">hits</i>
+<section class="lane">
+  <div class="row">
+    <div class="box key"><h3>Evidence on every hit</h3><p>Which search found it and at what rank, matched terms, BM25, cosine per model, fused score, reranker score, page and character span.</p></div>
+  </div>
+</section>
+<p class="note">Over 100,000 chunks a hybrid search takes 20 to 40 ms on a CPU. Reranking 30 candidates adds 150 to 400 ms.</p>

@@ -1,0 +1,68 @@
+{
+ "project-1": {
+  "ink": "project-1",
+  "repo": "Context-Search-Engine",
+  "day": "docs/images/architecture.png",
+  "night": "docs/images/architecture-dark.png"
+ },
+ "project-1-search": {
+  "ink": "project-1",
+  "repo": "Context-Search-Engine",
+  "day": "docs/images/search-pipeline.png",
+  "night": "docs/images/search-pipeline-dark.png"
+ },
+ "project-3": {
+  "ink": "project-3",
+  "repo": "Movie-Recommendation-System",
+  "day": "assets/images-for-readme/Architecture.png",
+  "night": "assets/images-for-readme/Architecture-dark.png"
+ },
+ "project-4": {
+  "ink": "project-4",
+  "repo": "Speech-Annotation-Tool",
+  "day": "docs/images/architecture.png",
+  "night": "docs/images/architecture-dark.png"
+ },
+ "project-5": {
+  "ink": "project-5",
+  "repo": "ML-Algorithms-from-scratch",
+  "day": "assets/architecture.png",
+  "night": "assets/architecture-dark.png"
+ },
+ "project-6": {
+  "ink": "project-6",
+  "repo": "Daily-Tracker",
+  "day": "assets/Architecture.png",
+  "night": "assets/Architecture-dark.png"
+ },
+ "project-7": {
+  "ink": "project-7",
+  "repo": "Audio-Fingerprint",
+  "day": "assets/Architecture.png",
+  "night": "assets/Architecture-dark.png"
+ },
+ "project-8": {
+  "ink": "project-8",
+  "repo": "LLM-Minutes-of-Meeting",
+  "day": "assets/Architecture.png",
+  "night": "assets/Architecture-dark.png"
+ },
+ "project-10": {
+  "ink": "project-10",
+  "repo": "FIFA-Player-Recomendation",
+  "day": "assets/Architecture.png",
+  "night": "assets/Architecture-dark.png"
+ },
+ "project-11": {
+  "ink": "project-11",
+  "repo": "Autoencoders-Decoders-using-Keras",
+  "day": "docs/images/architecture.png",
+  "night": "docs/images/architecture-dark.png"
+ },
+ "project-13": {
+  "ink": "project-13",
+  "repo": "Py-Internals",
+  "day": "assets/images/architecture.png",
+  "night": "assets/images/architecture-dark.png"
+ }
+}

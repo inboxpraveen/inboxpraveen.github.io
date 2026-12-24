@@ -1,0 +1,73 @@
+/* Shared look of the architecture diagrams. Colours and type come from index.css through data-ink.
+
+   A diagram is a stack of .lane blocks. A lane holds an optional h2 and a .row of .box cells.
+   <i class="to"></i>            arrow to the next box in a row
+   <i class="down">words</i>     arrow between two lanes, with an optional label. style="--at: 60%" moves it right,
+                                 class="down up" points it upwards
+   .box.key                      the part the reader should find first
+   .box.wide / .box.x2           takes the full row / two shares of it
+   .note                         one closing line under everything */
+
+html, body { margin: 0; min-height: 0; background: transparent; overflow: hidden; }
+#sheet { width: 900px; padding: 34px 38px 32px; background: var(--paper); color: var(--ink); font: 400 14.5px/1.32 var(--text); }
+#sheet h1 { font: 800 36px/.95 var(--display); letter-spacing: -.034em; }
+#sheet .lede { max-width: 40em; margin-top: 8px; font-size: 16.5px; line-height: 1.32; }
+.lane { margin-top: 20px; }
+.lane > h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; font: 700 18px/1 var(--display); letter-spacing: -.015em; }
+.lane > h2 small { font: 400 14.5px/1.2 var(--text); letter-spacing: 0; }
+/* The rule after a heading is cut like the site's hatching. */
+.lane > h2::after { content: ""; flex: 1; height: 9px; background: repeating-linear-gradient(0deg, var(--ink) 0 1.1px, transparent 1.1px 4px); opacity: .55; }
+.row { display: flex; align-items: stretch; }
+.row + .row { margin-top: 10px; }
+.row:not(:has(> .to)) { gap: 10px; }
+.box { flex: 1 1 0; min-width: 0; padding: 11px 12px 12px; border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--paper) 72%, #fff); }
+[data-theme="dark"] .box { background: var(--paper); }
+.box.x2 { flex-grow: 2.05; }
+.box.wide { flex-basis: 100%; }
+.box h3 { font: 700 16.5px/1.05 var(--display); letter-spacing: -.015em; }
+.box h3 + * { margin-top: 5px; }
+.box p, .box li { font-size: 14.2px; line-height: 1.3; text-wrap: pretty; }
+.box ul { margin: 5px 0 0; padding: 0; list-style: none; }
+.box li { padding-top: 2px; }
+.box li + li { margin-top: 2px; }
+.nb { white-space: nowrap; }
+#sheet code { font: 500 .84em/1.3 var(--mono); letter-spacing: -.02em; background: none; padding: 0; border: 0; color: inherit; }
+.box.key { background: var(--ink); color: var(--paper); }
+.box.key h3 { color: inherit; }
+[data-theme="dark"] .box.key { background: var(--ink); color: var(--paper); }
+.box .num { font: 800 26px/1 var(--display); letter-spacing: -.03em; color: var(--spot); }
+/* Arrows are ink lines with an open head. */
+.to { position: relative; flex: 0 0 30px; }
+.to::before { content: ""; position: absolute; left: 5px; right: 6px; top: 50%; height: 0; border-top: 1.5px solid var(--ink); }
+.to::after { content: ""; position: absolute; right: 6px; top: 50%; width: 7px; height: 7px; border: solid var(--ink); border-width: 1.5px 1.5px 0 0; transform: translateY(-3.2px) rotate(45deg); }
+.to.back { transform: scaleX(-1); }
+.down { position: relative; display: block; height: 30px; margin: 8px 0 -14px var(--at, 0px); padding-left: 34px; font: 400 14.2px/30px var(--text); font-style: italic; }
+.down::before { content: ""; position: absolute; left: 18px; top: 2px; bottom: 5px; border-left: 1.5px solid var(--ink); }
+.down::after { content: ""; position: absolute; left: 18px; bottom: 5px; width: 7px; height: 7px; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: translateX(-3.2px) rotate(45deg); }
+.down.up::before, .down.up::after { transform-origin: center; }
+.down.up::after { bottom: auto; top: 2px; transform: translateX(-3.2px) rotate(-135deg); }
+.down { white-space: nowrap; }
+/* class="down before" puts the words on the left of the arrow, for arrows near the right edge. */
+.down.before { width: var(--at); margin-left: 0; padding: 0 34px 0 0; text-align: right; }
+.down.before::before, .down.before::after { left: auto; right: 18px; }
+.down.before::after { transform: translateX(3.2px) rotate(45deg); }
+.note { margin-top: 16px; font-size: 14.5px; }
+/* .stack puts two boxes on top of each other in one column of a row. .gap is an empty space as wide as an arrow.
+   .downs holds one arrow per column between two lanes, <i></i> leaves a column empty. */
+.stack { display: flex; flex: 1 1 27px; flex-direction: column; gap: 10px; min-width: 0; }
+.stack > .box { flex: 1 1 auto; }
+.gap { flex: 0 0 30px; }
+.downs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 30px; }
+/* project-5: the five columns of algorithm names. The last column is wider because it has the longest names. */
+.algo-path .box { padding: 11px 10px 12px; }
+.algo-path .box:last-child { flex-grow: 1.35; }
+.algo-path li { display: grid; grid-template-columns: 21px 1fr; }
+/* project-11: the network, one block per layer with its shape underneath. */
+.net-sides, .net-row { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: 10px; }
+.net-sides p { grid-column: 1 / 6; font-size: 14.2px; line-height: 1.3; }
+.net-sides p + p { grid-column: 7 / 12; }
+.net-row { position: relative; margin-top: 10px; text-align: center; }
+.net-row::before { content: ""; position: absolute; left: 0; right: 0; top: 66px; border-top: 1.5px solid var(--ink); }
+.net-slot { position: relative; display: flex; align-items: center; height: 132px; margin-bottom: 7px; }
+.net-slot .box { padding: 0; }
+.net-step > b, .net-step > span { display: block; font-size: 13.2px; line-height: 1.3; letter-spacing: -.032em; white-space: nowrap; }

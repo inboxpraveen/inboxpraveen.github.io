@@ -1,0 +1,46 @@
+<h1>How the autoencoders fit together</h1>
+<p class="lede">An encoder squeezes a face into 32 numbers and a decoder rebuilds the picture from them.</p>
+<section class="lane">
+  <h2>Data</h2>
+  <div class="row">
+    <div class="box"><h3>Images</h3><p>13,233 LFW faces, or your own folder with <code>--data-dir</code></p></div><i class="to"></i>
+    <div class="box"><h3>Prepare</h3><p>32&times;32 in colour, pixels scaled to the range &minus;0.5 to 0.5</p></div><i class="to"></i>
+    <div class="box"><h3>Split</h3><p>90% to train on, 10% held out to check the result</p></div>
+  </div>
+</section>
+<section class="lane">
+  <h2>Convolutional network <small>shape after every block</small></h2>
+  <div class="net-sides">
+    <p><b>Encoder.</b> 3&times;3 convolutions, each followed by max pooling that halves the size, then a dense layer down to the code.</p>
+    <p><b>Decoder.</b> A dense layer and a reshape, then transposed convolutions that double the size.</p>
+  </div>
+  <div class="net-row">
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 132px"></div></div><b>Input</b><span>32&times;32&times;3</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 104px"></div></div><b>Conv 32</b><span>16&times;16&times;32</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 80px"></div></div><b>Conv 64</b><span>8&times;8&times;64</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 58px"></div></div><b>Conv 128</b><span>4&times;4&times;128</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 40px"></div></div><b>Conv 256</b><span>2&times;2&times;256</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box key" style="height: 22px"></div></div><b>Code</b><span>32</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 40px"></div></div><b>Reshape</b><span>2&times;2&times;256</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 58px"></div></div><b>ConvT 128</b><span>4&times;4&times;128</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 80px"></div></div><b>ConvT 64</b><span>8&times;8&times;64</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 104px"></div></div><b>ConvT 32</b><span>16&times;16&times;32</span></div>
+    <div class="net-step"><div class="net-slot"><div class="box" style="height: 132px"></div></div><b>ConvT 3</b><span>32&times;32&times;3</span></div>
+  </div>
+</section>
+<section class="lane">
+  <h2>Three models</h2>
+  <div class="row">
+    <div class="box"><h3>Linear</h3><p>One dense layer each way with no activation, close to PCA. 32 numbers, 199,712 parameters</p></div>
+    <div class="box"><h3>Convolutional</h3><p>The network above. 32 numbers, 843,171 parameters</p></div>
+    <div class="box"><h3>Denoising</h3><p>Same network, noisy input and clean target. With <code>--code-size 512</code> it has 1,826,691 parameters</p></div>
+  </div>
+</section>
+<i class="down" style="--at: 50%">convolutional and denoising runs save their weights</i>
+<section class="lane">
+  <h2>Using a saved model</h2>
+  <div class="row">
+    <div class="box"><h3>Image retrieval</h3><p>Encode the training images, then find the ones whose codes are nearest to a query</p></div>
+    <div class="box"><h3>Image morphing</h3><p>Blend the codes of two images step by step and decode each blend</p></div>
+  </div>
+</section>

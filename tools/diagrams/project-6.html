@@ -1,0 +1,21 @@
+<h1>How HabitFlow is put together</h1>
+<p class="lede">One local process and one SQLite file. The browser draws, the server counts.</p>
+<section class="lane">
+  <h2>The app <small>listens on 127.0.0.1 only</small></h2>
+  <div class="row">
+    <div class="stack"><div class="box"><h3>Today page</h3><p>Streak chips, today&rsquo;s ring and the monthly grid</p></div><div class="box"><h3>Dashboard</h3><p>Insights, streaks, weekday rhythm, yearly chart</p></div></div><i class="to"></i>
+    <div class="box x2 key"><h3>Flask app</h3><ul><li>Answers only requests addressed to localhost</li><li>Pages and a JSON API for habits and daily ticks</li><li>Works out percentages, streaks and insights</li><li>Backs up and restores everything as one JSON file</li><li>Exports a month to Excel in three sheets</li><li>A second launch opens the copy already running</li></ul></div><i class="to"></i>
+    <div class="stack"><div class="box"><h3>SQLite</h3><p><code>habits.db</code> Habits, and one row per habit per day done</p></div><div class="box"><h3>Downloads</h3><p>A JSON backup or an Excel workbook</p></div></div>
+  </div>
+</section>
+<section class="lane">
+  <h2>The release <small>GitHub Actions, on a <code>v*</code> tag</small></h2>
+  <div class="row">
+    <div class="box"><h3>Test</h3><p>pytest on a fresh Windows runner</p></div><i class="to"></i>
+    <div class="box"><h3>Build</h3><p>PyInstaller folder with an icon and version details</p></div><i class="to"></i>
+    <div class="box"><h3>Smoke test</h3><p>The built exe must answer <code>/api/health</code></p></div><i class="to"></i>
+    <div class="box"><h3>Package</h3><p>Inno Setup installer and a portable zip</p></div><i class="to"></i>
+    <div class="box"><h3>Release</h3><p>Both files attached on GitHub</p></div>
+  </div>
+</section>
+<p class="note">The packaged app stops after 120 seconds without a request, so closing the tab closes it too.</p>
