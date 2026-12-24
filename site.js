@@ -337,6 +337,7 @@
                 card.addEventListener('focusout', function () { stage.focus = false; });
                 if (centred) centred.observe(host);
             }
+            host.dispatchEvent(new CustomEvent('stageready', { detail: stage }));
             var panel = host.parentElement && $('.stage-panel', host.parentElement);
             if (live && panel) buildPanel(panel, plate, stage);
             return stage;
@@ -400,6 +401,103 @@
         a.appendChild(text);
         a.appendChild(art);
         $('main').appendChild(a);
+    }
+
+    /* ---------------------------------------------------------------------
+       About: the career line and the toolkit
+       --------------------------------------------------------------------- */
+
+    // The train goes to the role being pointed at, or on a phone the one being read.
+    function initCareer() {
+        var host = $('[data-stage="metro"]'), stops = $$('.timeline-item'), stage, want = 0, wait;
+        if (!host || !page.classList.contains('gl')) return;
+        var narrow = window.matchMedia('(max-width: 899px)');
+        function go(i) {
+            want = i;
+            stops.forEach(function (s, n) { s.classList.toggle('is-here', n === i); });
+            if (stage) { stage.state.target = i; stage.kick(); }
+        }
+        // Keep each station above its column at any window size.
+        function align() {
+            if (!stage) return;
+            stage.cam.span = 24 * host.clientWidth / stops[0].parentElement.clientWidth;
+            stage.poke();
+        }
+        host.addEventListener('stageready', function (e) {
+            stage = e.detail;
+            stage.opts.onpick = go;
+            if (stage.moving) stage.state.x = 9;
+            align();
+            go(want);
+        });
+        window.addEventListener('resize', align, { passive: true });
+        stops.forEach(function (s, i) {
+            s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !narrow.matches) wait = setTimeout(go, 130, i); });
+            s.addEventListener('pointerleave', function () { clearTimeout(wait); });
+        });
+        if (window.IntersectionObserver) {
+            var reading = new IntersectionObserver(function (list) {
+                if (narrow.matches) list.forEach(function (e) { if (e.isIntersecting) go(stops.indexOf(e.target)); });
+            }, { rootMargin: '-58% 0px -41% 0px' });
+            stops.forEach(function (s) { reading.observe(s); });
+        }
+        go(0);
+    }
+
+    function initToolkit() {
+        var box = $('.skill-groups');
+        if (!box) return;
+        var work = PROJECTS.concat(ARTICLES), stamps = {}, buttons = [];
+        var grid = el('div', 'tool-grid'), out = el('div', 'tool-work'), title = el('p'), list = el('ul', 'tool-stamps'), more = el('p', 'tool-more');
+        title.setAttribute('role', 'status');
+        [title, list, more].forEach(function (n) { out.appendChild(n); });
+        box.before(grid);
+        grid.appendChild(box);
+        var narrow = window.matchMedia('(max-width: 899px)');
+
+        function find(key) { return work.find(function (w) { return w[0] === key; }); }
+        function stamp(key) {
+            if (stamps[key]) return stamps[key];
+            var w = find(key), li = el('li'), a = el('a'), media = el('span', 'card-media'), stage = el('span', 'stage');
+            a.href = ROOT + w[2];
+            stage.dataset.stage = key;
+            stage.dataset.mode = 'card';
+            media.dataset.ink = key;
+            media.appendChild(stage);
+            if (page.classList.contains('gl')) a.appendChild(media);
+            a.appendChild(el('strong', '', w[1]));
+            li.appendChild(a);
+            return (stamps[key] = li);
+        }
+        function place() {
+            var chosen = buttons.find(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+            if (narrow.matches) chosen.closest('.skill-group').appendChild(out); else grid.appendChild(out);
+        }
+        function choose(button) {
+            var keys = button.parentElement.dataset.used.split(' ');
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+            title.textContent = button.textContent + (keys.length > 1 ? ' in ' + keys.length + ' pieces of work' : ' in one piece of work');
+            list.replaceChildren.apply(list, keys.slice(0, 4).map(stamp));
+            more.replaceChildren();
+            keys.slice(4).forEach(function (key, i, rest) {
+                more.append(i ? (i === rest.length - 1 ? ' and ' : ', ') : 'Also ');
+                var w = find(key), a = el('a', '', w[1]);
+                a.href = ROOT + w[2];
+                more.append(a);
+            });
+            more.hidden = keys.length < 5;
+            place();
+            initStages(list);
+        }
+        $$('[data-used]', box).forEach(function (li) {
+            var b = el('button', '', li.textContent);
+            b.type = 'button';
+            b.addEventListener('click', function () { choose(b); });
+            li.replaceChildren(b);
+            buttons.push(b);
+        });
+        narrow.addEventListener('change', place);
+        choose(buttons.find(function (b) { return b.textContent === 'vLLM'; }) || buttons[0]);
     }
 
     // A stamp grows into the page it opens.
@@ -1114,6 +1212,8 @@
         initPlatePage();
         initCards();
         initCity();
+        initCareer();
+        initToolkit();
         initEmail();
         initContentControls();
         initYear();

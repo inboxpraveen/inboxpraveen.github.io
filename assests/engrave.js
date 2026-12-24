@@ -709,7 +709,7 @@
             });
             if (this.opts.passive) return;
             c.addEventListener('pointerdown', (e) => { if (e.button) return; where(e); i.down = true; moved = 0; lx = e.clientX; ly = e.clientY; i.vy = 0; try { c.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ } if (this.plate.press) { this.plate.press(this); this.kick(); } });
-            const up = (e) => { if (!i.down) return; i.down = false; if (e.type === 'pointerup' && moved < 8) { const h = this.find(); if (this.plate.pick && h != null) { this.plate.pick(h, this); this.kick(); } else if (this.plate.tap) { this.plate.tap(this); this.kick(); } } if (this.plate.release) { this.plate.release(this); this.kick(); } this.poke(); };
+            const up = (e) => { if (!i.down) return; i.down = false; if (e.type === 'pointerup' && moved < 8) { const h = this.find(); if (this.plate.pick && h != null) { this.plate.pick(h, this); if (this.opts.onpick) this.opts.onpick(h); this.kick(); } else if (this.plate.tap) { this.plate.tap(this); this.kick(); } } if (this.plate.release) { this.plate.release(this); this.kick(); } this.poke(); };
             c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
             c.style.touchAction = 'pan-y'; if (o) c.style.cursor = 'grab';
         }
