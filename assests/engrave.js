@@ -661,10 +661,10 @@
     /* -------------------------------------------------------------- stages */
 
     const stages = new Set();
-    let raf = 0, last = 0, paused = false, quadVao, lineVao, lineBuf, waterVao, slow = 0, quality = 1;
+    let raf = 0, last = 0, paused = false, quadVao, lineVao, lineBuf, waterVao, quality = 1, level = 0, insist = false; const load = { n: 0, sum: 0, from: 0 };
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver((list) => {
         list.forEach((e) => { const s = e.target.engraveStage; if (s) { s.visible = e.isIntersecting; if (s.visible) { s.dirty = true; wake(); } } });
-    }, { rootMargin: '80px' }) : null;
+    }, { rootMargin: '0px' }) : null;
     const sizer = 'ResizeObserver' in window ? new ResizeObserver((list) => { list.forEach((e) => { const s = e.target.engraveStage; if (s) { s.dirty = true; s.fit = true; } }); wake(); }) : null;
 
     class Stage {
@@ -733,6 +733,11 @@
         }
         ripple(x, z, power) { this.ripples[this.rip++ % 8] = [x, z, this.t, power || 1]; }
         frame(dt) {
+            // A heavy scene that nobody is touching runs at half rate.
+            this.idle = (this.idle || 0) + dt; this.owed = (this.owed || 0) + dt;
+            if (this.dirty || this.kicked) this.idle = 0;
+            if (this.moving && this.owed < .03 && (level > 1 || (this.plate.view || {}).heavy) && this.idle > .8) return true;
+            dt = Math.min(.05, this.owed); this.owed = 0;
             const i = this.input, k = 1 - Math.exp(-dt * 5);
             const settle = Math.abs(i.x - i.sx) + Math.abs(i.y - i.sy) + Math.abs(i.vy) * 20;
             i.sx += (i.x - i.sx) * k; i.sy += (i.y - i.sy) * k;
@@ -747,7 +752,7 @@
         }
         draw(dt) {
             if (lost) return;
-            const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, this.opts.maxDpr || 2) * quality;
+            const c = this.canvas, dpr = Math.max(Math.min(1, window.devicePixelRatio || 1), Math.min(window.devicePixelRatio || 1, this.opts.maxDpr || 2) * quality);
             if (this.fit) { this.w = c.clientWidth; this.h = c.clientHeight; this.fit = false; const W = Math.round(this.w * dpr), H = Math.round(this.h * dpr); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } }
             const W = c.width, H = c.height; if (!W || !H) return;
             const pal = this.opts.palette(), pen = this.pen, plate = this.plate;
@@ -896,9 +901,17 @@
         let drawn = 0; stages.forEach((s) => { if (s.visible && !(s.opts.covered && s.opts.covered()) && s.frame(dt)) drawn++; });
         Engrave.drawn = drawn;
         if (!drawn) return;
-        slow = gap < 200 && gap > 26 ? slow + 1 : Math.max(0, slow - 2);
-        if (slow > 45 && quality > .6) { quality *= .8; slow = 0; stages.forEach((s) => { s.fit = s.dirty = true; }); }
-        wake();
+        judge(gap, now); wake();
+    }
+    // If the machine cannot keep up: fewer pixels on dense screens, then half rate, then stand still.
+    function judge(gap, now) {
+        load.from = load.from || now; if (gap > 200 || now - load.from < 2500) return;
+        load.sum += gap; if (++load.n < 60) return;
+        const mean = load.sum / load.n; load.n = load.sum = 0;
+        if (mean < 25) return;
+        if (quality * (window.devicePixelRatio || 1) > 1) { quality *= .75; stages.forEach((s) => { s.fit = s.dirty = true; }); }
+        else if (level < 2) level = 2;
+        else if (mean > 45 && !insist) { paused = true; document.dispatchEvent(new CustomEvent('drawingspaused')); }
     }
     document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
     motionQuery.addEventListener('change', () => { stages.forEach((s) => s.poke()); });
@@ -915,6 +928,6 @@
         wake, drawn: 0,
         refresh() { stages.forEach((s) => { s.dirty = true; }); wake(); },
         get paused() { return paused; },
-        set paused(v) { paused = !!v; Engrave.refresh(); }
+        set paused(v) { paused = !!v; insist = !paused; Engrave.refresh(); }
     };
 })();

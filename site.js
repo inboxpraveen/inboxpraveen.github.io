@@ -237,6 +237,7 @@
         $('use', b).setAttribute('href', stopped ? '#i-play' : '#i-pause');
     }
     motionQuery.addEventListener('change', function () { pauseButtons.forEach(labelPause); });
+    document.addEventListener('drawingspaused', function () { pauseButtons.forEach(labelPause); });
 
     // Buttons, choices and sliders a drawing asks for, as ordinary HTML controls.
     function buildPanel(panel, plate, stage) {
