@@ -662,7 +662,7 @@
     /* -------------------------------------------------------------- stages */
 
     const stages = new Set();
-    let raf = 0, last = 0, paused = false, quadVao, lineVao, lineBuf, waterVao, quality = 1, level = 0, insist = false; const load = { n: 0, sum: 0, from: 0 };
+    let raf = 0, last = 0, paused = false, quadVao, lineVao, lineBuf, waterVao, quality = 1, level = 0, insist = false; const load = { n: 0, sum: 0, from: 0, long: 0, on: false };
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver((list) => {
         list.forEach((e) => { const s = e.target.engraveStage; if (s) { s.visible = e.isIntersecting; if (s.visible) { s.dirty = true; wake(); } } });
     }, { rootMargin: '0px' }) : null;
@@ -917,21 +917,25 @@
     function loop(now) {
         raf = 0;
         const gap = now - last; if (gap < 12.5) return wake();
-        const dt = Math.min(.05, gap / 1000 || .016); last = now;
+        const dt = Math.min(.05, gap / 1000 || .016), ran = load.on; last = now; load.on = false;
         let drawn = 0; stages.forEach((s) => { if (s.visible && !(s.opts.covered && s.opts.covered()) && s.frame(dt)) drawn++; });
         Engrave.drawn = drawn;
         if (!drawn) return;
-        judge(gap, now); wake();
+        // Only frames that follow one another say anything about speed.
+        if (ran) judge(gap, now);
+        load.on = true; wake();
     }
     // If the machine cannot keep up: fewer pixels on dense screens, then half rate, then stand still.
     function judge(gap, now) {
-        load.from = load.from || now; if (gap > 200 || now - load.from < 2500) return;
-        load.sum += gap; if (++load.n < 60) return;
+        load.from = load.from || now; if (now - load.from < 2500) return;
+        const stop = () => { paused = true; stages.forEach((s) => { s.kicked = false; }); document.dispatchEvent(new CustomEvent('drawingspaused')); };
+        if (gap > 200) { if (++load.long > 2 && !insist) stop(); return; }
+        load.long = 0; load.sum += gap; if (++load.n < 60 && load.sum < 2500) return;
         const mean = load.sum / load.n; load.n = load.sum = 0;
         if (mean < 25) return;
         if (quality * (window.devicePixelRatio || 1) > 1) { quality *= .75; stages.forEach((s) => { s.fit = s.dirty = true; }); }
         else if (level < 2) level = 2;
-        else if (mean > 45 && !insist) { paused = true; document.dispatchEvent(new CustomEvent('drawingspaused')); }
+        else if (mean > 45 && !insist) stop();
     }
     document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
     motionQuery.addEventListener('change', () => { stages.forEach((s) => s.poke()); });

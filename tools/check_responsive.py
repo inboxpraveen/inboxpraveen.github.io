@@ -96,6 +96,7 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch()
         try:
             page = browser.new_page(is_mobile=True, has_touch=True, reduced_motion="reduce")
+            page.set_default_timeout(90000)  # Without a graphics card the first drawing takes a while.
             check_layout(page, base)
             check_touch(page, base)
         finally:
