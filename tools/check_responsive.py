@@ -39,8 +39,8 @@ def check_layout(page, base):
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, context
             assert page.evaluate("""() => {
                 const elements = document.querySelectorAll('.site-nav, .site-footer, .content-figure :is(img, .figure-svg), .flow, .stage, .stage-panel, pre');
-                // A chart is redrawn in the page's colours and its <img> is then hidden.
-                return [...elements].filter(el => el.checkVisibility()).every(el => {
+                // A chart is redrawn in the page's colours and its <img> is then hidden. The shelf scrolls sideways.
+                return [...elements].filter(el => el.checkVisibility() && !el.closest('.shelf')).every(el => {
                     const r = el.getBoundingClientRect();
                     return r.height > 0 && r.left >= -1 && r.right <= innerWidth + 1;
                 });

@@ -155,6 +155,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.0
     .js-ready .nav-links a { width: 100%; min-height: 60px; font: 750 2.1rem/1 var(--display); letter-spacing: -.03em; }
     .nav-links a::after { max-width: 3rem; }
 }
+@media (max-width: 480px) { .contact-button { padding-inline: min(1rem, 3.6vw); } }
 @media (max-width: 370px) { .contact-button { padding-inline: .7rem; } .contact-button .icon { display: none; } }
 
 /* ---------------------------------------------------------- home: hero */
