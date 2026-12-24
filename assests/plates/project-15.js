@@ -8,7 +8,7 @@
 
     Engrave.plate('project-15', {
         title: 'Blocks of model weights and KV cache dropping into a graphics card. Blocks that do not fit pile up above the rim',
-        view: { at: [0, 1.7, 0], dist: 15.5, yaw: .62, pitch: .42, fov: .5, aspect: 1.2, radius: 6.4, floor: 8.5, sun: [-.6, .9, .45], centre: [0, 1.6, 0] },
+        view: { at: [.85, 1.55, .1], dist: 18.6, yaw: .5, pitch: .4, fov: .5, aspect: 1.2, radius: 6.4, floor: 8.5, sun: [-.6, .9, .45], centre: [0, 1.6, 0] },
         still: 0,
         setup() { return { gpu: 0, requests: 32, fp8: false, fp8w: false, blocks: [], rim: 2, wide: 4, deep: 3, spin: 0 }; },
         busy(stage) { const s = stage.state; return s.falling || Math.abs(s.rim - GPUS[s.gpu][1] / GPUS[s.gpu][2] / GPUS[s.gpu][3]) > .01; },
