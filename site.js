@@ -871,7 +871,7 @@
     }
 
     /* ---------------------------------------------------------------------
-       Project filtering — domain chips + free-text search
+       Project filtering: domain chips and free-text search
        --------------------------------------------------------------------- */
 
     function initFilter() {
