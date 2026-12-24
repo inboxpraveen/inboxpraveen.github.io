@@ -140,16 +140,22 @@
     </nav>
 
     <main id="main" class="home-main">
-        <section class="intro" aria-labelledby="intro-name">
-            <div class="container">
-                <div class="intro-copy">
-                    <p class="local-time">
-                        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.9-8 12-8 12S4 15.9 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3"/></svg>Bengaluru, India</span>
-                        <time data-local-time hidden></time>
-                    </p>
-                    <h1 id="intro-name">Praveen Kumar<span>.</span></h1>
-                    <p class="intro-role">Principal AI Engineer <em>&amp;</em> Solution Architect</p>
-                    <p class="intro-description">I lead 13 engineers at <a href="about.html#experience">TrellisSoft</a>. We build tools that turn meetings into notes and make company documents searchable.</p>
+        <section aria-labelledby="intro-name">
+            <div class="sky">
+                <div class="sun" aria-hidden="true"></div>
+                <h1 id="intro-name" class="hero-name"><span>Praveen</span> <span>Kumar</span></h1>
+                <img src="assests/bengaluru.webp" alt="" width="1536" height="1024" loading="lazy">
+                <div data-stage="city"></div>
+                <div class="sun-grip" role="slider" aria-label="Time of day over Bengaluru. Move it past sunset for night" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></div>
+                <div class="sky-note" hidden><p title="Drag the sun to change it"></p></div>
+            </div>
+            <div class="hero-intro container">
+                <div>
+                    <p class="intro-role">Principal AI Engineer and Solution Architect</p>
+                    <p class="local-time"><span lang="kn">ಬೆಂಗಳೂರು</span> <span>Bengaluru, India</span> <time data-local-time hidden></time></p>
+                </div>
+                <p class="intro-description">I lead 13 engineers at <a href="about.html#experience">TrellisSoft</a>. We build tools that turn meetings into notes and make company documents searchable.</p>
+                <div class="hero-act">
                     <div class="intro-actions">
                         <a class="home-button" href="#selected-work">View my work <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></a>
                         <a class="resume-button" href="assests/Resume.pdf" download aria-label="Download résumé (PDF)">Résumé <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a>
@@ -162,93 +168,96 @@
                     </div>
                 </div>
             </div>
-            <div class="city">
-                <div class="sky">
-                    <div class="stars"></div>
-                    <button type="button" class="sun" aria-label="Switch to dark mode" disabled></button>
-                    <img src="assests/bengaluru.webp" alt="" width="1536" height="1024" fetchpriority="high">
-                    <div class="flock" aria-hidden="true">
-                        <svg viewBox="0 0 40 18"><path id="swift" d="M0 1Q12 2 18 9Q25 1 40 2Q25 6 21 13L23 17L17 14Q9 5 0 1Z"/></svg>
-                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
-                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
-                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
-                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
-                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
-                        <svg viewBox="0 0 40 18"><use href="#swift"/></svg>
-                    </div>
-                </div>
-                <button class="motion-control" type="button" aria-label="Pause animation" hidden>
-                    <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
-                </button>
-            </div>
         </section>
 
-        <section id="selected-work" class="home-section container" aria-labelledby="work-heading">
-            <div class="home-section-head">
-                <h2 id="work-heading">Selected work</h2>
-                <a class="home-text-link" href="all-projects.html">All projects <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
-            </div>
-            <div class="work-grid">
-                <article class="work-tile">
-                    <a class="cover memory" href="projects/project-16.html">
-                        <h3>relock</h3>
-                        <span>Agent memory</span>
-                        <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg>
-                        <img src="assests/recall.svg" width="480" height="300" alt="">
-                    </a>
+        <section id="selected-work" aria-labelledby="work-heading">
+            <h2 id="work-heading" class="sr-only">Selected work</h2>
+            <article class="work-panel" data-ink="project-16">
+                <div class="work-copy">
+                    <h3><a href="projects/project-16.html">relock</a></h3>
                     <p>When an API changes, an agent can keep making the same mistake. I built relock to replace the outdated rule and keep a history of every fix.</p>
-                </article>
-                <article class="work-tile">
-                    <a class="cover audio" href="projects/project-8.html">
-                        <h3>MoM AI</h3>
-                        <span>Speech recognition</span>
-                        <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg>
-                        <img src="assests/signal.svg" width="480" height="300" alt="">
-                    </a>
+                    <a class="button" href="projects/project-16.html" aria-label="Open the relock project">Open project <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+                </div>
+                <div class="work-stage">
+                    <div class="stage" data-stage="project-16"></div>
+                    <div class="stage-panel"></div>
+                </div>
+            </article>
+            <article class="work-panel" data-ink="project-15">
+                <div class="work-copy">
+                    <h3><a href="projects/project-15.html">Easy-vLLM</a></h3>
+                    <p>An 8B model can take up less memory than its own cache. Pick a model and a graphics card, and Easy-vLLM works out whether they fit together and writes the launch command.</p>
+                    <a class="button" href="projects/project-15.html" aria-label="Open the Easy-vLLM project">Open project <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+                </div>
+                <div class="work-stage">
+                    <div class="stage" data-stage="project-15"></div>
+                    <div class="stage-panel"></div>
+                </div>
+            </article>
+            <article class="work-panel" data-ink="project-8">
+                <div class="work-copy">
+                    <h3><a href="projects/project-8.html">MoM AI</a></h3>
                     <p>I kept losing track of decisions in my meeting notes. This app takes a recording and pulls out what we agreed on and what to do next.</p>
-                </article>
-                <article class="work-tile">
-                    <a class="cover data" href="projects/project-14.html">
-                        <h3>CleanFrame</h3>
-                        <span>Data engineering</span>
-                        <svg class="icon" aria-hidden="true"><use href="#i-ne"></use></svg>
-                        <img src="assests/sheets.svg" width="480" height="300" alt="">
-                    </a>
+                    <a class="button" href="projects/project-8.html" aria-label="Open the MoM AI project">Open project <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+                </div>
+                <div class="work-stage">
+                    <div class="stage" data-stage="project-8"></div>
+                    <div class="stage-panel"></div>
+                </div>
+            </article>
+            <article class="work-panel" data-ink="project-14">
+                <div class="work-copy">
+                    <h3><a href="projects/project-14.html">CleanFrame</a></h3>
                     <p>Does your spreadsheet treat Bengaluru, Bangalore and BLR as three cities? I built CleanFrame to fix that once and reuse the recipe on next month’s file.</p>
-                </article>
-            </div>
+                    <a class="button" href="projects/project-14.html" aria-label="Open the CleanFrame project">Open project <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+                </div>
+                <div class="work-stage">
+                    <div class="stage" data-stage="project-14"></div>
+                    <div class="stage-panel"></div>
+                </div>
+            </article>
         </section>
 
-        <section id="short-version" class="home-section container split" aria-labelledby="about-heading">
-            <div>
-                <h2 id="about-heading">A little about me</h2>
-                <a class="home-text-link" href="about.html">Experience and toolkit <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+        <section class="shelf-wrap" aria-labelledby="shelf-heading">
+            <div class="container home-section-head">
+                <h2 id="shelf-heading" class="section-heading">More on the shelf</h2>
+                <a class="home-text-link" href="all-projects.html">All 17 projects <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
             </div>
-            <div class="questions">
-                <details open>
-                    <summary>How did I get here?</summary>
-                    <p>I joined TrellisSoft as an intern in January 2020, while I was finishing my computer science degree in Bengaluru. I started out building chatbots and speech recognition models. Today I lead the team and still spend time testing how those systems behave on real calls.</p>
-                </details>
-                <details>
-                    <summary>What does leading a team involve?</summary>
-                    <p>I work with engineers on how to share GPU time across customers and with product teams on what’s good enough to release. Before we hand a system over, I walk the team through a failure and show them how to trace it in the logs.</p>
-                </details>
-                <details>
-                    <summary>Where do I start on a new project?</summary>
-                    <p>For speech, I ask for a recording the recognizer struggles with. For document search, I ask which passage a reviewer would accept as evidence. Those examples become my first set of tests.</p>
-                </details>
-                <details>
-                    <summary>What do I explore on my own?</summary>
-                    <p>I like seeing what happens inside the tools I use. In <a href="projects/project-13.html">Py Internals</a>, you can step through Python and watch objects move through memory. I also spent time finding out <a href="blogs/blog-1.html">how fast I could run a language model on my laptop</a>.</p>
-                </details>
-            </div>
+            <ul class="shelf">
+                <li><a href="https://inboxpraveen.github.io/ThinkLess/"><div class="stage" data-stage="thinkless" data-mode="card"></div><h3>ThinkLess</h3><p>Keeps routine agent decisions away from the LLM</p></a></li>
+                <li><a href="projects/project-2.html"><div class="stage" data-stage="project-2" data-mode="card"></div><h3>Docuvera360</h3><p>Checked answers from ERP data, spreadsheets and documents</p></a></li>
+                <li><a href="projects/project-1.html"><div class="stage" data-stage="project-1" data-mode="card"></div><h3>contextsearch</h3><p>Local document search that shows its evidence</p></a></li>
+                <li><a href="projects/project-7.html"><div class="stage" data-stage="project-7" data-mode="card"></div><h3>AudioFP</h3><p>Finds a recurring sound across thousands of calls</p></a></li>
+                <li><a href="projects/project-4.html"><div class="stage" data-stage="project-4" data-mode="card"></div><h3>Speech Annotation Tool</h3><p>Prepares speech datasets with a team</p></a></li>
+                <li><a href="projects/project-13.html"><div class="stage" data-stage="project-13" data-mode="card"></div><h3>Py Internals</h3><p>Steps through Python’s memory, one operation at a time</p></a></li>
+                <li><a href="projects/project-11.html"><div class="stage" data-stage="project-11" data-mode="card"></div><h3>Autoencoders</h3><p>Compresses, denoises and morphs images</p></a></li>
+                <li><a href="projects/project-5.html"><div class="stage" data-stage="project-5" data-mode="card"></div><h3>ML Algorithms from Scratch</h3><p>28 algorithms in plain NumPy</p></a></li>
+                <li><a href="projects/project-3.html"><div class="stage" data-stage="project-3" data-mode="card"></div><h3>Movie Recommendations</h3><p>The 50 nearest neighbours of 26,000 films</p></a></li>
+                <li><a href="projects/project-10.html"><div class="stage" data-stage="project-10" data-mode="card"></div><h3>FIFA Players</h3><p>Finds players who play alike across 35 attributes</p></a></li>
+                <li><a href="projects/project-12.html"><div class="stage" data-stage="project-12" data-mode="card"></div><h3>Skin Cancer Detection</h3><p>A research classifier for seven lesion types</p></a></li>
+                <li><a href="projects/project-6.html"><div class="stage" data-stage="project-6" data-mode="card"></div><h3>HabitFlow</h3><p>A habit tracker that keeps its data on your machine</p></a></li>
+                <li><a href="projects/project-9.html"><div class="stage" data-stage="project-9" data-mode="card"></div><h3>This portfolio</h3><p>How the site and its engravings are made</p></a></li>
+            </ul>
         </section>
 
-        <section id="experiment" class="home-section container split" aria-labelledby="experiment-heading">
+        <section id="speech" class="home-section voice" aria-labelledby="voice-heading">
+            <div class="container voice-copy">
+                <h2 id="voice-heading">Say something</h2>
+                <div class="prose">
+                    <p>Speech recognition was some of the first work I did at TrellisSoft, and I still test how those systems behave on real calls. This is roughly what a recognizer has to work with: how strong each frequency is, from one moment to the next.</p>
+                </div>
+            </div>
+            <div class="stage" data-stage="voice"></div>
+            <div class="container"><div class="stage-panel"></div></div>
+        </section>
+
+        <section id="experiment" class="home-section container split" aria-labelledby="experiment-heading" style="padding-top: 0;">
             <div>
                 <h2 id="experiment-heading">Who spoke when?</h2>
-                <p>In a meeting, two people often talk at once. Should a system lose points for missing the second voice?</p>
-                <p>I tested three ways of identifying speakers on the same 16 AMI meetings. Switch the rules for overlapping voices and timing to see how the results change.</p>
+                <div class="prose">
+                    <p>In a meeting, two people often talk at once. Should a system lose points for missing the second voice?</p>
+                    <p>I tested three ways of identifying speakers on the same 16 AMI meetings. Switch the rules for overlapping voices and timing to see how the results change.</p>
+                </div>
                 <a class="home-text-link" href="blogs/blog-5.html">Read the experiment <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
             </div>
             <div class="experiment">
@@ -283,25 +292,50 @@
             </div>
         </section>
 
-        <section id="writing" class="home-section container" aria-labelledby="writing-heading">
+        <section id="short-version" class="home-section container split" aria-labelledby="about-heading" style="padding-top: 0;">
+            <div>
+                <h2 id="about-heading">A little about me</h2>
+                <a class="home-text-link" href="about.html">Experience and toolkit <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+            </div>
+            <div class="questions">
+                <details open>
+                    <summary>How did I get here?</summary>
+                    <p>I joined TrellisSoft as an intern in January 2020, while I was finishing my computer science degree in Bengaluru. I started out building chatbots and speech recognition models. Today I lead the team and still spend time testing how those systems behave on real calls.</p>
+                </details>
+                <details>
+                    <summary>What does leading a team involve?</summary>
+                    <p>I work with engineers on how to share GPU time across customers and with product teams on what’s good enough to release. Before we hand a system over, I walk the team through a failure and show them how to trace it in the logs.</p>
+                </details>
+                <details>
+                    <summary>Where do I start on a new project?</summary>
+                    <p>For speech, I ask for a recording the recognizer struggles with. For document search, I ask which passage a reviewer would accept as evidence. Those examples become my first set of tests.</p>
+                </details>
+                <details>
+                    <summary>What do I explore on my own?</summary>
+                    <p>I like seeing what happens inside the tools I use. In <a href="projects/project-13.html">Py Internals</a>, you can step through Python and watch objects move through memory. I also spent time finding out <a href="blogs/blog-1.html">how fast I could run a language model on my laptop</a>.</p>
+                </details>
+            </div>
+        </section>
+
+        <section id="writing" class="home-section container" aria-labelledby="writing-heading" style="padding-top: 0;">
             <div class="home-section-head">
                 <h2 id="writing-heading">Recent writing</h2>
                 <a class="home-text-link" href="all-blogs.html">All writing <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
             </div>
             <div class="notes-list">
-                <article class="note-row">
+                <article class="note-row" data-ink="blog-9">
                     <time datetime="2026-12-01">1 Dec 2026</time>
                     <div><h3><a href="blogs/blog-9.html">Why AI agents repeat corrected mistakes</a></h3>
                     <p>Eight models faced the same ten API changes. How often did each one go back to the old rule?</p></div>
                     <span class="note-topic">Agent memory</span>
                 </article>
-                <article class="note-row">
+                <article class="note-row" data-ink="blog-8">
                     <time datetime="2026-10-18">18 Oct 2026</time>
                     <div><h3><a href="blogs/blog-8.html">Which model should we use?</a></h3>
                     <p>Choosing an architecture, building an evaluation set and working out the serving bill.</p></div>
                     <span class="note-topic">Model selection</span>
                 </article>
-                <article class="note-row">
+                <article class="note-row" data-ink="blog-6">
                     <time datetime="2026-09-23">23 Sep 2026</time>
                     <div><h3><a href="blogs/blog-6.html">Finding personal data with Kavach PII 270M</a></h3>
                     <p>What it took to train and evaluate a multilingual PII detector on one laptop GPU.</p></div>
@@ -310,12 +344,12 @@
             </div>
         </section>
 
-        <section id="contact" class="home-section container split" aria-labelledby="contact-heading">
-            <div>
-                <h2 id="contact-heading">Get in touch</h2>
-                <p>Have a question about an experiment, a project in mind, or a tricky recording? Email me.</p>
-            </div>
-            <div>
+        <section id="contact" class="contact-band" data-ink="contact" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="voice-copy">
+                    <h2 id="contact-heading" class="section-heading">Get in touch</h2>
+                    <p>Have a question about an experiment, a project in mind, or a tricky recording? Email me.</p>
+                </div>
                 <div class="email">
                     <a class="email-link" href="mailto:inboxpraveen.17@gmail.com">inboxpraveen.17@gmail.com</a>
                     <button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address" hidden>
@@ -333,6 +367,20 @@
             </div>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <p class="footer-note">&copy; <span data-year>2026</span> Praveen Kumar</p>
+            <p class="footer-note"><a href="feed.xml">Atom feed</a> &middot; <a href="https://github.com/inboxpraveen/inboxpraveen.github.io">Site source</a></p>
+            <a class="home-text-link" href="#main">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+        </div>
+    </footer>
+
+</body>
+</html            </div>
+        </section>
+    </main>
+
 
     <footer class="site-footer">
         <div class="container footer-grid">

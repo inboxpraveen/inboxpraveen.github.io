@@ -74,84 +74,463 @@
         activeAnimation = element.animate(frames, { duration: 160, easing: 'ease-out' });
     }
 
-    /* Apply the saved palette before the first paint. Storage may be blocked. */
+    /* ---------------------------------------------------------------------
+       Pages, inks and theme. This part runs before the first paint, so a
+       project or article opens in its own colours.
+       --------------------------------------------------------------------- */
+
     var page = document.documentElement;
-    try {
-        if (localStorage.getItem('pk-theme') === 'dark') page.dataset.theme = 'dark';
-    } catch (err) { /* Use the paper palette. */ }
+    var ROOT = new URL('.', document.currentScript.src).href;
 
-    function initTheme() {
-        var button = $('.theme-toggle');
-        var sun = $('.sun');
-        if (!button) return;
+    // [key, name, page]. Projects in directory order, then articles from newest to oldest.
+    var PROJECTS = [
+        ['project-16', 'relock', 'projects/project-16.html'],
+        ['project-15', 'Easy-vLLM', 'projects/project-15.html'],
+        ['project-14', 'CleanFrame', 'projects/project-14.html'],
+        ['project-2', 'Docuvera360', 'projects/project-2.html'],
+        ['project-8', 'MoM AI', 'projects/project-8.html'],
+        ['project-4', 'Speech Annotation Tool', 'projects/project-4.html'],
+        ['project-7', 'AudioFP', 'projects/project-7.html'],
+        ['project-1', 'contextsearch', 'projects/project-1.html'],
+        ['project-3', 'Movie Recommendation System', 'projects/project-3.html'],
+        ['project-12', 'Skin Cancer Detection', 'projects/project-12.html'],
+        ['project-13', 'Py Internals', 'projects/project-13.html'],
+        ['project-10', 'FIFA Player Recommendation System', 'projects/project-10.html'],
+        ['project-11', 'Autoencoders & Decoders', 'projects/project-11.html'],
+        ['project-5', 'ML Algorithms from Scratch', 'projects/project-5.html'],
+        ['project-6', 'HabitFlow', 'projects/project-6.html'],
+        ['project-9', 'Portfolio Website', 'projects/project-9.html']
+    ];
+    var ARTICLES = [
+        ['blog-9', 'Why AI agents repeat corrected mistakes', 'blogs/blog-9.html'],
+        ['blog-8', 'Which model should we use?', 'blogs/blog-8.html'],
+        ['blog-6', 'Introducing Kavach PII 270M', 'blogs/blog-6.html'],
+        ['blog-5', 'Who spoke when, on your own data', 'blogs/blog-5.html'],
+        ['blog-4', 'Teaching a language model a language it never knew', 'blogs/blog-4.html'],
+        ['blog-3', 'Where the bandwidth line ends', 'blogs/blog-3.html'],
+        ['blog-2', 'Before you tune anything', 'blogs/blog-2.html'],
+        ['blog-1', 'Getting the most tokens per second out of one laptop', 'blogs/blog-1.html']
+    ];
 
-        function label() {
-            var dark = page.dataset.theme === 'dark';
-            var action = dark ? 'Switch to light mode' : 'Switch to dark mode';
-            button.setAttribute('aria-label', action);
-            button.title = action;
-            if (sun) {
-                sun.setAttribute('aria-label', action);
-                sun.title = action;
-            }
-            $('use', button).setAttribute('href', dark ? '#i-sun' : '#i-moon');
-        }
+    var plateKey = (location.pathname.match(/\/(?:projects|blogs)\/((?:project|blog)-\d+)(?:\.html)?$/) || [])[1];
+    if (plateKey) {
+        page.dataset.plate = plateKey;
+        if (plateKey.indexOf('blog') === 0) page.classList.add('is-article');
+    }
+    if (window.WebGL2RenderingContext) page.classList.add('gl');
 
-        function swap() {
-            page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark';
-            try { localStorage.setItem('pk-theme', page.dataset.theme); }
-            catch (err) { /* The change still applies to this page. */ }
-            label();
-        }
+    var saved = null;
+    try { saved = localStorage.getItem('pk-theme'); } catch (err) { /* Storage may be blocked. */ }
+    page.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-        function switchTheme(event) {
-            if (!document.startViewTransition || motionQuery.matches) return swap();
-            var rect = event.currentTarget.getBoundingClientRect();
-            page.style.setProperty('--origin-x', rect.left + rect.width / 2 + 'px');
-            page.style.setProperty('--origin-y', rect.top + rect.height / 2 + 'px');
-            document.startViewTransition(swap);
-        }
-        button.hidden = false;
-        label();
-        button.addEventListener('click', switchTheme);
-        if (sun) {
-            sun.disabled = false;
-            sun.addEventListener('click', switchTheme);
-        }
+    var themeButton;
+    function labelTheme() {
+        if (!themeButton) return;
+        var dark = page.dataset.theme === 'dark';
+        var action = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeButton.setAttribute('aria-label', action);
+        themeButton.title = action;
+        $('use', themeButton).setAttribute('href', dark ? '#i-sun' : '#i-moon');
     }
 
+    // The new palette spreads from the point given, usually the sun.
+    function setTheme(theme, x, y) {
+        if (page.dataset.theme === theme) return;
+        function swap() {
+            page.dataset.theme = theme;
+            try { localStorage.setItem('pk-theme', theme); } catch (err) { /* Applies to this page only. */ }
+            labelTheme();
+            document.dispatchEvent(new CustomEvent('themechange'));
+            // Redraw now so the transition captures the finished picture.
+            if (window.Engrave) Engrave.stages.forEach(function (s) { if (s.visible) s.draw(0); else s.dirty = true; });
+        }
+        if (!document.startViewTransition || motionQuery.matches || document.hidden) return swap();
+        page.style.setProperty('--origin-x', x + 'px');
+        page.style.setProperty('--origin-y', y + 'px');
+        page.classList.add('theme-change');
+        document.startViewTransition(swap).finished.finally(function () { page.classList.remove('theme-change'); });
+    }
+
+    function initTheme() {
+        themeButton = $('.theme-toggle');
+        if (!themeButton) return;
+        themeButton.hidden = false;
+        labelTheme();
+        themeButton.addEventListener('click', function () {
+            var next = page.dataset.theme === 'dark' ? 'light' : 'dark';
+            var event = new CustomEvent('themerequest', { detail: next, cancelable: true });
+            // On the home page the sun sets first.
+            if (!document.dispatchEvent(event)) return;
+            var r = themeButton.getBoundingClientRect();
+            setTheme(next, r.left + r.width / 2, r.top + r.height / 2);
+        });
+    }
+
+    /* ---------------------------------------------------------------------
+       Stages: places where a live engraving is drawn.
+       <div class="stage" data-stage="project-16" data-mode="live|card"></div>
+       The drawing code loads only when a stage is about to scroll into view.
+       --------------------------------------------------------------------- */
+
+    var scripts = {};
+    function load(path) {
+        return scripts[path] || (scripts[path] = new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.src = ROOT + path;
+            s.onload = resolve;
+            s.onerror = function () { delete scripts[path]; reject(new Error('Could not load ' + path)); };
+            document.head.appendChild(s);
+        }));
+    }
+
+    var swatch;
+    function toRgb(css) {
+        if (!swatch) {
+            swatch = document.createElement('canvas');
+            swatch.width = swatch.height = 1;
+            swatch = swatch.getContext('2d', { willReadFrequently: true });
+        }
+        swatch.fillStyle = css;
+        swatch.fillRect(0, 0, 1, 1);
+        return Array.prototype.slice.call(swatch.getImageData(0, 0, 1, 1).data, 0, 3).map(function (v) { return v / 255; });
+    }
+    // Read a stage's colours from the CSS around it.
+    function paletteOf(el) {
+        var cache, key;
+        return function () {
+            var theme = page.dataset.theme;
+            if (cache && key === theme) return cache;
+            key = theme;
+            var probe = document.createElement('i');
+            probe.style.display = 'none';
+            el.appendChild(probe);
+            function read(name) { probe.style.color = 'var(' + name + ')'; return toRgb(getComputedStyle(probe).color); }
+            cache = { paper: read('--paper'), ink: read('--ink'), spot: read('--spot'), tint: read('--wash-2'), dark: theme === 'dark' };
+            cache.deep = cache.dark ? cache.paper : cache.ink;
+            probe.remove();
+            return cache;
+        };
+    }
+
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+    }
+
+    var pauseButtons = [];
+    function pauseButton() {
+        var b = el('button', 'motion-control');
+        b.type = 'button';
+        b.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"></use></svg>';
+        b.addEventListener('click', function () { Engrave.paused = !Engrave.paused; pauseButtons.forEach(labelPause); });
+        pauseButtons.push(b);
+        labelPause(b);
+        return b;
+    }
+    function labelPause(b) {
+        var stopped = window.Engrave && Engrave.paused;
+        b.hidden = motionQuery.matches;
+        b.title = stopped ? 'Play drawings' : 'Pause drawings';
+        b.setAttribute('aria-label', b.title);
+        $('use', b).setAttribute('href', stopped ? '#i-play' : '#i-pause');
+    }
+    motionQuery.addEventListener('change', function () { pauseButtons.forEach(labelPause); });
+
+    // Buttons, choices and sliders a drawing asks for, as ordinary HTML controls.
+    function buildPanel(panel, plate, stage) {
+        var note = el('p', 'stage-note');
+        note.setAttribute('role', 'status');
+        var controls = el('div', 'stage-controls');
+        (plate.controls || []).forEach(function (c) {
+            if (c.type === 'range') {
+                var label = el('label'), out = el('span'), input = el('input');
+                input.type = 'range'; input.min = c.min; input.max = c.max; input.step = c.step || 1; input.value = c.value;
+                var show = function () {
+                    var text = c.format ? c.format(+input.value, stage) : input.value;
+                    out.textContent = c.label + ': ' + text;
+                    input.setAttribute('aria-valuetext', text);
+                };
+                input.addEventListener('input', function () { c.set(+input.value, stage); show(); stage.poke(); });
+                label.appendChild(out); label.appendChild(input); controls.appendChild(label); show();
+            } else if (c.type === 'choice') {
+                var group = el('div', 'choice');
+                group.setAttribute('role', 'group'); group.setAttribute('aria-label', c.label);
+                c.options.forEach(function (name, i) {
+                    var b = el('button', '', name);
+                    b.type = 'button'; b.setAttribute('aria-pressed', String(i === (c.value || 0)));
+                    b.addEventListener('click', function () {
+                        $$('button', group).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+                        c.set(i, stage); stage.poke();
+                    });
+                    group.appendChild(b);
+                });
+                controls.appendChild(group);
+            } else {
+                var button = el('button', '', c.label);
+                button.type = 'button';
+                button.addEventListener('click', function () { c.run(stage, button); stage.poke(); });
+                controls.appendChild(button);
+            }
+        });
+        controls.appendChild(pauseButton());
+        panel.appendChild(note);
+        panel.appendChild(controls);
+        stage.opts.onnote = function (text) { note.textContent = text; };
+        stage.poke();
+    }
+
+    function mount(host) {
+        if (host.mounted) return host.mounted;
+        var key = host.dataset.stage, live = host.dataset.mode !== 'card';
+        return (host.mounted = load('assests/engrave.js').then(function () {
+            return load('assests/plates/' + key + '.js');
+        }).then(function () {
+            var plate = Engrave.plates[key];
+            var canvas = $('canvas', host) || host.appendChild(document.createElement('canvas'));
+            if (live && plate.title) { canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', plate.title); }
+            else canvas.setAttribute('aria-hidden', 'true');
+            var card = live ? null : host.closest('a, article');
+            var stage = Engrave.stage(canvas, plate, {
+                palette: paletteOf(host),
+                animate: live ? 'always' : 'hover',
+                passive: !live,
+                zone: card || canvas,
+                orbit: live ? 1 : 0,
+                spacing: key === 'city' ? 4.8 : live ? 4.4 : 3.7
+            });
+            if (!stage) throw new Error('WebGL 2 is not available');
+            if (card) {
+                card.addEventListener('focusin', function () { stage.focus = true; stage.poke(); });
+                card.addEventListener('focusout', function () { stage.focus = false; });
+                if (centred) centred.observe(host);
+            }
+            var panel = host.parentElement && $('.stage-panel', host.parentElement);
+            if (live && panel) buildPanel(panel, plate, stage);
+            return stage;
+        }).catch(function (err) {
+            console.warn(err.message);
+            // Show the static pictures instead.
+            if (!window.Engrave || !Engrave.supported()) page.classList.remove('gl');
+        }));
+    }
+
+    // Without a mouse, a card moves while it is near the middle of the screen.
+    var centred = window.matchMedia('(hover: none)').matches && window.IntersectionObserver ? new IntersectionObserver(function (list) {
+        list.forEach(function (e) {
+            var c = $('canvas', e.target);
+            if (c && c.engraveStage) { c.engraveStage.focus = e.isIntersecting; c.engraveStage.poke(); }
+        });
+    }, { rootMargin: '-34% 0px -34% 0px' }) : null;
+
+    function initStages(root) {
+        if (!page.classList.contains('gl')) return;
+        var hosts = $$('[data-stage]', root);
+        if (!window.IntersectionObserver) return hosts.forEach(mount);
+        var near = new IntersectionObserver(function (list) {
+            list.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); mount(e.target); } });
+        }, { rootMargin: '420px 300px' });
+        hosts.forEach(function (h) { near.observe(h); });
+    }
+
+    // Project and article pages open with their own drawing and end on the next one.
+    function initPlatePage() {
+        if (!plateKey) return;
+        var box = $('.page-header .container'), title = $('.page-title');
+        if (!box || !title) return;
+
+        if (page.classList.contains('is-article')) {
+            var parts = title.textContent.trim().match(/^(.{10,90}?)([:?])\s+(.+)$/);
+            if (parts) {
+                title.textContent = parts[1] + (parts[2] === '?' ? '?' : '');
+                if (parts[2] === ':') title.appendChild(el('span', 'sr-only', ':'));
+                title.appendChild(document.createTextNode(' '));
+                title.appendChild(el('span', 'subtitle', parts[3].charAt(0).toUpperCase() + parts[3].slice(1)));
+            }
+        }
+        var wrap = el('div', 'page-stage'), stage = el('div', 'stage');
+        stage.dataset.stage = plateKey;
+        wrap.appendChild(stage);
+        wrap.appendChild(el('div', 'stage-panel'));
+        box.appendChild(wrap);
+
+        var list = page.classList.contains('is-article') ? ARTICLES : PROJECTS;
+        var i = list.findIndex(function (w) { return w[0] === plateKey; });
+        if (i < 0) return;
+        var next = list[(i + 1) % list.length], a = el('a', 'next-plate'), text = el('div'), art = el('div', 'stage');
+        a.href = ROOT + next[2];
+        a.dataset.ink = next[0];
+        text.appendChild(el('span', '', list === ARTICLES ? 'Next article' : 'Next project'));
+        text.appendChild(document.createTextNode(' '));
+        text.appendChild(el('strong', '', next[1]));
+        art.dataset.stage = next[0];
+        art.dataset.mode = 'card';
+        a.appendChild(text);
+        a.appendChild(art);
+        $('main').appendChild(a);
+    }
+
+    // A stamp grows into the page it opens.
+    function initTransitions() {
+        function tag(url) {
+            if (!url) return;
+            var path = new URL(url).pathname.replace(/\.html$/, '');
+            var link = $$('.project-title a, .work-panel h3 a, .shelf a, .next-plate, .note-row a').find(function (a) {
+                return a.pathname.replace(/\.html$/, '') === path;
+            });
+            if (!link) return;
+            var card = link.closest('.project-card'), box = card ? $('.card-media', card) : link.closest('.work-panel, .next-plate, .note-row') || link;
+            box.style.viewTransitionName = 'plate';
+            return box;
+        }
+        window.addEventListener('pageswap', function (e) { if (e.viewTransition && e.activation) tag(e.activation.entry.url); });
+        window.addEventListener('pagereveal', function (e) {
+            if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+            var box = tag(navigation.activation.from.url);
+            if (box) e.viewTransition.finished.then(function () { box.style.viewTransitionName = ''; });
+        });
+    }
+
+    /* ---------------------------------------------------------------------
+       Home: the sun over Bengaluru. Its place on the arc is the time of day,
+       and carrying it below the horizon turns the page to night.
+       --------------------------------------------------------------------- */
+
     function initCity() {
-        var city = $('.city');
-        if (!city) return;
+        var sky = $('.sky');
+        if (!sky) return;
+        page.classList.add('has-hero');
+        var onScroll = function () { page.classList.toggle('is-scrolled', window.scrollY > sky.offsetHeight * .72); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
 
         var clock = $('[data-local-time]');
-        var formatter = new Intl.DateTimeFormat('en-US', {
-            timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit'
-        });
-        function tick() {
+        var format = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+        function istHours() {
+            var d = new Date(Date.now() + 5.5 * 3600e3);
+            return d.getUTCHours() + d.getUTCMinutes() / 60;
+        }
+        (function tick() {
             var now = new Date();
             clock.dateTime = now.toISOString();
-            clock.textContent = formatter.format(now) + ' IST';
+            clock.textContent = format.format(now) + ' IST';
             clock.hidden = false;
             setTimeout(tick, 60000 - now.getSeconds() * 1000);
-        }
-        tick();
+        })();
 
-        var control = $('.motion-control', city);
-        function updateMotion() {
-            control.hidden = motionQuery.matches;
-            var paused = city.classList.contains('paused');
-            var action = paused ? 'Play animation' : 'Pause animation';
-            control.setAttribute('aria-label', action);
-            control.title = action;
-            $('use', control).setAttribute('href', paused ? '#i-play' : '#i-pause');
+        var host = $('[data-stage="city"]', sky), grip = $('.sun-grip', sky), label = $('.sky-note p', sky), stage;
+        if (!host || !page.classList.contains('gl')) return;
+        // k runs from sunrise (0) to sunset (1). At night the moon takes the same path.
+        var DAWN = 6, DUSK = 18.5, NIGHT = 11.5;
+        var dark = function () { return page.dataset.theme === 'dark'; };
+        function hourOf(k) { return dark() ? (DUSK + k * NIGHT) % 24 : DAWN + k * (DUSK - DAWN); }
+        function nowK() {
+            var h = istHours(), k = dark() ? ((h - DUSK + 24) % 24) / NIGHT : (h - DAWN) / (DUSK - DAWN);
+            // When it is the other half of the day in Bengaluru, start late in the afternoon.
+            return k > .03 && k < .97 ? k : .74;
         }
-        control.addEventListener('click', function () {
-            city.classList.toggle('paused');
-            updateMotion();
+        function clockText(k) {
+            var h = hourOf(k), m = Math.round(h * 60 / 5) * 5, hh = Math.floor(m / 60) % 24, mm = m % 60;
+            return (hh % 12 || 12) + ':' + String(mm).padStart(2, '0') + (hh < 12 ? ' AM' : ' PM');
+        }
+        var SKIES = [[0, '#f6c3a4', '#fbe3cf'], [.16, '#f0dccb', '#eef0e8'], [.4, '#cfe3e6', '#eaf0ee'], [.66, '#dbe5df', '#f1eee2'], [.84, '#f8c795', '#fae3c4'], [1, '#ee8f72', '#f7c4a0']];
+        function skyAt(k, i) {
+            for (var n = 1; n < SKIES.length - 1 && k > SKIES[n][0]; n++);
+            var a = SKIES[n - 1], b = SKIES[n], t = Math.min(1, Math.max(0, (k - a[0]) / (b[0] - a[0])));
+            return 'color-mix(in oklab, ' + b[i] + ' ' + (t * 100).toFixed(1) + '%, ' + a[i] + ')';
+        }
+        var k = nowK();
+        function place(value) {
+            k = Math.min(1.12, Math.max(-.12, value));
+            var up = Math.sin(Math.PI * Math.min(1, Math.max(0, k))), under = k < 0 ? -k : k > 1 ? k - 1 : 0;
+            var phone = sky.clientWidth < 700;
+            sky.style.setProperty('--x', (.07 + k * .86).toFixed(4));
+            sky.style.setProperty('--y', ((phone ? .72 : .66) - up * (phone ? .27 : .43) + under * 2.2).toFixed(4));
+            if (dark()) { sky.style.setProperty('--sky', '#0c1526'); sky.style.setProperty('--sky-low', '#1a2b49'); }
+            else { sky.style.setProperty('--sky', skyAt(k, 1)); sky.style.setProperty('--sky-low', skyAt(k, 2)); }
+            var text = clockText(Math.min(1, Math.max(0, k)));
+            if (label) label.textContent = text;
+            grip.setAttribute('aria-valuenow', Math.round(Math.min(1, Math.max(0, k)) * 100));
+            grip.setAttribute('aria-valuetext', text + (dark() ? ', night' : ''));
+            if (!stage) return;
+            var a = Math.PI * Math.min(.97, Math.max(.03, k));
+            stage.sun = [-Math.cos(a) * 1.05, Math.sin(a) * .78 + .1, .5];
+            stage.lamp = dark() ? [.2, .46 + up * .2, .9, 1.1] : [.3 + up * .14, .6 + up * .16, .92, 1];
+            stage.glint = [(k - .5) * 19, 0, 1.5 + (1 - up) * 1.4, dark() ? 1 : .8];
+            stage.state.lamps = dark() ? 2 : 0;
+            stage.poke();
+        }
+        var move;
+        function glide(to, ms, done) {
+            cancelAnimationFrame(move);
+            if (motionQuery.matches || document.hidden) { place(to); if (done) done(); return; }
+            var from = k, start = performance.now();
+            (function step(now) {
+                var t = Math.min(1, (now - start) / ms), e = 1 - Math.pow(1 - t, 3);
+                place(from + (to - from) * e);
+                if (t < 1) move = requestAnimationFrame(step); else if (done) done();
+            })(start);
+        }
+        function centre() { var r = grip.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+        function crossOver(side) {
+            var c = centre(), next = dark() ? 'light' : 'dark';
+            setTheme(next, c[0], c[1]);
+            // The other light rises from the opposite horizon.
+            place(side > 0 ? -.1 : 1.1);
+            glide(side > 0 ? .3 : .72, 1500);
+        }
+
+        grip.hidden = false;
+        grip.tabIndex = 0;
+        var held = false;
+        grip.addEventListener('pointerdown', function (e) { held = true; cancelAnimationFrame(move); grip.setPointerCapture(e.pointerId); e.preventDefault(); grip.focus({ preventScroll: true }); });
+        grip.addEventListener('pointermove', function (e) {
+            if (!held) return;
+            var r = sky.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width - .07) / .86, y = (e.clientY - r.top) / r.height;
+            // Pulling it down through the building also counts as setting.
+            if (y > .8 && Math.abs(x - .5) < .5) { held = false; glide(x < .5 ? -.12 : 1.12, 380, function () { crossOver(x < .5 ? -1 : 1); }); return; }
+            place(x);
+            if (k <= -.05 || k >= 1.05) { held = false; crossOver(k > 1 ? 1 : -1); }
         });
-        motionQuery.addEventListener('change', updateMotion);
-        updateMotion();
+        ['pointerup', 'pointercancel'].forEach(function (type) { grip.addEventListener(type, function () { held = false; if (k > 1) glide(.97, 300); if (k < 0) glide(.03, 300); }); });
+        grip.addEventListener('keydown', function (e) {
+            var d = { ArrowRight: .04, ArrowUp: .04, ArrowLeft: -.04, ArrowDown: -.04 }[e.key];
+            if (e.key === 'Home') d = -k; if (e.key === 'End') d = 1 - k;
+            if (d === undefined) return;
+            e.preventDefault(); cancelAnimationFrame(move);
+            if (k + d > 1.02) crossOver(1); else if (k + d < -.02) crossOver(-1); else place(k + d);
+        });
+        document.addEventListener('themerequest', function (e) {
+            if (!stage || window.scrollY > sky.offsetHeight * .6) return;
+            e.preventDefault();
+            glide(1.12, motionQuery.matches ? 0 : 620, function () { crossOver(1); });
+        });
+        document.addEventListener('themechange', function () { place(k); });
+        window.addEventListener('resize', function () { place(k); });
+
+        sky.addEventListener('pointerdown', function (e) {
+            if (!stage || e.target.closest('button, .sun-grip')) return;
+            var r = sky.getBoundingClientRect(), p = stage.floor(e.clientX - r.left, e.clientY - r.top);
+            if (p && p[2] > 9.8 && p[2] < 34) { stage.ripple(p[0], p[2], 1); stage.poke(); }
+        });
+
+        place(k);
+        mount(host).then(function (s) {
+            if (!s) return;
+            stage = s;
+            var note = $('.sky-note', sky);
+            note.hidden = false;
+            note.appendChild(pauseButton());
+            var target = k;
+            place(motionQuery.matches ? target : Math.max(.02, target - .3));
+            if (!motionQuery.matches) glide(target, 2200);
+            window.addEventListener('scroll', function () {
+                if (motionQuery.matches || window.scrollY > sky.offsetHeight) return;
+                var p = window.scrollY / sky.offsetHeight;
+                stage.cam.scroll = p; stage.poke();
+            }, { passive: true });
+        });
     }
 
     function initEmail() {
@@ -172,25 +551,6 @@
             }
             clearTimeout(timeout);
             timeout = setTimeout(function () { status.textContent = ''; }, 2300);
-        });
-    }
-
-    /* Animate on arrival without hiding links while the visitor scrolls or tabs. */
-    function initEntrances() {
-        if (motionQuery.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                observer.unobserve(entry.target);
-                if (motionQuery.matches) return;
-                entry.target.animate([
-                    { opacity: .75, transform: 'translateY(16px)' },
-                    { opacity: 1, transform: 'none' }
-                ], { duration: 520, easing: 'cubic-bezier(.22,.7,.22,1)' });
-            });
-        });
-        $$('.work-grid, .note-row, .split, .timeline-item, .hero-content').forEach(function (el) {
-            observer.observe(el);
         });
     }
 
@@ -699,14 +1059,30 @@
        Boot
        --------------------------------------------------------------------- */
 
+    // Listing cards: the drawing replaces the screenshot when it can be drawn.
+    function initCards() {
+        if (!page.classList.contains('gl')) return;
+        $$('.project-card[data-ink]').forEach(function (card) {
+            var media = $('.card-media', card);
+            if (!media) return;
+            var stage = el('div', 'stage');
+            stage.dataset.stage = card.dataset.ink;
+            stage.dataset.mode = 'card';
+            media.appendChild(stage);
+        });
+    }
+
+    initTransitions();
+
     function boot() {
         initAnalytics();
         injectSprite();
         initNav();
         initTheme();
+        initPlatePage();
+        initCards();
         initCity();
         initEmail();
-        initEntrances();
         initContentControls();
         initYear();
         initFilter();
@@ -714,6 +1090,7 @@
         initBackToTop();
         initLightbox();
         initToc();
+        initStages();
         document.documentElement.classList.add('js-ready');
     }
 
