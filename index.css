@@ -687,6 +687,9 @@ body:has(#contact) .footer-social { display: none; }
 @media print {
     :root, :root[data-theme="dark"], [data-ink], [data-theme="dark"] [data-ink] { color-scheme: light; --paper: white; --ink: black; }
     .site-nav, .site-footer, .sky > :not(h1), .intro-socials, .hero-act, .back-button, .back-to-top, .progress-track, .toc, .copy-button, .filter-bar, .skip-link, .stage, .stage-panel, .page-stage, .next-plate, .lightbox-trigger, .copy-email { display: none !important; }
+    .sky { height: auto; background: none; }
+    .hero-name, [data-theme="dark"] .hero-name { position: static; display: block; font-size: 44pt; -webkit-text-stroke: 0; }
+    .page-header, .hero-intro { padding-inline: 0; }
     .page-container { display: block; }
     .content-section { max-width: none; padding: 0; font-size: 11pt; }
     .content-section pre { white-space: pre-wrap; }
