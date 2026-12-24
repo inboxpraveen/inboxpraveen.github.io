@@ -613,7 +613,8 @@
         ry(a) { return this.turn(8, 0, a); }
         rz(a) { return this.turn(0, 4, a); }
         color(c) { const p = this.pal; return rgb(c === undefined || c === 'paper' ? p.paper : c === 'ink' ? p.ink : c === 'spot' ? p.spot : c === 'tint' ? p.tint : c === 'deep' ? p.deep : c); }
-        // mat: {fill, tone, hatch, space, ghost}. tone > 0 darkens. ghost draws lines and shadow only.
+        // mat: {fill, tone, hatch, space, ghost, bare}. tone > 0 darkens. ghost draws lines and shadow only.
+        // bare is for surfaces that carry words or linework: at night they stay almost free of hatching.
         mesh(g, mat) {
             mat = mat || {};
             let b = this.batches.get(g);
@@ -622,7 +623,7 @@
             const o = b.n++ * FLOATS, a = b.a, c = this.color(mat.fill), plain = mat.fill === undefined || mat.fill === 'paper' || mat.fill === 'tint';
             a.set(this.m, o);
             a[o + 16] = c[0]; a[o + 17] = c[1]; a[o + 18] = c[2]; a[o + 19] = mat.ghost ? 0 : 1;
-            a[o + 20] = mat.tone || 0; a[o + 21] = mat.hatch || 0; a[o + 22] = mat.space || 1; a[o + 23] = plain ? 1 : 0;
+            a[o + 20] = mat.bare && this.pal.dark ? 1.1 : mat.tone || 0; a[o + 21] = mat.hatch || 0; a[o + 22] = mat.space || 1; a[o + 23] = plain ? 1 : 0;
             return this;
         }
         sized(g, x, y, z, mat, lift) { this.push(); if (lift) this.move(0, lift, 0); this.scale(x, y, z); this.mesh(g, mat); return this.pop(); }
@@ -888,6 +889,9 @@
         gl.activeTexture(gl.TEXTURE0); gl.useProgram(p); gl.bindVertexArray(quadVao); gl.depthMask(false); gl.cullFace(gl.BACK);
         gl.uniformMatrix4fv(u.u_vp, false, stage.vp); gl.uniform1i(u.u_tex, 0);
         list.forEach(({ str, m, o }) => {
+            // Lettering too small to read is left off, which keeps the stamps clean.
+            const e = o.size || .3, c = stage.project([m[12], m[13], m[14]]), v = c && stage.project([m[12] + m[4] * e, m[13] + m[5] * e, m[14] + m[6] * e]), h = c && stage.project([m[12] + m[0] * e, m[13] + m[1] * e, m[14] + m[2] * e]);
+            if (!c || !v || !h || Math.max(Math.hypot(v[0] - c[0], v[1] - c[1]), Math.hypot(h[0] - c[0], h[1] - c[1])) < 8) return;
             const w = word(str, o.weight || 600, o.mono), s = o.size || .3, wide = w.wide * s, high = w.high * s, pad = w.pad * s;
             const x = o.align === 'left' ? -pad : o.align === 'right' ? pad - wide : -wide / 2;
             if (o.both) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);

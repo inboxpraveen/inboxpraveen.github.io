@@ -11,7 +11,7 @@
         ["Howl's Moving Castle", 67, 'It shares animation and fantasy, but it is an adventure.', 32],
         ['Castle in the Sky', 65, 'It shares animation and fantasy, but it is an adventure.', -136]
     ];
-    const reach = (i) => (100 - FILMS[i][1]) * .114, level = (i) => 2.76 - i * .24, FACE = .84, GEAR = .98, slot = (i) => FILMS[i][3] * Math.PI / 180;
+    const reach = (i) => (100 - FILMS[i][1]) * .114, level = (i) => 2.46 - i * .22, FACE = .84, GEAR = .98, slot = (i) => FILMS[i][3] * Math.PI / 180;
     const PINION = [1.13, 1.13], MESH = Math.atan2(-PINION[1], PINION[0]);
 
     function show(s, i) {
@@ -22,7 +22,7 @@
 
     Engrave.plate('project-3', {
         title: 'A clockwork orrery. A large film reel for Spirited Away stands in the middle and six smaller reels circle it, the most similar films on the shortest arms',
-        view: { at: [0, 3.2, 0], dist: 17.8, yaw: 0, pitch: .29, fov: .5, aspect: 1.2, radius: 5.2, centre: [0, 2.8, 0], floor: 7, sun: [-.5, .8, .8] },
+        view: { at: [0, 3.36, 0], dist: 18.6, yaw: 0, pitch: .29, fov: .5, aspect: 1.2, radius: 5.2, centre: [0, 2.8, 0], floor: 7, sun: [-.5, .8, .8] },
         still: 0,
         setup(E) {
             const G = E.geo, M = E.M;
@@ -77,12 +77,12 @@
             g.cyl(.24, .12, { fill: 'ink' }); g.cyl(.07, .42, {}); g.move(0, .4, 0).ry(roll * .5); g.cyl(.13, .12, {});
             g.at(.24, .06, 0, () => g.box(.6, .07, .14, { mid: true })); g.at(.46, .08, 0, () => g.mesh(s.knob, { fill: 'ink' }));
             g.pop();
-            g.at(0, .86, 0, () => g.mesh(s.column, { hatch: 0 }));
+            g.at(0, .86, 0, () => { g.scale(1, 1.1, 1); g.mesh(s.column, { hatch: 0 }); });
 
             // The chosen film
-            g.push().move(0, 4.08, 0).ry(yaw);
+            g.push().move(0, 4.42, 0).ry(yaw);
             g.box(2.36, .46, .12, { mid: true }); g.at(0, 0, .075, () => g.text('Spirited Away', { size: .33, weight: 750 }));
-            for (const k of [-1, 1]) g.at(k * .07, .2, -.26, () => g.box(.1, 1.2, .06, { hatch: Math.PI / 2 }));
+            for (const k of [-1, 1]) g.at(k * .07, 0, -.26, () => g.box(.1, 1.6, .06, { hatch: Math.PI / 2 }));
             g.at(0, .1, -.13, () => g.box(.3, .2, .3, { mid: true }));
             g.at(0, 1.42, 0, () => { reel(1.16, -s.turn * .5 + .2, true); if (!stage.opts.passive) g.hit('main', 1); });
             g.pop();
