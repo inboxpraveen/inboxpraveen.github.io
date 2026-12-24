@@ -1,11 +1,11 @@
 # Portfolio Website - Praveen Kumar
 
-A personal portfolio with an illustrated view of Bengaluru and light and dark themes. Static HTML, one stylesheet, one script. No framework, no bundler, no build step.
+A personal portfolio in which every project and article has its own small 3D machine, drawn as an engraving while you watch. Static HTML, one stylesheet, one site script and one WebGL 2 renderer. No framework, no 3D library, no bundler, no build step.
 
 **Live:** [inboxpraveen.github.io](https://inboxpraveen.github.io)
 
 <p align="center">
-  <a href="https://inboxpraveen.github.io"><img src="assests/readme/home.webp" alt="Praveen Kumar’s portfolio with a Bengaluru skyline and three featured projects" width="900"></a>
+  <a href="https://inboxpraveen.github.io"><img src="assests/readme/home.webp" alt="Praveen Kumar’s portfolio: an engraving of Vidhana Soudha across a lake, with the sun behind the name" width="900"></a>
 </p>
 
 ## Overview
@@ -14,32 +14,32 @@ Personal portfolio for Praveen Kumar, Principal AI Engineer & Solution Architect
 
 ## A look around
 
-| The blog section of the landing page | The project grid, filterable and searchable |
+| Selected work on the landing page | The project directory |
 |---|---|
-| ![The writing section of the landing page: recent engineering notes](assests/readme/home-writing.webp) | ![The projects page with the seven domain filters and search](assests/readme/projects.webp) |
+| ![A full-width panel for one project with its working drawing](assests/readme/home-work.webp) | ![The projects page: a grid of drawings with search and filters](assests/readme/projects.webp) |
 
-| A project page | A blog post |
+| A project page | An article at night |
 |---|---|
-| ![A project page: header, tags, the table of contents](assests/readme/project.webp) | ![A blog post: header, reading time, the auto-built table of contents](assests/readme/blog.webp) |
+| ![A project page: name, summary and a drawing with its controls](assests/readme/project.webp) | ![An article header in the dark theme, drawn in light lines](assests/readme/blog.webp) |
 
 | The About page | On a phone |
 |---|---|
-| ![The About page with the profile card beside the introduction](assests/readme/about.webp) | <img src="assests/readme/home-phone.webp" alt="The landing page at phone width" width="300"> |
+| ![My career drawn as a metro line with four stations](assests/readme/about.webp) | <img src="assests/readme/home-phone.webp" alt="The landing page at phone width" width="300"> |
 
 ## Features
 
-- **Homepage** with local time in Bengaluru, three selected projects, brief questions about my work, an interactive speaker scoring comparison, recent writing and contact details
-- **Day and night** both the sun in the illustration and the button in the header switch the theme. The site remembers the choice in local storage when available. The birds have a separate pause button.
-- **Filterable project grid** with seven categories, text search (press <kbd>/</kbd>) and a live result count. On smaller screens a dropdown replaces the category buttons and keeps the selection when the device rotates.
-- **Project categories** group the directory by domain. A project can appear in several categories. Each card lists the tools used on that project
-- **Project pages** cover motivation, architecture, screenshots, code walkthroughs and challenges. Each has an automatic table of contents and reading progress indicator. Click a screenshot on desktop or use **Expand** on touchscreens.
-- **Writing** - eight long-form technical articles that reuse the project page layout, with a searchable index, charts served as SVG, experiment scripts and source material linked from the articles
-- **Monochrome SVG icon set** injected from a single sprite, so nothing depends on how a given OS draws emoji
-- **WebP screenshots** keep the project pages small. Original PNGs are kept alongside the previews
-- **Accessible by default** - skip link, `main` landmark, `aria-current` navigation, visible focus rings, a keyboard-operable lightbox and content that can be read with scripting disabled
-- **Respects `prefers-reduced-motion`** throughout
-- **Findable** - every page has a canonical URL, Open Graph and Twitter cards, and JSON-LD: a consistent author identity across the pages, WebSite on the landing page, ProfilePage on About, CollectionPage on the two indexes, BlogPosting with breadcrumbs on posts, SoftwareSourceCode with breadcrumbs on projects. the metadata script generates the sitemap and Atom feed. The repository also includes robots.txt and a hand-written llms.txt guide
-- **No build dependencies**. The site serves fonts and illustrations locally and deploys straight to GitHub Pages
+- **A drawing for every piece of work.** Each one shows the main idea of its project or article and can be played with: a balance that catches a double-counted total, an hourglass whose neck holds 32 numbers, a rowing boat with one rower per thread. Figures on the drawings come from the page they belong to
+- **Homepage** with Vidhana Soudha across a lake. The sun starts where the clock in Bengaluru puts it. Drag it, and taking it below the horizon turns the site to night
+- **Day and night** by ink on paper or light lines on dark. The site remembers the choice in local storage when available
+- **A voice landscape** built from five synthesised vowels, or from your microphone. The sound is analysed in the tab and is not recorded or sent
+- **Project directory** with seven categories, text search (press <kbd>/</kbd>) and a live result count. On smaller screens a dropdown replaces the category buttons
+- **Project pages** cover motivation, architecture, screenshots, code walkthroughs and challenges, with a table of contents and a reading progress bar. Architecture diagrams are HTML text, so they reflow on a phone and can be searched and copied
+- **Writing**: eight long-form technical articles with a searchable index. Charts are SVG files that take on the page's inks and follow the theme
+- **About** draws my career as a metro line. The toolkit links each tool to the work that used it
+- **Accessible by default**: skip link, `main` landmark, `aria-current` navigation, visible focus rings, keyboard controls for the drawings and the screenshot viewer, and pages that can be read with scripting disabled
+- **Respects `prefers-reduced-motion`** and has a pause button beside every moving drawing
+- **Findable**: every page has a canonical URL, Open Graph and Twitter cards, and JSON-LD. The metadata script generates the sitemap and Atom feed. The repository also includes robots.txt and a hand-written llms.txt guide
+- **No build dependencies**. Fonts and drawings are served locally and the site deploys straight to GitHub Pages
 
 ## Project structure
 
@@ -50,7 +50,8 @@ inboxpraveen.github.io/
 ├── all-blogs.html          # Searchable blog index
 ├── about.html              # Background, how I work, toolkit, contact
 ├── under-dev.html          # Placeholder for write-ups still in progress
-├── index.css               # The whole design system (tokens + components)
+├── 404.html                # Served by GitHub Pages for unknown addresses
+├── index.css               # The whole design system (inks, type, components)
 ├── site.js                 # All shared behaviour, included on every page
 ├── sitemap.xml             # Generated: every page with its last commit date
 ├── feed.xml                # Generated: Atom feed of the posts
@@ -60,10 +61,12 @@ inboxpraveen.github.io/
 │   ├── check_responsive.py # Optional Playwright layout and touch checks
 │   └── site_meta.py        # Regenerates sitemap.xml and feed.xml from the pages
 ├── assests/
+│   ├── engrave.js          # The renderer: shapes, hatching, shadows, input
+│   ├── plates/             # One file per drawing, named after its page
 │   ├── favicon.ico
 │   ├── portfolio.png       # Social sharing preview
-│   ├── bengaluru.webp      # Skyline below the animated birds
-│   ├── fonts/              # Latin WOFF2 files and their OFL licenses
+│   ├── bengaluru.webp      # Hero picture for browsers without WebGL 2
+│   ├── fonts/              # Latin WOFF2 files and their OFL licences
 │   ├── Resume.pdf
 │   └── readme/             # The screenshots above
 ├── projects/
@@ -81,17 +84,21 @@ Note: `assests/` is misspelled and stays that way - the path is baked into publi
 
 ## Design system
 
-The stylesheet defines both palettes, spacing and type sizes. Newsreader and DM Sans are self-hosted under the SIL Open Font License. The Bengaluru illustration was generated with OpenAI image generation. The sun, moon, stars and birds are independent CSS and SVG elements. The project covers use line drawings in `recall.svg`, `signal.svg` and `sheets.svg`.
+**Type.** Anek Latin by Ek Type, a Mumbai foundry, sets headings and interface text. Newsreader sets the reading text. Both are self-hosted under the SIL Open Font License.
 
-The two scoring conventions on the homepage use the first three rows of the [speaker diarization results](blogs/blog-5.html). Both views use the same scale. Selecting a convention updates the bars, the numbers and the description. The comparison also works with JavaScript disabled.
+**Colour.** The site has one paper, one ink and one spot colour. Each project and article brings its own set, listed at the top of `index.css`. A block takes a set with `data-ink="project-16"`, and a detail page takes it with `data-plate` on `<html>`, which `site.js` fills in from the address. Every set has a day and a night version.
+
+**Drawings.** `assests/engrave.js` is a small WebGL 2 renderer written for this site. It turns light into line weight: a surface in shade gets thicker lines, a dark one gets a second set across the first, and nothing is ever filled with grey. At night the paper goes dark and the lines describe the light instead. One shared context draws every scene and copies the result to ordinary canvases, so a page can show 17 of them. A drawing runs only while it is on screen, and a slow machine gets fewer pixels, then half the frames, then a still picture. [How it works](projects/project-9.html) has a version you can take apart.
+
+The homepage picture for browsers without WebGL 2 was generated with OpenAI image generation. Everything else is drawn by code in this repository.
 
 ## site.js
 
-The shared script handles navigation, search and domain filters, code copying, reading progress, the article contents list and the screenshot viewer. The public GitHub Pages origin also loads GoatCounter for page views and outbound clicks. All pages can be read with scripting disabled.
+The shared script handles navigation, themes, search and filters, the drawings and their controls, chart colours, code copying, reading progress, the contents list and the screenshot viewer. The public GitHub Pages origin also loads GoatCounter for page views and outbound clicks. All pages can be read with scripting disabled.
 
 ## Checking responsive layouts
 
-The optional checks cover every page except the résumé redirect. They check page width, media bounds, homepage icon and button alignment, and touch interactions with filters and figures. The script starts a temporary local server and shuts it down when it finishes.
+The optional checks cover every page except the résumé redirect. They check page width, media bounds, homepage icon and button alignment, and touch interactions with filters and figures, with motion turned off. The script starts a temporary local server and shuts it down when it finishes.
 
 ```sh
 python -m pip install playwright
@@ -107,9 +114,32 @@ python tools/check_responsive.py
    - set `data-domain` to the project category or a comma-separated list of categories
    - fill `data-search` with the title, domain, stack and a one-line hook so search finds it
 4. If the domain is new, add a filter button to `.filter-chips`
-5. Run `python tools/site_meta.py` to refresh the sitemap and feed. Update `llms.txt` by hand if the project belongs in the guide
+5. Add its colours to the list at the top of `index.css`, and put `data-ink="project-N"` on the card
+6. Draw it in `assests/plates/project-N.js` (see below). Until that file exists, the page shows its colours without a drawing
+7. Run `python tools/site_meta.py` to refresh the sitemap and feed. Update `llms.txt` by hand if the project belongs in the guide
 
 No build step. Edit, commit, push.
+
+## Drawing a plate
+
+A plate is one file that registers a scene under the page's name:
+
+```js
+Engrave.plate('project-N', {
+    title: 'What the drawing shows, for screen readers',
+    view: { at: [0, 2, 0], dist: 16, yaw: .4, pitch: .3 },   // where the camera looks from
+    setup(E) { return { open: 0 }; },                        // state, and shapes built once
+    draw(g, t, s, stage, dt) {                               // called for every frame
+        g.ground(30);
+        g.at(0, 0, 0, () => g.box(4, 1, 2, { hatch: 0 }));
+        g.at(0, .5, 1.02, () => g.text('label', { size: .4 }));
+    },
+    note(stage) { return 'One or two plain sentences for the caption.'; },
+    controls: [{ label: 'Open it', run(stage) { stage.state.open = 1; } }]
+});
+```
+
+`g` is a pen with `box`, `cyl`, `ball`, `ring`, `mesh`, `line` and `text`. A fill can be `paper`, `ink` or `spot`. Mark a surface that carries words with `bare: true` so it stays clear at night. `project-15.js` is a short one to start from.
 
 ## Adding a blog post
 
@@ -117,13 +147,14 @@ No build step. Edit, commit, push.
 2. Put the header image and figures in `blogs/resources/blog-N/`. Charts are plain SVG so they stay crisp and small; give each one a real `alt`
 3. Add a card to the grid in `all-blogs.html` (the filter root uses `data-filter-noun="posts"`, everything else works exactly like the projects grid)
 4. If it should be featured on the landing page, update the dated links in the `#writing` section of `index.html`
-5. Run `python tools/site_meta.py` to update the sitemap and Atom feed. Add the post to `llms.txt` by hand
+5. Add its colours and draw its plate, as for a project
+6. Run `python tools/site_meta.py` to update the sitemap and Atom feed. Add the post to `llms.txt` by hand
 
 The first five articles draw on [ggml-inference-lab](https://github.com/inboxpraveen/ggml-inference-lab). Later articles cover Kavach PII, production model selection and [procedural memory in relock](blogs/blog-9.html).
 
 ## Local development
 
-Open `index.html` in any browser - it works straight off the filesystem, no server needed. Regenerating the sitemap and feed requires Python 3 and Git.
+Open `index.html` in any browser. It works straight off the filesystem, no server needed, though the charts keep their original colours there. Regenerating the sitemap and feed requires Python 3 and Git.
 
 ## House style
 

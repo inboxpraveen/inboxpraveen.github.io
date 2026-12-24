@@ -38,19 +38,20 @@ def check_layout(page, base):
             # Mobile browsers can widen the layout viewport to accommodate overflow.
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, context
             assert page.evaluate("""() => {
-                const elements = document.querySelectorAll('.site-nav, .site-footer, .content-figure img, .card-media, pre');
-                return [...elements].every(el => {
+                const elements = document.querySelectorAll('.site-nav, .site-footer, .content-figure :is(img, .figure-svg), .flow, .stage, .stage-panel, pre');
+                // A chart is redrawn in the page's colours and its <img> is then hidden.
+                return [...elements].filter(el => el.checkVisibility()).every(el => {
                     const r = el.getBoundingClientRect();
                     return r.height > 0 && r.left >= -1 && r.right <= innerWidth + 1;
                 });
             }"""), context
             if width == 360:
                 shifted = page.evaluate("""async () => {
-                    const figures = [...document.querySelectorAll('.content-figure img')];
+                    const figures = [...document.querySelectorAll('.content-figure img')].filter(img => img.checkVisibility());
                     const heights = figures.map(img => img.offsetHeight);
                     figures.forEach(img => img.loading = 'eager');
                     await Promise.all(figures.map(img => img.decode()));
-                    return figures.filter((img, i) => Math.abs(img.offsetHeight - heights[i]) > 2)
+                    return figures.filter((img, i) => img.checkVisibility() && Math.abs(img.offsetHeight - heights[i]) > 2)
                                   .map(img => img.currentSrc);
                 }""")
                 assert not shifted, (context, shifted)
@@ -94,7 +95,7 @@ if __name__ == "__main__":
         base = f"http://127.0.0.1:{server.server_port}/"
         browser = playwright.chromium.launch()
         try:
-            page = browser.new_page(is_mobile=True, has_touch=True)
+            page = browser.new_page(is_mobile=True, has_touch=True, reduced_motion="reduce")
             check_layout(page, base)
             check_touch(page, base)
         finally:
