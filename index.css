@@ -169,6 +169,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.0
 .sky canvas, .sky > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sky canvas { pointer-events: none; }
 .sky > img { object-fit: cover; object-position: 50% 62%; mix-blend-mode: multiply; }
+/* The picture's tree would hide the name, so its top fades out. */
+.sky > img { mask-image: linear-gradient(transparent 26%, #000 42%); }
 .gl .sky > img { display: none; }
 [data-theme="dark"] .sky > img { filter: invert(1); mix-blend-mode: screen; }
 .hero-name {
