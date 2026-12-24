@@ -934,6 +934,6 @@
         wake, drawn: 0,
         refresh() { stages.forEach((s) => { s.dirty = true; }); wake(); },
         get paused() { return paused; },
-        set paused(v) { paused = !!v; insist = !paused; Engrave.refresh(); }
+        set paused(v) { paused = !!v; insist = !paused; if (paused) stages.forEach((s) => { s.kicked = false; }); Engrave.refresh(); }
     };
 })();

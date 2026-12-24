@@ -38,7 +38,7 @@
                     const over = i >= gib;
                     g.at((j % nx - (nx - 1) / 2) * U + (over ? Math.sin(i * 2.4) * .06 : 0), b.y, (Math.floor(j / nx) - (nz - 1) / 2) * U + (over ? Math.cos(i * 3.1) * .06 : 0), () => { if (over) g.ry(Math.sin(i * 5) * .16); g.box(U * .93, U * .93, U * .93, i < nw ? { hatch: i % 2 ? 0 : 1.57 } : { fill: 'spot' }); });
                 });
-                g.at(X / 2 + .45, h, Z / 2, () => g.label(gib + ' GiB', { size: 15, align: 'left', weight: 700 }));
+                if (stage.w > 460) g.at(X / 2 + .45, h, Z / 2, () => g.label(gib + ' GiB', { size: 15, align: 'left', weight: 700 }));
             });
         },
         note(stage) {
