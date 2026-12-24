@@ -528,8 +528,8 @@ html:not(.gl) .career-line { display: none; }
 .proofs .stage-controls { justify-content: center; }
 .proofs figcaption { max-width: 38em; margin-inline: auto; }
 /* How something fits together: lanes of steps, as text that wraps. */
-.flow { display: grid; gap: 0; }
-.flow figcaption { margin-top: 1rem; }
+.flow { display: grid; gap: 0; margin: 1.6rem 0 2.4rem; }
+.flow figcaption { margin-top: .5rem; font: 400 1.05rem/1.4 var(--display); color: var(--ink-2); }
 .flow-lane { padding: .95rem 0 1.15rem; border-top: 3px solid var(--ink); }
 .flow-name { margin: 0 0 .8rem; font: 700 1.3rem/1.15 var(--display); letter-spacing: -.02em; }
 .flow-name code { margin-left: .5rem; font-weight: 400; letter-spacing: 0; }
