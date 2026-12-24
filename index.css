@@ -489,7 +489,7 @@ html:not(.gl) .career-line { display: none; }
     .gl[data-plate] .page-header .container > * { grid-column: 1; }
     .gl[data-plate] .page-header .page-stage { grid-column: 2; grid-row: 1 / -1; }
     .page-title { font-size: clamp(2.9rem, 43vw / (var(--len, 11) * .54), min(11.5vw, 11.5rem)); }
-    .page-header .page-meta { align-self: end; }
+    .gl[data-plate] .page-header .page-meta { grid-row: 4; align-self: end; }
     .page-stage .stage { min-height: 24rem; margin: 0 calc(var(--pad) * -.8) 0 0; }
 }
 .page-container { padding-bottom: var(--gap); }

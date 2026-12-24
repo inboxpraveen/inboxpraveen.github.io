@@ -98,7 +98,7 @@
             g.at(LOW[0], top(...LOW), LOW[1], () => {
                 g.at(.02, 0, -.42, () => {
                     g.cyl(.12, .06, { fill: 'ink' }); g.cyl(.035, 2.05, { fill: 'ink' }); g.at(0, 2.07, 0, () => g.ball(.075, { fill: 'ink' }));
-                    g.at(0, 1.78, 0, () => { g.ry(stage.cam.yaw + stage.input.yaw); g.at(.72, 0, 0, () => { g.box(1.42, .42, .035, { mid: true, hatch: Math.PI / 2 }); g.at(0, .01, .03, () => g.text('lowest error', { size: .26, weight: 700, both: true })); }); });
+                    g.at(0, 1.78, 0, () => { g.ry(stage.cam.yaw + stage.input.yaw); g.at(.72, 0, 0, () => { g.box(1.42, .42, .035, { mid: true, hatch: Math.PI / 2 }); g.at(0, .01, .03, () => g.text('lowest error', { size: .23, weight: 700, both: true })); }); });
                 });
             });
 
