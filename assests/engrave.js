@@ -777,6 +777,7 @@
             x.drawImage(glc, 0, glc.height - H, W, H, 0, 0, W, H);
             this.write(x, dpr, pal);
             if (this.opts.onnote && plate.note) { const n = plate.note(this); if (n !== this.said) { this.said = n; this.opts.onnote(n || ''); } }
+            if (this.opts.onframe) this.opts.onframe();
         }
         write(x, dpr, pal) {
             for (const t of this.pen.words) {

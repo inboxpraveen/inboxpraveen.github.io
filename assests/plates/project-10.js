@@ -88,7 +88,7 @@
         pick(i, stage) { const s = stage.state; s.touched = stage.t; pass(stage, i); },
         note(stage) { const s = stage.state; return s.touched >= 0 && s.note ? s.note : 'The five players closest to ' + PICKS[s.who].full + ' in playing style, nearest first. Click one to pass him the ball.'; },
         controls: [
-            { type: 'choice', label: 'Player', options: ['Rodri', 'Virgil van Dijk'], value: 0, set(i, stage) {
+            { type: 'choice', label: 'Player', options: ['Rodri', 'Virgil van Dijk'], value: 0, now: (stage) => stage.state.next || 0, set(i, stage) {
                 const s = stage.state; s.touched = stage.t; if (i === s.next) return;
                 s.next = i; s.swap = .0001; s.play = 0; s.note = '';
             } },

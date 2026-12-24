@@ -244,7 +244,7 @@
         var note = el('p', 'stage-note');
         note.setAttribute('role', 'status');
         note.setAttribute('aria-live', 'off');
-        var controls = el('div', 'stage-controls');
+        var controls = el('div', 'stage-controls'), follow = [];
         (plate.controls || []).forEach(function (c) {
             if (c.type === 'range') {
                 var label = el('label'), out = el('span'), input = el('input');
@@ -256,6 +256,10 @@
                 };
                 input.addEventListener('input', function () { c.set(+input.value, stage); show(); stage.kick(); });
                 label.appendChild(out); label.appendChild(input); controls.appendChild(label); show();
+                if (c.now) follow.push(function () {
+                    var now = String(c.now(stage));
+                    if (now !== input.value) { input.value = now; show(); }
+                });
             } else if (c.type === 'choice') {
                 var group = el('div', 'choice');
                 group.setAttribute('role', 'group'); group.setAttribute('aria-label', c.label);
@@ -269,6 +273,13 @@
                     group.appendChild(b);
                 });
                 controls.appendChild(group);
+                var shown = c.value || 0;
+                if (c.now) follow.push(function () {
+                    var now = c.now(stage);
+                    if (now === shown) return;
+                    shown = now;
+                    $$('button', group).forEach(function (o, i) { o.setAttribute('aria-pressed', String(i === now)); });
+                });
             } else {
                 var button = el('button', '', c.label);
                 button.type = 'button';
@@ -280,6 +291,8 @@
         panel.appendChild(note);
         panel.appendChild(controls);
         stage.opts.onnote = function (text) { note.textContent = text; };
+        // A drawing that moves on by itself says which setting it is showing.
+        if (follow.length) stage.opts.onframe = function () { follow.forEach(function (f) { f(); }); };
         // Read the caption aloud after the visitor acts, not each time the drawing moves on by itself.
         var quiet;
         stage.opts.onkick = function () {

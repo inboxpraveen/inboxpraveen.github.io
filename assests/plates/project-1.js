@@ -113,7 +113,7 @@
         },
         note(stage) { const s = stage.state; return s.touched >= 0 && s.note ? s.note : 'Some cards rise for their words, some for their meaning. The card with both tabs rises highest. Click one to see why.'; },
         controls: [
-            { type: 'choice', label: 'Search for', options: ['Late delivery', 'Password', 'Error code'], value: 0, set(i, stage) { const s = stage.state; s.touched = stage.t; if (i !== s.next || !s.run) search(stage, i); } }
+            { type: 'choice', label: 'Search for', options: ['Late delivery', 'Password', 'Error code'], value: 0, now: (stage) => stage.state.next || 0, set(i, stage) { const s = stage.state; s.touched = stage.t; if (i !== s.next || !s.run) search(stage, i); } }
         ]
     });
 })();

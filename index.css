@@ -242,6 +242,7 @@ html:not(.js-ready) .intro-socials { display: none; }
 .stage-controls .choice button + button { margin-left: -1.5px; }
 .stage-controls label { display: grid; gap: .1rem; font-size: 1rem; font-weight: 550; font-variant-numeric: tabular-nums; }
 .stage-controls input[type="range"] { width: 13rem; max-width: 60vw; }
+@media (max-width: 480px) { .stage-controls .choice { flex: 1 1 auto; flex-wrap: nowrap; } .stage-controls .choice button { flex: 1 1 auto; padding-inline: .55rem; } }
 input[type="range"] { -webkit-appearance: none; appearance: none; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 9px) 0 50% / 100% 9px no-repeat; cursor: pointer; }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; background: var(--spot); border: 1.5px solid var(--ink); }
 input[type="range"]::-moz-range-thumb { width: 12px; height: 26px; background: var(--spot); border: 1.5px solid var(--ink); border-radius: 0; }
@@ -654,9 +655,12 @@ html:not(.js-ready) :is(.filter-bar, .copy-button, [data-toc]) { display: none; 
 .footer-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
 .footer-note a { text-decoration: underline; text-underline-offset: .22em; }
 .footer-social { display: flex; }
+/* Pages that end with the contact links do not need them twice. */
+body:has(#contact) .footer-social { display: none; }
+@media (min-width: 1101px) { .footer-social { margin-right: 3.25rem; } }
 .unpublished-page { display: grid; align-items: center; min-height: 78svh; padding-block: var(--gap); }
 .unpublished-page h1 { font-size: clamp(3rem, 9vw, 9rem); line-height: .88; }
-.unpublished-page p { max-width: 34em; margin: 1.4rem 0; font: 400 1.3rem/1.45 var(--text); }
+.unpublished-page p:not(.stage-note) { max-width: 34em; margin: 1.4rem 0; font: 400 1.3rem/1.45 var(--text); }
 .unpublished-page .cta-button { margin-top: 1.6rem; }
 @media (min-width: 900px) { .gl .unpublished-page .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; } .unpublished-page .work-stage { min-height: 34rem; } }
 
@@ -670,7 +674,7 @@ html:not(.js-ready) :is(.filter-bar, .copy-button, [data-toc]) { display: none; 
     html:has(.home-main), html:has(.about-hero) { scroll-behavior: smooth; }
     @supports (animation-timeline: view()) {
         /* Headings open along Anek's width axis as they come into view. */
-        .home-section h2, .section-heading:not(.contact-band *) { animation: open both linear; animation-timeline: view(); animation-range: entry 0% entry 260%; }
+        .home-section h2, .section-heading:not(.contact-band *, #contact *) { animation: open both linear; animation-timeline: view(); animation-range: entry 0% entry 260%; }
         @keyframes open { from { font-stretch: 75%; } to { font-stretch: 100%; } }
     }
 }
