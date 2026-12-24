@@ -28,7 +28,7 @@
 
     Engrave.plate('project-8', {
         title: 'A machine that takes in speech as a strip of sound and prints the decisions and tasks on paper. Small talk goes in and nothing comes out',
-        view: { at: [-1, 1.7, 0], dist: 17.4, yaw: .3, pitch: .3, fov: .5, aspect: 1.2, radius: 6.4, floor: 8, sun: [-.55, .8, .7], centre: [0, 1.4, 0] },
+        view: { at: [-1.3, 1.7, 0], dist: 15.4, yaw: .3, pitch: .3, fov: .5, aspect: 1.2, radius: 6.4, floor: 8, sun: [-.55, .8, .7], centre: [0, 1.4, 0] },
         still: 0,
         setup() {
             const s = { clips: [], decision: [{ text: 'Move the demo to Tuesday', born: -9 }], task: [{ text: 'Speaker 0 sends the invite', born: -9 }], feed: 4, filed: [], used: {}, clock: 0, step: 0, wait: 0, touched: -99, hum: 0, said: '' };
@@ -65,7 +65,7 @@
                 // The sheet
                 const up = Math.max(.5, s.feed * ROW + .42), W = 2.55;
                 g.at(0, 1.86, -.1, () => {
-                    g.rx(-.13); g.box(W, up, .035, {});
+                    g.rx(-.13); g.box(W, up, .035, { bare: true });
                     sheet.forEach((r, i) => {
                         r.slot = r.slot === undefined || r.head && s.fresh !== s.filed.length ? i : mix(r.slot, i, dt ? 1 - Math.exp(-dt * 9) : 0);
                         const y = (s.feed - r.slot) * ROW - .06; if (y < .1) return;
@@ -78,7 +78,7 @@
             s.filed.forEach((p, i) => {
                 const k = ease((s.clock - p.at) / 1.1), rest = i * .045;
                 g.push().move(mix(.55, 3.7, k), mix(3.4, .03 + rest, k) + Math.sin(k * Math.PI) * .7, mix(-.1, 1.05, k)).ry(mix(0, .22 + Math.sin(i * 4) * .1, k)).rx(mix(-.13, -Math.PI / 2, k));
-                g.box(2, 2.6, .03, { mid: true });
+                g.box(2, 2.6, .03, { mid: true, bare: true });
                 p.rows.forEach((r, j) => g.at(-.86, 1.1 - j * .245, .022, () => g.text(r.text, { size: r.head ? .18 : .142, align: 'left', weight: r.head ? 800 : 550 }))); g.pop();
             });
         },

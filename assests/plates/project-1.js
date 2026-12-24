@@ -57,7 +57,7 @@
             // Drawer fronts, each with a brass label holder and a pull
             const front = (label) => {
                 g.box(COL - .14, ROW - .14, .12, { hatch: 0, tone: -.05 });
-                g.at(0, .66, .13, () => { g.box(1.52, .46, .05, { mid: true, fill: 'ink' }); g.at(0, 0, .03, () => g.box(1.4, .34, .02, { mid: true, tone: -.2 })); g.at(0, -.005, .052, () => g.text(label, { size: label.length > 6 ? .2 : .24, weight: 700 })); });
+                g.at(0, .66, .13, () => { g.box(1.52, .46, .05, { mid: true, fill: 'ink' }); g.at(0, 0, .03, () => g.box(1.4, .34, .02, { mid: true, tone: -.2, bare: true })); g.at(0, -.005, .052, () => g.text(label, { size: label.length > 6 ? .2 : .24, weight: 700 })); });
                 g.at(0, .2, .05, () => { g.rx(Math.PI / 2); g.mesh(s.pull, { fill: 'ink', tone: -.2 }); });
             };
             const at = (i) => [((i % 2) - .5) * COL, FOOT + .18 + (2 - Math.floor(i / 2)) * ROW];
@@ -80,11 +80,11 @@
                 if (s.lift[id]) s.lift[id] = Math.max(0, s.lift[id] - dt / .7);
                 const y = .1 - .13 + (r ? r[2] * up : Math.sin(i * 7.3) * .018) + (over ? .05 : 0) + Math.sin((s.lift[id] || 0) * Math.PI) * .12;
                 g.push().move(Math.sin(i * 5.1) * .012, y, z).rx(-.1 + wave * .32);
-                const mat = best ? { fill: 'spot' } : { tone: -.16 }, col = best ? 'deep' : 'ink';
+                const mat = best ? { fill: 'spot' } : { tone: -.16, bare: true }, col = best ? 'deep' : 'ink';
                 // A raised card is long enough to stay in the drawer.
                 const tail = r ? Math.min(.8, r[2] * up) : 0;
                 g.at(0, -tail, 0, () => g.box(CARD, TALL - .32 + tail, .03, mat));
-                const tab = (side, word) => g.at(side * (CARD / 4 - .01), TALL - .325, 0, () => { g.box(CARD / 2 - .06, .22, .03, best ? mat : { tone: -.16 }); g.at(0, .1, .028, () => g.text(word, { size: .19, weight: 750, color: col, back: best ? 'spot' : 'paper' })); });
+                const tab = (side, word) => g.at(side * (CARD / 4 - .01), TALL - .325, 0, () => { g.box(CARD / 2 - .06, .22, .03, mat); g.at(0, .1, .028, () => g.text(word, { size: .19, weight: 750, color: col, back: best ? 'spot' : 'paper' })); });
                 if (kind === 'words' || best) tab(-1, 'words');
                 if (kind === 'sense' || best) tab(1, 'meaning');
                 if (r && up > .05) {
@@ -103,7 +103,7 @@
             // The question stands on top of the cabinet
             g.push().move(-1.32, FOOT + H + .22, -.8).ry(-.12);
             g.box(2.6, .12, .5, { hatch: 0 });
-            g.at(0, .1, 0, () => { g.rx(-.12); g.box(2.86, .92, .05, { tone: -.12 }); g.at(-1.26, .68, .04, () => g.text('Search', { size: .2, align: 'left', weight: 550 })); g.at(-1.26, .34, .04, () => g.text(q.ask, { size: .26, align: 'left', weight: 800 })); });
+            g.at(0, .1, 0, () => { g.rx(-.12); g.box(2.86, .92, .05, { tone: -.12, bare: true }); g.at(-1.26, .68, .04, () => g.text('Search', { size: .2, align: 'left', weight: 550 })); g.at(-1.26, .34, .04, () => g.text(q.ask, { size: .26, align: 'left', weight: 800 })); });
             g.pop();
         },
         pick(id, stage) {

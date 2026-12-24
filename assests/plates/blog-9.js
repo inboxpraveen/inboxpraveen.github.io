@@ -28,7 +28,7 @@
                 const mine = on && r === nr - 1, over = stage.input.over === i;
                 g.at(b.x, 0, b.z, () => { g.box(px * .66, b.h, px * .66 > .8 ? .8 : px * .66, { fill: mine ? 'spot' : 'paper', hatch: Math.PI / 2, tone: over ? .3 : mine ? 0 : .06 * r }); g.at(0, b.h * .6, 0, () => g.hit(i, .42)); if (over) { s.over = i; g.at(0, b.h + .34, 0, () => g.label(v.rows[r][c] + '%', { size: 20, weight: 800 })); } });
             }
-            v.names.forEach((n, r) => g.at(-w / 2 - .15, 0, ((nr - 1) / 2 - r) * pz, () => g.label(n, { size: 14, align: 'right', weight: r === nr - 1 ? 800 : 600 })));
+            v.names.forEach((n, r) => g.at(-w / 2 - .15, 0, ((nr - 1) / 2 - r) * pz, () => g.label(n, { size: stage.w < 460 ? 10.5 : 14, align: 'right', weight: r === nr - 1 ? 800 : 600 })));
         },
         pick(i, stage) { stage.state.over = i; stage.state.told = true; },
         note(stage) {

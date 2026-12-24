@@ -112,7 +112,7 @@
 
             // The clips. The oldest is on the right and leaves first.
             const paper = (k) => {
-                g.box(WIDE, HIGH, .035, { mid: true, tone: -.16 });
+                g.box(WIDE, HIGH, .035, { mid: true, tone: -.16, bare: true });
                 k.bars.forEach((h, j) => g.at(-WIDE / 2 + .2 + j * (WIDE - .4) / 12, 0, .03, () => g.box(.076, h * HIGH * .92, .05, { mid: true, fill: 'ink' })));
             };
             s.clips.forEach((k, i) => {
@@ -130,7 +130,7 @@
                 // The tag turns over on its string
                 const q = k.turn ? ease(k.turn) : 1, now = q < .5 ? !k.fixed : k.fixed, talk = TALK[k.n], words = talk[now ? 1 : 0], hover = over === k.id && !k.turn;
                 g.push().move(0, ty, 0).ry((1 - q) * Math.PI - (q < .5 ? Math.PI : 0)).scale(1, ease(k.born) + .001, 1);
-                g.at(0, -1, 0, () => g.box(WIDE, 1, .045, now ? { fill: 'spot' } : { tone: hover ? 0 : -.18 }));
+                g.at(0, -1, 0, () => g.box(WIDE, 1, .045, now ? { fill: 'spot' } : { tone: hover ? 0 : -.18, bare: !hover }));
                 const col = now ? 'deep' : 'ink', back = now ? 'spot' : 'paper';
                 if (k.born > .6) words.forEach((w, j) => {
                     g.at(-WIDE / 2 + .13, -.31 - j * .39, .036, () => g.text(w, { size: .3, align: 'left', weight: 700, color: col, back }));

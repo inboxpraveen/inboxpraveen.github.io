@@ -55,7 +55,7 @@
             // The channel that brings the stream
             g.push().move(-1.72, 6.18, 0).rz(-.045);
             g.box(3.7, .08, 1.02, { hatch: 0 });
-            for (const z of [-.5, .5]) g.at(0, 0, z, () => g.box(3.7, .52, .08, { hatch: 0 }));
+            for (const z of [-.5, .5]) g.at(0, 0, z, () => g.box(3.7, .52, .08, { hatch: 0, bare: true }));
             g.at(0, .08, 0, () => g.box(3.72, .22, .88, { fill: 'ink', hatch: 0 }));
             for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) { const x = ((j / 4 + i * .13 + c * .35 * (1 - s.gate)) % 1) * 3.2 - 1.75; g.line([[x, .31, -.34 + i * .17], [x + .42, .31, -.34 + i * .17]], { width: 1.4, color: 'paper' }); }
             g.at(-.08, .25, .552, () => g.text('bandwidth used, ' + m[3] + ' GB/s', { size: .25, weight: 700 }));
@@ -118,7 +118,7 @@
             // The board
             g.push().move(-2.42, .26, 1.1).ry(.22);
             for (const x of [-.7, .7]) g.at(x, 0, -.05, () => g.box(.12, .4, .12, {}));
-            g.at(0, .3, 0, () => { g.rx(-.08); g.box(2.1, 1.75, .1, { tone: -.1, hatch: 0 }); g.move(0, 0, .065);
+            g.at(0, .3, 0, () => { g.rx(-.08); g.box(2.1, 1.75, .1, { tone: -.1, hatch: 0, bare: true }); g.move(0, 0, .065);
                 g.at(0, 1.5, 0, () => g.text(m[0], { size: .25, weight: 700 }));
                 g.line([[-.9, 1.32, 0], [.9, 1.32, 0]], { width: 1.4 });
                 g.at(0, 1.07, 0, () => g.text(comma(m[1]) + ' MB', { size: .37, weight: 800 })); g.at(0, .8, 0, () => g.text('read for one token', { size: .19, weight: 600 }));

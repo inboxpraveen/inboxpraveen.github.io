@@ -88,7 +88,7 @@
             g.line(s.groove, { width: 1.1, color: 'paper', alpha: .42 });
             for (const r of [2.47, 1.02]) g.line(ringOf(r), { width: 1.1, color: 'paper', alpha: .42, closed: true });
             g.mesh(s.pins, {});
-            g.mesh(s.label, {}); g.mesh(s.spindle, { fill: 'ink' });
+            g.mesh(s.label, { bare: true }); g.mesh(s.spindle, { fill: 'ink' });
             g.push().ry(-s.face).rx(-Math.PI / 2); g.at(0, .36, .02, () => g.text('Track 2', { size: .36, weight: 750 })); g.at(0, -.4, .02, () => g.text('2:00', { size: .3, weight: 550 })); g.pop();
             if (s.kind === 'pattern') TIMES.forEach((q, i) => {
                 const a = along(q + SPAN / 2), r = radius(q + SPAN / 2), hot = s.found[i];
@@ -121,7 +121,7 @@
 
             // The tile shows what is being looked for.
             g.push().move(2.78, DECK, 1.9);
-            g.push().move(0, .05, 0).rx(-Math.PI / 2).scale(1, 1, .1).mesh(s.tile, {}).pop();
+            g.push().move(0, .05, 0).rx(-Math.PI / 2).scale(1, 1, .1).mesh(s.tile, { bare: true }).pop();
             g.at(0, .1, -.14, () => {
                 if (s.kind === 'pattern') pattern(g, s, true);
                 else { const p = []; for (let i = 0; i <= 12; i++) p.push([mix(-.45, .45, i / 12), .02, .12 - Math.sin(i / 12 * Math.PI) * .2]); for (const e of [0, .02]) g.push().move(0, e, 0).line(p, { width: 4, color: 'spot' }).pop(); }

@@ -773,12 +773,25 @@
             const near = Math.max(.1, dist * .08), far = v.far || dist * 6;
             this.vp = M.mul(M.persp(fov, aspect, near, far), M.look(eye, at, [0, 1, 0]));
             cam.eye = eye; cam.fwd = V.norm(V.sub(eye, at)); cam.right = V.norm(V.cross([0, 1, 0], cam.fwd)); cam.up = V.cross(cam.fwd, cam.right); cam.f = Math.tan(fov / 2);
+            this.greek(pen);
             render(this, W, H, dpr, pal, eye, at);
             const x = this.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
             x.drawImage(glc, 0, glc.height - H, W, H, 0, 0, W, H);
             this.write(x, dpr, pal);
             if (this.opts.onnote && plate.note) { const n = plate.note(this); if (n !== this.said) { this.said = n; this.opts.onnote(n || ''); } }
             if (this.opts.onframe) this.opts.onframe();
+        }
+        // Lettering too small to read becomes a thin rule, as on a printer's thumbnail.
+        greek(pen) {
+            pen.words = pen.words.filter((t) => {
+                if (t.flat) return true;
+                const o = t.o, m = t.m, e = o.size || .3, c = this.project([m[12], m[13], m[14]]); if (!c) return false;
+                const far = (k) => { const q = this.project([m[12] + m[k] * e, m[13] + m[k + 1] * e, m[14] + m[k + 2] * e]); return q ? Math.hypot(q[0] - c[0], q[1] - c[1]) : 0; };
+                const px = Math.max(far(0), far(4)); if (px >= 8) return true;
+                const n = t.str.trim().length, al = o.alpha === undefined ? 1 : o.alpha;
+                if (px > 2.5 && n > 2 && al > 0) { const w = n * e * .46, x = o.align === 'left' ? 0 : o.align === 'right' ? -w : -w / 2; pen.m = m; pen.line([[x, 0, 0], [x + w, 0, 0]], { width: Math.max(1, px * .26), color: o.color, alpha: al * .7 }); }
+                return false;
+            });
         }
         write(x, dpr, pal) {
             for (const t of this.pen.words) {
@@ -889,9 +902,6 @@
         gl.activeTexture(gl.TEXTURE0); gl.useProgram(p); gl.bindVertexArray(quadVao); gl.depthMask(false); gl.cullFace(gl.BACK);
         gl.uniformMatrix4fv(u.u_vp, false, stage.vp); gl.uniform1i(u.u_tex, 0);
         list.forEach(({ str, m, o }) => {
-            // Lettering too small to read is left off, which keeps the stamps clean.
-            const e = o.size || .3, c = stage.project([m[12], m[13], m[14]]), v = c && stage.project([m[12] + m[4] * e, m[13] + m[5] * e, m[14] + m[6] * e]), h = c && stage.project([m[12] + m[0] * e, m[13] + m[1] * e, m[14] + m[2] * e]);
-            if (!c || !v || !h || Math.max(Math.hypot(v[0] - c[0], v[1] - c[1]), Math.hypot(h[0] - c[0], h[1] - c[1])) < 8) return;
             const w = word(str, o.weight || 600, o.mono), s = o.size || .3, wide = w.wide * s, high = w.high * s, pad = w.pad * s;
             const x = o.align === 'left' ? -pad : o.align === 'right' ? pad - wide : -wide / 2;
             if (o.both) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);

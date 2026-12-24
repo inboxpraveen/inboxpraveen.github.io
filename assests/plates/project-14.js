@@ -39,7 +39,7 @@
             g.ground(26); g.move(-WIDE / 2, 0, 0);
             const front = -deep / 2 - .95, back = deep / 2 + .75, bar = mix(front, back, smooth(0, 1, s.at));
             // Table and headings
-            g.at(WIDE / 2, -.16, 0, () => g.box(WIDE + .7, .14, deep + 2.2, { tone: .02 }));
+            g.at(WIDE / 2, -.16, 0, () => g.box(WIDE + .7, .14, deep + 2.2, { tone: .02, bare: true }));
             COLS.forEach((c, i) => { const odd = s.drift && i === 1; g.at(X[i], 0, front + .22, () => { g.push().rx(-Math.PI / 2); g.text(odd ? 'Amt (INR)' : c[0], { size: .27, weight: 800, color: odd ? 'spot' : 'ink' }); g.pop(); }); });
             s.rows.forEach((row, i) => {
                 const z = (i - (n - 1) / 2) * (ROW + GAP), bad = row.v[6], drop = (1 - ease(s.arrive * 1.6 - i * .12)) * 5;
@@ -47,7 +47,7 @@
                 COLS.forEach((c, j) => {
                     const o = row.off[j], k = 1 - done, changed = row.v[j] !== row.v[j + 3], flat = .34;
                     g.push().move(X[j] + o[0] * k + hold * (WIDE + 1.05 - X[j] + (j - 1) * .1), drop + o[3] * k + Math.sin(hold * Math.PI) * 1 + hold * (j * .36 - .12), mix(z + o[1] * k, 1.35, hold)).ry(o[2] * 1.5 * k + hold * (.1 + j * .06));
-                    g.box(mix(c[1], 1.95, hold), flat, ROW, { fill: done > .5 && changed && !bad ? 'spot' : 'paper', tone: bad && done > .5 ? .35 : 0 });
+                    g.box(mix(c[1], 1.95, hold), flat, ROW, { fill: done > .5 && changed && !bad ? 'spot' : 'paper', tone: bad && done > .5 ? .35 : 0, bare: !(done > .5 && changed && !bad) });
                     g.move(0, flat + .012, 0).rx(-Math.PI / 2);
                     g.text(done > .5 ? row.v[j + 3] : row.v[j], { size: .31, weight: done > .5 ? 700 : 500, color: done > .5 && changed && !bad ? 'deep' : 'ink' }); g.pop();
                 });

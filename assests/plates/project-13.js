@@ -111,16 +111,17 @@
             }
 
             // The slate with the program
+            const night = g.pal.dark;
             g.push().move(SLATE, PLANK, -.05).ry(-.06);
             for (const x of [-.85, .85]) g.at(x, 0, 0, () => g.box(.16, .42, .22, { hatch: Math.PI / 2 }));
             g.move(0, .34, 0).rx(-.1);
             g.box(2.5, 2.5, .16, { hatch: Math.PI / 2 });
-            g.at(0, .13, .06, () => g.box(2.24, 2.24, .06, { fill: 'ink', tone: .1 }));
+            g.at(0, .13, .06, () => g.box(2.24, 2.24, .06, night ? { bare: true } : { fill: 'ink', tone: .1 }));
             g.at(0, -.04, .16, () => g.box(2.62, .1, .3, {}));
             CODE.forEach((line, i) => g.at(0, 2.06 - i * .405, .092, () => {
                 const on = i === s.line;
                 if (on) g.at(0, 0, .02, () => g.box(2.24, .38, .05, { mid: true, fill: 'spot' }));
-                g.at(-1, .01, on ? .058 : .012, () => g.text(line, { size: .295, mono: true, align: 'left', weight: on ? 700 : 500, color: 'paper', back: on ? 'spot' : 'ink' }));
+                g.at(-1, .01, on ? .058 : .012, () => g.text(line, { size: .295, mono: true, align: 'left', weight: on ? 700 : 500, color: night && !on ? 'ink' : 'paper', back: on ? 'spot' : night ? 'paper' : 'ink' }));
             }));
             g.pop();
         },
