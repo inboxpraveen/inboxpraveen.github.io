@@ -630,7 +630,7 @@
             var a = SKIES[n - 1], b = SKIES[n], t = Math.min(1, Math.max(0, (k - a[0]) / (b[0] - a[0])));
             return 'color-mix(in oklab, ' + b[i] + ' ' + (t * 100).toFixed(1) + '%, ' + a[i] + ')';
         }
-        var k = nowK();
+        var k = nowK(), moved = false;
         function place(value) {
             k = Math.min(1.12, Math.max(-.12, value));
             var up = Math.sin(Math.PI * Math.min(1, Math.max(0, k))), under = k < 0 ? -k : k > 1 ? k - 1 : 0;
@@ -641,7 +641,8 @@
             if (dark()) { sky.style.setProperty('--sky', '#0c1526'); sky.style.setProperty('--sky-low', '#1a2b49'); }
             else { sky.style.setProperty('--sky', skyAt(k, 1)); sky.style.setProperty('--sky-low', skyAt(k, 2)); }
             var text = clockText(Math.min(1, Math.max(0, k)));
-            if (label) label.textContent = text;
+            // The real time is written under the drawing. This label says what to do, then follows the sun.
+            if (label) label.textContent = moved ? text : dark() ? 'Drag the moon' : 'Drag the sun';
             grip.setAttribute('aria-valuenow', Math.round(Math.min(1, Math.max(0, k)) * 100));
             grip.setAttribute('aria-valuetext', text + (dark() ? ', night' : ''));
             if (!stage) return;
@@ -679,6 +680,7 @@
         grip.addEventListener('pointermove', function (e) {
             if (!held) return;
             var r = sky.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width - .07) / .86, y = (e.clientY - r.top) / r.height;
+            moved = true;
             // Pulling it down through the building also counts as setting.
             if (y > .8 && Math.abs(x - .5) < .5) { held = false; glide(x < .5 ? -.12 : 1.12, 380, function () { crossOver(x < .5 ? -1 : 1); }); return; }
             place(x);
@@ -689,7 +691,7 @@
             var d = { ArrowRight: .04, ArrowUp: .04, ArrowLeft: -.04, ArrowDown: -.04 }[e.key];
             if (e.key === 'Home') d = -k; if (e.key === 'End') d = 1 - k;
             if (d === undefined) return;
-            e.preventDefault(); cancelAnimationFrame(move);
+            e.preventDefault(); cancelAnimationFrame(move); moved = true;
             if (k + d > 1.02) crossOver(1); else if (k + d < -.02) crossOver(-1); else place(k + d);
         });
         document.addEventListener('themerequest', function (e) {

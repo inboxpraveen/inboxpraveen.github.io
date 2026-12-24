@@ -765,7 +765,7 @@
             const v = plate.view || {}, i = this.input, cam = this.cam;
             const sway = v.sway === undefined ? .16 : v.sway;
             const yaw = cam.yaw + i.yaw + i.sx * sway, pitch = clamp(cam.pitch + i.pitch + i.sy * sway * .5, v.low === undefined ? -.1 : v.low, 1.45);
-            const fov = v.fov || .5, aspect = W / H, want = v.aspect || 1.35, fit = v.fit ? v.fit(aspect, cam) : null;
+            const fov = v.fov || .5, aspect = W / H, want = v.aspect || 1.35, fit = v.fit ? v.fit(aspect, cam, this.h) : null;
             const at = fit ? fit.at : cam.at || v.at || [0, 0, 0];
             const dist = fit ? fit.dist : (cam.dist || v.dist || 10) * (aspect < want ? want / aspect : 1);
             cam.reach = dist / (v.dist || 10);

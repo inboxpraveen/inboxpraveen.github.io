@@ -2,7 +2,8 @@
 Engrave.plate('city', {
     title: 'An engraving of the Vidhana Soudha in Bengaluru, seen across a lake, lit from wherever you put the sun',
     // On a phone the camera moves in on the portico and leaves the sky for the name.
-    view: { fit: (aspect, cam) => { const p = cam.scroll || 0; return aspect > 1.45 ? { dist: 46 * Math.max(1, 2.05 / aspect) - p * 11, at: [0, 4.25 + p * 1.4, 0] } : { dist: 62 - p * 12, at: [0, 7.1 - p * 2, 0] }; },
+    // In a short window the building sits lower and smaller, so its turrets stay clear of the name.
+    view: { fit: (aspect, cam, h) => { const p = cam.scroll || 0, low = Math.min(1, Math.max(0, (640 - h) / 140)); return aspect > 1.45 ? { dist: 46 * Math.max(1, 2.05 / aspect) * (1 + .12 * low) - p * 11, at: [0, 4.25 + 1.5 * low + p * 1.4, 0] } : { dist: 62 - p * 12, at: [0, 7.1 - p * 2, 0] }; },
         at: [0, 4.25, 0], dist: 46, yaw: 0, pitch: .06, fov: .4, aspect: 2.05, sway: .11, low: .01, radius: 21, centre: [0, 3, 2], shadow: 2048, fog: [52, 112, .92], line: 1, far: 260, heavy: true },
     still: 2,
     water: { rect: [-60, 9.6, 60, 44] },
