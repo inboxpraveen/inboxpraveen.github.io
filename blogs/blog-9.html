@@ -244,6 +244,7 @@
                 clause whose contract changed, and the tool error supplies the correct wording. The model's job
                 here is to apply a known correction. Finding a previously unknown root cause would be a different
                 experiment.
+                I later ran <a href="https://github.com/inboxpraveen/relock/tree/v0.6.0/docs/results/unstated">that experiment with 72 written cases</a>.
             </p>
             <p>
                 The primary test, L3, adds roughly 8,000 tokens of simulated history, including a stale example
@@ -339,7 +340,8 @@
             <p>
                 By default a fresh relock procedure needs two ordinary trusted failures for a rewrite.
                 Successful use can raise that threshold, and an authenticated human correction can take
-                effect immediately. In the hosted study the models produced 960 rewrites. Those calls cost
+                effect immediately. These settings describe relock 0.3.1, the version the study used.
+                In the hosted study the models produced 960 rewrites. Those calls cost
                 $0.391 at the recorded rates. Total API spend was $7.33 including pilots and retries, with
                 identical requests served from a local cache. Those are the costs of this run.
                 <a href="https://github.com/inboxpraveen/relock/blob/643142f/docs/results/models/README.md#what-it-costs-and-what-it-saves">Study cost breakdown</a>.

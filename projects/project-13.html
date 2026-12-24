@@ -95,7 +95,8 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-10-29",
+      "dateModified": "2026-12-24",
+      "license": "https://github.com/inboxpraveen/Py-Internals/blob/main/LICENSE",
       "keywords": [
         "Learning Resource",
         "Vanilla JS",
@@ -167,7 +168,7 @@
             <div class="container">
                 <a href="../all-projects.html" class="back-button">All projects</a>
                 <h1 class="page-title">Py Internals</h1>
-                <p class="page-lede">Step through Python memory one operation at a time. Nine interactive sessions show what happens to names, frames and heap objects during execution.</p>
+                <p class="page-lede">Step through Python memory one operation at a time. Ten interactive sessions show what happens to names, frames and heap objects during execution.</p>
                 <div class="page-meta">
                     <div class="meta-item">
                         <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
@@ -175,7 +176,7 @@
                     </div>
                     <div class="meta-item">
                         <span><svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg></span>
-                        <span>9 sessions available</span>
+                        <span>10 sessions available</span>
                     </div>
                     <div class="meta-item">
                         <span><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>
@@ -248,6 +249,7 @@
                 <li>that threads take turns holding the GIL, so some Python cannot run in parallel</li>
                 <li>that an exception unwinds frames one at a time, and <code>finally</code> still runs on the way out</li>
                 <li>that an import runs a module's body once and keeps the result in <code>sys.modules</code></li>
+                <li>that <code>print</code>, <code>len</code> and <code>==</code> look up methods on the class, not on the object</li>
             </ul>
             <p>
                 I built Py Internals to close that gap visually, for free, with no login and no install.
@@ -414,26 +416,29 @@
                 </div>
                 <pre><code>{
   title: <span class="string">"Two names, one list"</span>,
-  line: <span class="number">2</span>,
-  frames: [
-    {
+  desc: <span class="string">"b = a copies the reference, not the list."</span>,
+  lines: [<span class="number">2</span>],
+  memory: {
+    frame: {
       name: <span class="string">"global"</span>,
-      bindings: [
-        { name: <span class="string">"a"</span>, ref: <span class="string">"0x7f10"</span> },
-        { name: <span class="string">"b"</span>, ref: <span class="string">"0x7f10"</span> }
+      vars: [
+        { name: <span class="string">"a"</span>, ref: <span class="string">"list1"</span>, pyId: <span class="string">"0x7f50e880"</span>, type: <span class="string">"list"</span>, state: <span class="string">"normal"</span> },
+        { name: <span class="string">"b"</span>, ref: <span class="string">"list1"</span>, pyId: <span class="string">"0x7f50e880"</span>, type: <span class="string">"list"</span>, state: <span class="string">"new"</span> }
       ]
-    }
-  ],
-  heap: [
-    {
-      id: <span class="string">"0x7f10"</span>,
-      type: <span class="string">"list"</span>,
-      value: [<span class="number">1</span>, <span class="number">2</span>],
-      refs: <span class="number">2</span>,
-      mutable: <span class="keyword">true</span>,
-      state: <span class="string">"mutated"</span>
-    }
-  ]
+    },
+    heap: [
+      {
+        id: <span class="string">"list1"</span>,
+        pyId: <span class="string">"0x7f50e880"</span>,
+        type: <span class="string">"list"</span>,
+        items: [{ value: <span class="number">1</span>, type: <span class="string">"int"</span> }, { value: <span class="number">2</span>, type: <span class="string">"int"</span> }],
+        refcount: <span class="number">2</span>,
+        mutable: <span class="keyword">true</span>,
+        state: <span class="string">"normal"</span>
+      }
+    ],
+    highlight: [<span class="string">"list1"</span>]
+  }
 }</code></pre>
             </div>
 
@@ -608,7 +613,7 @@
             </p>
 
             <h2>What is available</h2>
-            <p>Nine sessions cover variables and mutability, functions and scope, lists and dictionaries, classes, iterators and generators, decorators, the GIL and concurrency, exceptions and context managers, and modules and imports. Each session pairs an explanation with diagrams, interactive examples and questions to check your understanding.</p>
+            <p>Ten sessions cover variables and mutability, functions and scope, lists and dictionaries, classes, iterators and generators, decorators, the GIL and concurrency, exceptions and context managers, modules and imports, and special methods and the data model. Each session pairs an explanation with diagrams, interactive examples and questions to check your understanding. Together they hold 52 step-through demos, and the glossary defines 89 terms.</p>
             <p><a href="https://inboxpraveen.github.io/Py-Internals/">Open the course</a> for the current lessons and glossary.</p>
             <p>
                 Shared CSS and JS across every session. Session-specific logic lives only in that session's 
@@ -634,7 +639,7 @@
 
             <h2>Challenges &amp; Learnings</h2>
             <p>
-                <strong>Authoring is the hard part.</strong> The engine is a few hundred lines. The work is deciding 
+                <strong>Authoring is the hard part.</strong> The engine is about 1,700 lines of JavaScript in four files. The work is deciding 
                 what not to show. Every demo is a storyboard: empty world, one change, one sentence, one highlight. 
                 Nested lists cannot be honest arrows yet, so parent slots carry readable labels and the inner object 
                 sits on the heap beside them. That compromise is documented so future sessions do not pretend the 
@@ -659,7 +664,7 @@
 
             <h2>What's Next</h2>
             <p>
-                Nine sessions are live, from names and objects through concurrency, exceptions and imports. They
+                Ten sessions are live, from names and objects through concurrency, exceptions, imports and special methods. They
                 ship one at a time, in an order where each builds on the last, and topic ideas are welcome in
                 <a href="https://github.com/inboxpraveen/Py-Internals/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.
             </p>

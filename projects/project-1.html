@@ -95,7 +95,9 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-10-28",
+      "dateModified": "2026-12-24",
+      "version": "3.0.0",
+      "license": "https://github.com/inboxpraveen/context-search-engine/blob/v3.0.0/LICENSE",
       "keywords": [
         "LLM & RAG",
         "Python",
@@ -323,8 +325,34 @@
             <h2>How It Works</h2>
 
             <h3>Architecture</h3>
-            <figure class="content-figure">
-                <img src="./resources/project-1/architecture.svg" alt="Architecture: FastAPI app over one Engine; the Engine owns a Searcher that reads from a SQLite store and an ingest worker that writes to it; a vector index per model, readers and chunker, and the models sit underneath" width="1200" height="640" loading="lazy" decoding="async">
+            <figure class="flow" role="group" aria-label="The browser, other programs and the command line all reach one engine, which searches a SQLite store and indexes into it from a background worker">
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Ways in <span>all of them reach the same engine</span></p>
+                    <ul class="flow-steps">
+                        <li><b>Browser UI</b> Search, compare strategies, manage sources, read documents and follow jobs.</li>
+                        <li><b>HTTP API</b> A FastAPI app with routes under <code>/api/v1</code> and an optional API key.</li>
+                        <li><b>Command line and Python</b> Both call the engine directly, without the web app.</li>
+                    </ul>
+                </div>
+                <p class="flow-link">calls</p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Engine <span>opens one data folder and owns the parts</span></p>
+                    <ul class="flow-steps">
+                        <li><b>Searcher</b> Builds the keyword and semantic lists, fuses them and attaches the evidence to every hit.</li>
+                        <li><b>Ingest worker</b> One background thread that scans folders, follows file events and indexes what changed.</li>
+                        <li><b>Readers and chunker</b> PDF, Office files, HTML and text become chunks that keep their character offsets.</li>
+                        <li><b>Models</b> Search and indexing share the embedding models. A cross-encoder reranks on request.</li>
+                    </ul>
+                </div>
+                <p class="flow-link">reads and writes</p>
+                <div class="flow-lane is-set">
+                    <p class="flow-name">Storage <span>one SQLite file in WAL mode</span></p>
+                    <ul class="flow-steps">
+                        <li><b>Documents</b> Sources, revisions, pages and chunks.</li>
+                        <li><b>Keyword index</b> FTS5 tables, kept in step by triggers.</li>
+                        <li><b>Vectors</b> One set per model, loaded into memory as a matrix at start.</li>
+                    </ul>
+                </div>
                 <figcaption>One process. All writes go through the ingest worker; searches read the store and the in-memory vector matrices from a thread pool.</figcaption>
             </figure>
 
@@ -332,14 +360,14 @@
             <ol>
                 <li>A scan walks the tree with <code>os.scandir</code>, reading stats but no contents, so a rescan of a large tree with nothing new takes seconds.</li>
                 <li>Every file is compared with its stored row: unknown files are new; a changed size or mtime means the content is hashed, and only a changed hash triggers a re-index; a file that failed last time is retried; a missing file is marked removed and loses its chunks and vectors. A folder that cannot be listed never turns into a mass deletion.</li>
-                <li>The reader for the extension produces pages of text (PDFium for PDF, python-docx and python-pptx for Office files, an HTML stripper, OCR through RapidOCR for images and scanned pages).</li>
+                <li>The reader for the extension produces pages of text (PDFium for PDF, python-docx and python-pptx for Office files, an HTML stripper, OCR through RapidOCR for images and scanned pages). OCR is off by default. Install the <code>ocr</code> extra and set <code>CSE_OCR=true</code> to use it.</li>
                 <li>The chunker packs sentence-like units up to about 200 words, prefers to end on a sentence and carries an overlap into the next chunk. Every chunk is a verbatim slice of its page with character offsets.</li>
                 <li>Pages, chunks and the new document revision are written in one transaction; FTS5 triggers keep the keyword index in step. Then each embedding model encodes the chunks in batches and the vectors go to the store and to the live matrix.</li>
                 <li>With <code>watchdog</code> subscribed, an edited file goes through the same path within a couple of seconds and becomes revision 2; a periodic rescan runs every five minutes anyway.</li>
             </ol>
 
             <h3>Answering a query</h3>
-            <figure class="flow" role="group" aria-label="A search request: keyword and semantic retrieval run side by side, their lists are fused, optionally reranked, and assembled into hits with evidence">
+            <figure class="flow" role="group" aria-label="A search request: keyword and semantic retrieval each make a ranked list, the lists are fused, optionally reranked, and assembled into hits with evidence">
                 <div class="flow-lane is-set">
                     <p class="flow-name">Retrieve <span>both run on the same query and filters</span></p>
                     <ul class="flow-steps">
@@ -421,12 +449,12 @@
                 </div>
             </div>
             <p>
-                Numbers from a laptop CPU (i7-14650HX, no GPU): keyword search answers in single-digit milliseconds, a hybrid
-                query with two embedding models in tens of milliseconds, and reranking 30 candidates with MiniLM-L6 in 150 to
-                400 ms. An exact dot product over a million 384-dimensional vectors takes 48 ms and 1.5 GB of memory. The slow
+                Numbers from a laptop CPU (i7-14650HX, no GPU): keyword search answers in 1 ms over 10,000 chunks and in
+                2 to 12 ms over 100,000. A hybrid query with two embedding models takes tens of milliseconds, and reranking
+                30 candidates with MiniLM-L6 takes 150 to 400 ms. An exact dot product over a million 384-dimensional vectors takes 48 ms and 1.5 GB of memory. The slow
                 part is the first index: embedding runs at 30 to 40 chunks per second on this CPU, so keyword search is
-                available from the first minute and the dense index fills in behind it. All of this is in the repository's
-                performance page with the benchmark that produced it.
+                available from the first minute and the dense index fills in behind it. All of this is on the repository's
+                performance page, with the machine and model it was measured on.
             </p>
 
             <h3>Evaluation on the bundled examples</h3>
@@ -618,6 +646,10 @@ contextsearch eval examples/labels.json --strategies lexical,dense,hybrid,hybrid
                 allow-list. The documentation covers architecture, the search strategies and their maths, every API endpoint,
                 every setting, deployment on Linux and Windows, performance and sizing, extending with new readers or models,
                 and troubleshooting.
+            </p>
+            <p>
+                It can also be used as a Python library: <code>from contextsearch import Engine</code>. The code is under the
+                MIT licence.
             </p>
 
             <h2>Future Improvements</h2>

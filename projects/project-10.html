@@ -93,7 +93,9 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-24",
+      "version": "2.1.0",
+      "license": "https://github.com/inboxpraveen/FIFA-Player-Recomendation/blob/main/LICENSE",
       "keywords": [
         "Classic ML",
         "Python",
@@ -197,9 +199,9 @@
             <h2>Project Overview</h2>
             <p>
                 This is a player recommendation system built on EA SPORTS FC 25 ratings. You pick a player, and the app
-                finds the players whose attribute profile is closest, by default within the same position group and
-                optionally within a few years of age. It covers 16,034 men's and 1,575 women's players, lets you search
-                by name, position, rating, nation, league or club, and puts up to four players on one radar chart.
+                finds the players whose attribute profile is closest, by default within the same position group. It
+                covers 16,034 men's and 1,575 women's players, lets you search by name, position, rating or nation, and
+                shows up to four players side by side, each with a radar chart.
             </p>
 
             <figure class="content-figure">
@@ -255,15 +257,15 @@
             <div class="detail-grid">
                 <div class="detail-item">
                     <h3>Similarity Recommendations</h3>
-                    <p>Cosine similarity over 35 standardized attributes returns the top N most similar players, filtered by position group and age gap.</p>
+                    <p>Cosine similarity over 35 standardized attributes returns the top N most similar players, filtered by position group. The age gap filter is available through the API and the Python class.</p>
                 </div>
                 <div class="detail-item">
                     <h3>Player Search</h3>
-                    <p>Search with filters for name, position, overall rating, nationality, league, and team. Autocomplete for player name lookups.</p>
+                    <p>Search by name, position, overall rating and nation in the app. The JSON API also filters by league and team. Player name fields autocomplete.</p>
                 </div>
                 <div class="detail-item">
                     <h3>Multi-Player Comparison</h3>
-                    <p>Compare 2 to 4 players at once with a radar chart overlay, useful for scouting alternatives.</p>
+                    <p>Compare 2 to 4 players at once. Each player gets a card with a radar chart of the six face stats.</p>
                 </div>
                 <div class="detail-item">
                     <h3>Men's and Women's Players</h3>

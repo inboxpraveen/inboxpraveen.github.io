@@ -93,7 +93,9 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-10-29",
+      "dateModified": "2026-12-24",
+      "version": "3.0.0",
+      "license": "https://github.com/inboxpraveen/Speech-Annotation-Tool/blob/master/LICENSE",
       "keywords": [
         "Speech & Audio",
         "Flask",
@@ -210,8 +212,9 @@
                 It runs on your own machine. The engine can be a local model such as Whisper, NVIDIA Parakeet or AI4Bharat
                 IndicConformer, downloaded from inside the app, or a hosted API such as Deepgram, ElevenLabs, Sarvam, OpenAI,
                 Gemini or OpenRouter with a key you paste in. Nothing ships pre-installed and nothing is hard-coded; the
-                only things in the environment file are the port, the data folder and the first admin login. Everything
-                else is set in the browser.
+                environment file holds only start-up settings: the address and port, the data folder, the first admin login,
+                the cookie and secret key settings, the log level and, for Docker, the audio folder. Everything else is set
+                in the browser.
             </p>
 
             <h2>Why I Built This</h2>
@@ -234,7 +237,7 @@
             <ul>
                 <li>Projects track a folder recursively. A scan finds only audio files, and later scans (manual or on a timer) notice new, changed and removed files without losing any review work.</li>
                 <li>Long recordings are split at silences close to a target length, so each record is a clean short clip. Fixed windows and no chunking are also there.</li>
-                <li>Five local engine families: faster-whisper, onnx-asr (Parakeet TDT v2 and v3, Canary), Hugging Face transformers, IndicConformer and Qwen3-ASR. Models download on demand with progress; one model sits in memory and is unloaded when idle.</li>
+                <li>Five local engine families: faster-whisper, onnx-asr (Parakeet TDT v2 and v3, Canary), Hugging Face transformers, IndicConformer and Qwen3-ASR. Models download on demand with progress; one model sits in memory and is unloaded when idle. IndicConformer needs a Hugging Face token because its repo is gated. Qwen3-ASR needs <code>pip install qwen-asr</code>.</li>
                 <li>Ten hosted providers: OpenAI, Groq, Deepgram, ElevenLabs, Sarvam, AssemblyAI, Google Gemini, Mistral, OpenRouter and any OpenAI compatible server. Length limits such as Sarvam's 30 seconds are handled by cutting at silences before the call.</li>
                 <li>Jobs with pause, resume and stop, per-record checkpoints, crash recovery on restart, logs and in-app notifications.</li>
                 <li>Accounts, online presence down to the record someone has open, edit claims, version checks on save and a per-record edit history.</li>
@@ -243,6 +246,7 @@
             </ul>
 
             <h2>Updates since 3.0</h2>
+            <p>These changes are on the master branch and have no version number yet.</p>
             <ul>
                 <li>The review page no longer redraws rows on every status refresh. Audio used to stop and the text box lost focus every two seconds; rows someone is typing in, focused on or listening to are now left alone.</li>
                 <li>The layout works on phones and tablets: records stack into one block each on narrow screens and wide tables scroll inside their card.</li>
@@ -364,9 +368,9 @@
 
             <h3>Working together</h3>
             <p>
-                Every page polls one status endpoint every two seconds. The call carries which page, project and record
-                the user is on, and returns active jobs, unread notifications, who is online and the counters of the open
-                project. Focusing a row claims it; other browsers see the claim on the next poll and mark the row read-only.
+                Every visible page polls one status endpoint every two seconds by default. Hidden tabs poll every 30 seconds.
+                The call carries which page, project and record the user is on, and returns active jobs, unread notifications,
+                who is online and the counters of the open project. Focusing a row claims it; other browsers see the claim on the next poll and mark the row read-only.
                 Saves carry the record version they started from and are refused with a 409 when it moved.
             </p>
 
@@ -446,8 +450,8 @@
 
             <p>
                 <strong>Where a hosted provider's limit belongs.</strong><br>
-                Sarvam's synchronous endpoint takes 30 seconds of audio, OpenAI 25 MB, Gemini 20 MB inline. Putting these
-                rules in the chunk settings would tie the dataset shape to the provider. Instead each engine declares a
+                Sarvam's synchronous endpoint takes 30 seconds of audio, OpenAI takes 25 MB, and Gemini needs a separate
+                upload for larger files. Putting these rules in the chunk settings would tie the dataset shape to the provider. Instead each engine declares a
                 maximum duration and the shared transcribe path cuts the clip at silences, transcribes the pieces and joins
                 the text. The project's chunking stays about the dataset, the split stays about the API.
             </p>
@@ -601,7 +605,7 @@
                 </div>
                 <pre><code>git clone https://github.com/inboxpraveen/Speech-Annotation-Tool.git
 cd Speech-Annotation-Tool
-conda env create -f environment.yml   <span class="comment"># Python 3.12, ffmpeg and every engine library</span>
+conda env create -f environment.yml   <span class="comment"># Python 3.12, ffmpeg and the engine libraries except qwen-asr</span>
 conda activate speech-annotation-tool
 python app.py                         <span class="comment"># http://localhost:8000, admin / admin</span></code></pre>
             </div>

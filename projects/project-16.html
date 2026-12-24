@@ -92,11 +92,11 @@
       },
       "inLanguage": "en",
       "datePublished": "2026-11-27",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-24",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python 3.10 or later",
-      "version": "0.3.1",
-      "license": "https://github.com/inboxpraveen/relock/blob/v0.3.1/LICENSE",
+      "version": "0.6.0",
+      "license": "https://github.com/inboxpraveen/relock/blob/v0.6.0/LICENSE",
       "keywords": [
         "AI agent memory",
         "procedural memory",
@@ -117,7 +117,7 @@
         "@type": "WebPage",
         "@id": "https://inboxpraveen.github.io/projects/project-16.html",
         "datePublished": "2026-12-01",
-        "dateModified": "2026-12-01"
+        "dateModified": "2026-12-24"
       }
     },
     {
@@ -184,11 +184,11 @@
                 <div class="page-meta">
                     <div class="meta-item">
                         <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
-                        <span>November 2026 release</span>
+                        <span>December 2026 release</span>
                     </div>
                     <div class="meta-item">
                         <svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg>
-                        <span>v0.3.1 &middot; Beta</span>
+                        <span>v0.6.0 &middot; Beta</span>
                     </div>
                     <div class="meta-item">
                         <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
@@ -251,7 +251,9 @@
                 particular clause when recording its prediction. The automatic tool wrapper leaves that choice
                 open, so the rewriter looks for a clause whose wording matches the correction. If the evidence
                 has no usable correction, it can leave the edit pending. An optional LLM rewriter proposes
-                clause edits under the same validation rules.
+                clause edits under the same validation rules. When no error states the right value, it is first
+                asked whether the rule, a missing step or the single call is to blame. If it blames the
+                call, the rule stays as it is.
             </p>
 
             <h2>Run the Orders Example</h2>
@@ -321,10 +323,12 @@ Fetched orders for 2026-03-14.
             <p>
                 Suppose the agent gets an error with a correction, follows it immediately and succeeds on retry.
                 Which instruction did that success validate? Counting it for the old rule would cancel the
-                evidence that the rule needs fixing. In v0.3.1, relock ignores that success as a confirmation
-                when it follows a corrective failure on the same tool in the same episode. A later independent
+                evidence that the rule needs fixing. relock compares the two calls. If the agent changed its
+                arguments and the call then worked, the success is ignored and the failure still counts against
+                the rule. If the same call works on a second try, the failure is treated as a fluke and dropped.
+                Before v0.6.0, the failure was kept only when the error stated a correction. A later independent
                 success on that tool and version can still cancel evidence from a one-off failure.
-                <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/tests/test_core_hardening.py">Read the regression tests.</a>
+                <a href="https://github.com/inboxpraveen/relock/blob/v0.6.0/tests/test_field_failures.py">Read the regression tests.</a>
             </p>
             <h3>Two workers can recall the same version</h3>
             <p>
@@ -333,7 +337,7 @@ Fetched orders for 2026-03-14.
                 worker’s late evidence about version 1 produces a conflict. A partial unique index enforces
                 one active version per item in SQLite and PostgreSQL. Rolling back copies the earlier clauses
                 into a new version, so the audit trail still explains how the item got there.
-                <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/tests/test_reconsolidation.py">See the concurrency and rollback tests.</a>
+                <a href="https://github.com/inboxpraveen/relock/blob/v0.6.0/tests/test_reconsolidation.py">See the concurrency and rollback tests.</a>
             </p>
 
             <h2>Connecting It to an Agent</h2>
@@ -344,18 +348,38 @@ Fetched orders for 2026-03-14.
                     </thead>
                     <tbody>
                         <tr><th scope="row">Python</th><td>Wrap a sync or async tool with <code>@mem.wrap</code> and open an episode around each task. Put <code>ep.recall(query).render()</code> in the agent’s prompt.</td></tr>
-                        <tr><th scope="row">LangChain or LangGraph</th><td>A callback handler observes tool results. The agent can keep its existing tools and orchestration.</td></tr>
-                        <tr><th scope="row">MCP client</th><td>The client can ask the server to run a named verifier. The verifier’s exit status supplies the evidence. The agent’s own report is logged separately.</td></tr>
+                        <tr><th scope="row">LangChain or LangGraph</th><td>A callback handler observes tool results. The agent can keep its existing tools and orchestration. Use <code>AsyncRelockCallbackHandler</code> for <code>ainvoke</code> and <code>astream</code>.</td></tr>
+                        <tr><th scope="row">MCP client</th><td>The client can ask the server to run a named verifier, such as a linter. The exit status supplies the evidence. A failed check does not say what the right rule is, so connect a model to write the fix or edit the rule yourself. The agent’s own report is logged separately.</td></tr>
                         <tr><th scope="row">HTTP client</th><td>The host opens an episode, recalls instructions, submits a real tool result and closes the episode. The repository includes TypeScript, Rust and curl clients.</td></tr>
                     </tbody>
                 </table>
             </div>
             <p>
-                Keyword retrieval uses BM25 by default. An application that already has an embedding model
-                can supply it and combine the two rankings. SQLite fits a local agent. PostgreSQL lets several
+                Search uses BM25 by default. It matches word forms, splits names such as <code>getOrders</code>, and
+                handles Chinese, Japanese and Korean. If your code searches with the user’s message as written,
+                add embeddings: words alone found the right procedure for about one in four such messages in the
+                repository’s test. <code>OpenAICompatibleEmbeddings</code> connects any OpenAI-compatible endpoint,
+                and relock adds its scores to the word scores. SQLite fits a local agent. PostgreSQL lets several
                 workers share the same history. If you run several HTTP replicas, route each episode’s requests
                 to one replica because its open edit window lives in that process.
-                <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/docs/production.md">See the deployment notes.</a>
+                <a href="https://github.com/inboxpraveen/relock/blob/v0.6.0/docs/production.md">See the deployment notes.</a>
+            </p>
+            <p>
+                On one Windows laptop with SQLite, recall over 20,000 generated items took a median of 14 ms.
+                That was measured on v0.5. The repository reports that v0.6.0 stayed within the variation between runs.
+            </p>
+
+            <h2>Added Since the First Release</h2>
+            <ul>
+                <li><strong>Review:</strong> set <code>WritePolicy(require_review=True)</code> to hold each fix until a person approves it. <code>relock reviews</code> shows the diff, and <code>relock approve</code> or <code>relock reject</code> decides it.</li>
+                <li><strong>Before and after:</strong> <code>relock impact</code> compares the failure rate of a rewritten rule with that of its previous version. It can fail a CI check if the rate rose.</li>
+                <li><strong>Import:</strong> <code>relock import</code> reads <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor rules and JSON exports from mem0 or the MCP memory server. Importing a file again adds only what is new.</li>
+                <li><strong>Rules that need a person:</strong> <code>relock attention</code> lists rules that keep failing without a known fix, and fixes that wait for approval.</li>
+                <li><strong>Redaction:</strong> pass <code>Memory(redact=...)</code> a function that removes secrets before observed text is stored, logged or sent to a model. Rules you add yourself are stored as written.</li>
+                <li><strong>Long and async tasks:</strong> <code>ep.refresh()</code> returns rules that changed during a task. <code>mem.aepisode(...)</code> and the related async methods do not block the event loop.</li>
+            </ul>
+            <p>
+                <a href="https://github.com/inboxpraveen/relock/blob/v0.6.0/CHANGELOG.md">Read the changelog.</a>
             </p>
 
             <h2>What the Benchmark Measured</h2>
@@ -374,13 +398,19 @@ Fetched orders for 2026-03-14.
                 baselines, individual tasks and where the models still went wrong.
                 <a href="../blogs/blog-9.html">Read the RelapseBench field notes.</a>
             </p>
+            <p>
+                RelapseBench always states the correction. A separate test used 72 written cases where the error
+                did not. Four models fixed 25 to 28 of 28 outdated rules. They also made an unneeded edit to
+                4 to 18 of 36 procedures that were correct.
+                <a href="https://github.com/inboxpraveen/relock/tree/v0.6.0/docs/results/unstated">See the cases and results.</a>
+            </p>
 
             <div class="resources">
                 <h3>Resources</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/relock" class="demo-button">Source on GitHub</a>
                     <a href="https://pypi.org/project/relock-memory/" class="demo-button">Python package</a>
-                    <a href="https://github.com/inboxpraveen/relock/blob/v0.3.1/docs/getting-started.md" class="demo-button">Getting started</a>
+                    <a href="https://github.com/inboxpraveen/relock/blob/v0.6.0/docs/getting-started.md" class="demo-button">Getting started</a>
                     <a href="https://github.com/inboxpraveen/relock/tree/v0.3.1/docs/results/models" class="demo-button">Benchmark data and study design</a>
                 </div>
                 <div class="tag-row">

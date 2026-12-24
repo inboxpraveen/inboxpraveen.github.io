@@ -76,7 +76,7 @@
                     if (clear) w.d += dt * SPEED;
                     if (w.d >= loop(w)) {
                         w.d -= loop(w); w.run = false;
-                        if (!w.short && !s.learned[w.kind]) { s.learned[w.kind] = .001; s.latest = w.kind; if (s.touched >= 0) s.note = 'The LLM dealt with the ' + KINDS[w.kind] + ' and ThinkLess learned from it. Send a routine one and see where it goes.'; }
+                        if (!w.short && !s.learned[w.kind]) { s.learned[w.kind] = .001; s.latest = w.kind; if (s.touched >= 0) s.note = 'The LLM dealt with the ' + KINDS[w.kind] + '. In this drawing one example is enough. The real library needs at least 600 or so calls and two tests. Send a routine one and see where it goes.'; }
                     }
                 } else if (w.loading) {
                     w.load = Math.min(1, w.load + dt / .7);

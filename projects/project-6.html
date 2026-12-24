@@ -95,7 +95,9 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-10-28",
+      "dateModified": "2026-12-24",
+      "version": "1.1.1",
+      "license": "https://github.com/inboxpraveen/Daily-Tracker/blob/main/LICENSE",
       "keywords": [
         "Apps & Tools",
         "Flask",
@@ -395,7 +397,7 @@
                 <div class="tech-category">
                     <h3>Backend</h3>
                     <div class="tech-list">
-                        <span class="tech-item">Python 3.12</span>
+                        <span class="tech-item">Python 3.9+ (release built on 3.12)</span>
                         <span class="tech-item">Flask (>=3.1.3)</span>
                         <span class="tech-item">SQLite (WAL)</span>
                         <span class="tech-item">Jinja2</span>
@@ -454,9 +456,10 @@
 
             <p>
                 <strong>Bundling Flask templates inside a PyInstaller build</strong><br>
-                Flask needs to find its <code>templates/</code> and <code>static/</code> folders at runtime, but a frozen app
-                keeps them in a temporary extraction folder. A small <code>_resource()</code> helper checks
-                <code>sys._MEIPASS</code> when the app is frozen and falls back to the script directory otherwise. I also
+                Flask needs to find its <code>templates/</code> and <code>static/</code> folders at runtime, but in a packaged
+                app they sit in the bundle folder that PyInstaller creates, not beside <code>app.py</code>. A small
+                <code>_resource()</code> helper reads that folder from <code>sys._MEIPASS</code> and falls back to the
+                script directory when the app runs from source. I also
                 moved to a one-folder build, which starts faster because nothing is unpacked on each launch, and turned UPX off,
                 because packed executables are a common antivirus false positive and an unsigned installer already starts with
                 a SmartScreen warning.
@@ -671,6 +674,10 @@ pip install -r requirements.txt
 <span class="comment"># Run the app</span>
 python app.py</code></pre>
             </div>
+            <p>
+                Set <code>HABITFLOW_DATA_DIR</code> to choose where data is stored, and
+                <code>HABITFLOW_NO_BROWSER=1</code> to stop the browser opening at start.
+            </p>
 
             <h3>Option 3: Script It</h3>
             <div class="code-block">

@@ -64,7 +64,7 @@
         },
         note(stage) {
             const s = stage.state;
-            if (s.stuck) return 'Column "Amt (INR)" is new, a 94% match to "amount_inr". The run stops here for someone to look at.';
+            if (s.stuck) return 'Column "Amt (INR)" is new, an 82% match to "amount_inr". The run stops here for someone to look at.';
             if (s.at >= 1) return 'Three spellings of Bengaluru are now one. The row with a negative amount is held back with its reason.';
             return s.file ? 'A new month, the same recipe, and no AI calls.' : 'The bar is a saved recipe. It rewrites each cell it passes.';
         },

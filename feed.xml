@@ -26,7 +26,7 @@
     <content type="html">&lt;p&gt;Choose an architecture, build an eval set from real inputs and compare the cost of serving it. Six production scenarios show how the decision changes.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://inboxpraveen.github.io/blogs/blog-8.html&quot;&gt;Read the post&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
-    <title>Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER, Presidio and spaCy, in 29 languages, trained on one laptop GPU</title>
+    <title>Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER and Presidio, in 29 languages, trained on one laptop GPU</title>
     <link href="https://inboxpraveen.github.io/blogs/blog-6.html"/>
     <id>https://inboxpraveen.github.io/blogs/blog-6.html</id>
     <published>2026-09-23T00:00:00Z</published>

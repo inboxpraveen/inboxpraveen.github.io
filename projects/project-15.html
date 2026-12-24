@@ -13,7 +13,7 @@
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Easy-vLLM - The Right vLLM Settings for Your GPU">
-    <meta property="og:description" content="vllm serve has over two hundred flags and the right ones change with your card. This tells you which ones you need, whether the model fits, and how many requests you can serve - entirely in the browser.">
+    <meta property="og:description" content="vllm serve has more than three hundred flags and the right ones change with your card. This tells you which ones you need, whether the model fits, and how many requests you can serve - entirely in the browser.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inboxpraveen.github.io/projects/project-15.html">
     <meta property="og:image" content="https://inboxpraveen.github.io/projects/resources/project-15/Header.png">
@@ -93,7 +93,7 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-09-14",
+      "dateModified": "2026-12-24",
       "keywords": [
         "LLM & RAG",
         "vLLM",
@@ -171,7 +171,7 @@
                 <div class="page-meta">
                     <div class="meta-item">
                         <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
-                        <span>2026 &bull; v3</span>
+                        <span>2026 &bull; v3.1</span>
                     </div>
                     <div class="meta-item">
                         <span><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></span>
@@ -209,22 +209,21 @@
             </figure>
 
             <p>
-                It runs entirely in the browser. No install, no account, no server: the only network request it makes is to <code>huggingface.co</code> for the public <code>config.json</code> of the
-                model you named. It is Apache-2.0 and hosted on GitHub Pages.
+                It runs entirely in the browser. No install, no account, no server: the only network requests go to
+                <code>huggingface.co</code>, for the model's public <code>config.json</code> and its file sizes. It is Apache-2.0 and hosted on GitHub Pages.
             </p>
 
             <h2>Why I Built This</h2>
             <p>
                 vLLM is the best open-source inference engine I have used, and <code>vllm serve</code> exposes
-                over two hundred flags. That is not a criticism: the surface area is the point. But it
+                more than three hundred flags. That is not a criticism: the surface area is the point. But it
                 means the first hour with vLLM is spent reading a help text that cannot tell you the one thing
                 you need to know, which is what <em>your</em> card can do.
             </p>
             <p>
-                The answers genuinely change per GPU. FP8 is the single best thing you can do on an RTX 4090 and
-                simply does not exist on a 3090, one generation apart. AWQ and GPTQ, the two formats every
-                tutorial reaches for, have no ROCm kernels at all, so half the advice on the internet is wrong if
-                you are on an MI300X. A V100 cannot run current vLLM at all, and the error you get does not say
+                The answers genuinely change per GPU. FP8 runs at full speed on an RTX 4090. On a 3090 it runs
+                weight-only, which halves the memory but is a little slower. AWQ and GPTQ run on AMD through
+                slower Triton kernels, so FP8 is the faster choice on an MI300X. A V100 cannot run current vLLM at all, and the error you get does not say
                 so in those words.
             </p>
             <p>
@@ -239,7 +238,7 @@
             </p>
             <p>
                 <strong>The KV cache, not the weights, is usually what kills you.</strong> Everyone sizes a
-                deployment by parameter count. But an 8B model in bfloat16 is about 15.6 GiB of weights, and at 5,120 tokens of context across 32 concurrent requests, its KV cache is
+                deployment by parameter count. But an 8B model in bfloat16 is about 15.3 GiB of weights, and at 5,120 tokens of context across 32 concurrent requests, its KV cache is
                 <em>22.5 GiB</em>. The part nobody budgets for is larger than the part everybody does.
             </p>
             <p>
@@ -249,17 +248,22 @@
             </p>
             <p>
                 <strong>The flags move.</strong> Between the version I first wrote this against and today,
-                <code>--swap-space</code> and <code>--max-num-partial-prefills</code> were removed outright,
-                <code>--async-scheduling</code> and <code>--disable-cascade-attn</code> became defaults,
-                bitsandbytes moved out of the main package into a plugin, and <code>--kv-cache-dtype fp16</code>
+                <code>--swap-space</code>, <code>--max-num-partial-prefills</code> and
+                <code>--disable-cascade-attn</code> were removed, bitsandbytes moved out of the main package into a plugin, and <code>--kv-cache-dtype fp16</code>
                 became <code>float16</code>. A generator that is not maintained against the current CLI produces
                 commands that fail on startup.
             </p>
 
             <h2>How It Works</h2>
             <p>
-                Nine modules, no framework, no build step. Every keystroke recomputes the whole estimate synchronously: it is arithmetic, and it is fast enough that debouncing would only add
-                latency.
+                The page starts in <strong>Simple</strong> mode, which asks four things: the model, the GPU, how long
+                the conversations are, and how many people use it at once. <strong>Full control</strong> shows
+                every setting, and marks each quantization as best, fine or not possible on your card.
+            </p>
+            <p>
+                Behind it are fourteen JavaScript files, no framework and no build step. Every change recomputes
+                the whole estimate at once, because it is only arithmetic. The model lookup on Hugging Face waits
+                half a second after you stop typing.
             </p>
 
             <div class="code-block">
@@ -267,22 +271,25 @@
                     <span class="code-language">Architecture</span>
                     <button class="copy-button">Copy</button>
                 </div>
-                <pre><code>model id ──▶ config-parser.js ──▶ huggingface.co/&lt;id&gt;/resolve/main/config.json
+                <pre><code>model id ──▶ config-parser.js ──▶ huggingface.co: config.json and file sizes
                      │                (CORS, read-only, public)
+                     ├──▶ families.js: tool-call and reasoning parser
                      ▼
-              parameter count, KV shape, detected quantization
+              parameter count, layer types, detected quantization
                      │
-     GPU preset ──▶ hardware.js ──▶ capability flags: bf16 / fp8 / fp4 / marlin
+   presets.js ──▶ hardware.js ──▶ capability flags: bf16 / fp8 / fp4 / marlin
                      │                       │
                      ▼                       ▼
               estimator.js            validators.js         recommendRecipe()
            weights + KV + runtime    what will not run     what to use instead
+            (KV from kv-cache.js)            │                     │
                      │                       │                     │
                      └───────────┬───────────┴─────────────────────┘
                                  ▼
                     command.js ──▶ vllm serve …
                    artifacts.js ──▶ docker-compose.yml, .env, tests, README
-                        zip.js ──▶ one download, no dependency</code></pre>
+                        zip.js ──▶ one download, no dependency
+                      share.js ──▶ the whole setup as a link</code></pre>
             </div>
 
             <p>
@@ -297,7 +304,7 @@
             <p>
                 The usual shortcut for model size is <code>12 &times; layers &times; hidden&sup2;</code>. It is
                 off by several percent on dense models and badly wrong on everything else, which matters when the
-                whole point is to tell someone whether 15.6 GiB fits in 24.
+                whole point is to tell someone whether 15.3 GiB fits in 24.
             </p>
             <p>
                 So the parser adds up the actual tensors: attention projections respecting grouped-query
@@ -335,30 +342,192 @@
             </div>
 
             <p>
-                Those three cases are pinned in the test suite. If a change to the counting logic moves any of
-                them, the build fails.
+                The Qwen and Llama cases are checked in the test suite. If a change moves either count more than a
+                few percent, the build fails.
+            </p>
+
+            <h2>Counting the KV Cache by Layer</h2>
+            <p>
+                The usual formula assumes every layer remembers every token. That held for Llama 3. Many newer
+                models mix layer types: some keep only the last few thousand tokens, some keep a fixed-size
+                summary, and some store a compressed version. So <code>kv-cache.js</code> counts memory blocks for
+                each layer type, the way vLLM's own planner does. For one conversation with Gemma 4 31B, on a GPU with
+                less than 70 GB, the two methods drift apart quickly:
+            </p>
+
+            <div class="table-container">
+                <table class="content-table">
+                    <thead>
+                        <tr>
+                            <th>Conversation length</th>
+                            <th>Usual formula</th>
+                            <th>Easy-vLLM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4,096 tokens</td>
+                            <td>3.8 GiB</td>
+                            <td>3.5 GiB</td>
+                        </tr>
+                        <tr>
+                            <td>32,768 tokens</td>
+                            <td>30 GiB</td>
+                            <td>7.1 GiB</td>
+                        </tr>
+                        <tr>
+                            <td>131,072 tokens</td>
+                            <td>120 GiB</td>
+                            <td>14.6 GiB</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                The tests compare the count with startup logs that people posted from real servers. vLLM prints how
+                many full-length requests fit, so the two numbers can be put side by side:
+            </p>
+
+            <div class="table-container">
+                <table class="content-table">
+                    <thead>
+                        <tr>
+                            <th>Server</th>
+                            <th>vLLM logged</th>
+                            <th>Easy-vLLM says</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>gpt-oss-120b, 128K tokens</td>
+                            <td>23.55x</td>
+                            <td>23.55x</td>
+                        </tr>
+                        <tr>
+                            <td>Gemma 4 31B on 2 GPUs, 128K tokens</td>
+                            <td>1.87x</td>
+                            <td>1.87x</td>
+                        </tr>
+                        <tr>
+                            <td>Kimi K3 on 8 GPUs, 1M tokens</td>
+                            <td>2.06x</td>
+                            <td>2.06x</td>
+                        </tr>
+                        <tr>
+                            <td>DeepSeek V4 Flash on 8 GPUs, 1M tokens</td>
+                            <td>14.12x</td>
+                            <td>13.31x</td>
+                        </tr>
+                        <tr>
+                            <td>DeepSeek V4.1 Flash on 8 GPUs, 1M tokens</td>
+                            <td>53.2x</td>
+                            <td>55.96x</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                The worst miss so far is 14%, on a Qwen3.6-35B-A3B server with 65,536 tokens per batch. These
+                comparisons start from the cache memory vLLM reported. The weights and the runtime come on top, and
+                the runtime is the roughest part. GLM-5.3-Flash, Kimi K3.1 and Inkling 2 are marked in the tool as
+                a rough count.
             </p>
 
             <h2>It Tells You What to Change</h2>
             <p>
-                A verdict on its own is not much use. The more valuable output is the number underneath it: how many concurrent requests the leftover VRAM actually supports at the context length you asked for, and an ordered list of fixes, each with a button that applies it.
+                There are four verdicts, and they follow the check vLLM itself runs at startup:
+            </p>
+            <ul>
+                <li><strong>It fits.</strong> There is room to spare.</li>
+                <li><strong>It fits, just.</strong> Everything fits, but it uses more than 85% of the memory vLLM may use.</li>
+                <li><strong>It runs, with a queue.</strong> vLLM starts, but fewer full-length requests fit than you asked for. The rest wait their turn.</li>
+                <li><strong>It won't start.</strong> There is no room for even one full-length request. This is the only case where vLLM stops with an error.</li>
+            </ul>
+            <p>
+                Under the verdict is the number I find more useful: how many requests fit at once at the length you
+                asked for. Below it is an ordered list of fixes. Fixes that work on the model you already have come
+                with a button. Changes that need a different download, such as an AWQ build, are given as advice.
+                Simple mode shows the list only when the server would not start.
+            </p>
+            <p>
+                Take Qwen3-8B with 32 requests of 5,120 tokens. On an RTX 4090, vLLM may use 21.6 GiB of the 24 with
+                <code>--gpu-memory-utilization</code> at 0.9. The weights take 15.3 GiB, the cache for all 32 would take 22.5 GiB, and the
+                runtime about 1.7 GiB. That is 39.4 GiB, so the server starts with a queue:
+            </p>
+
+            <div class="table-container">
+                <table class="content-table">
+                    <thead>
+                        <tr>
+                            <th>Setup</th>
+                            <th>Needed for all 32</th>
+                            <th>Requests that fit at once</th>
+                            <th>Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>RTX 4090, 16-bit</td>
+                            <td>39.4 GiB</td>
+                            <td>6</td>
+                            <td>It runs, with a queue</td>
+                        </tr>
+                        <tr>
+                            <td>RTX 4090, FP8 cache</td>
+                            <td>28.2 GiB</td>
+                            <td>13</td>
+                            <td>It runs, with a queue</td>
+                        </tr>
+                        <tr>
+                            <td>RTX 4090, FP8 weights</td>
+                            <td>33.0 GiB</td>
+                            <td>15</td>
+                            <td>It runs, with a queue</td>
+                        </tr>
+                        <tr>
+                            <td>RTX 4090, FP8 weights and cache</td>
+                            <td>21.7 GiB</td>
+                            <td>31</td>
+                            <td>It runs, with a queue</td>
+                        </tr>
+                        <tr>
+                            <td>L40S, 16-bit</td>
+                            <td>39.4 GiB</td>
+                            <td>37</td>
+                            <td>It fits, just</td>
+                        </tr>
+                        <tr>
+                            <td>H100 80 GB, 16-bit</td>
+                            <td>40.0 GiB</td>
+                            <td>77</td>
+                            <td>It fits</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                For the RTX 4090 the tool suggests FP8 for both. That takes it from 6 requests at once to 31, one
+                short of the 32 you asked for.
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-15/Recommendation.webp" alt="The results panel showing a memory breakdown and a recommendation to use FP8 for both weights and cache" width="1600" height="867" loading="lazy" decoding="async">
+                <img src="./resources/project-15/Recommendation.webp" alt="Easy-vLLM showing the verdict, the memory breakdown and suggested settings for a model on a chosen GPU" width="1600" height="867" loading="lazy" decoding="async">
             </figure>
 
             <p>
                 The recommendation engine climbs a ladder and stops at the first rung that fits: nothing, then an
-                FP8 cache, then FP8 weights, then 4-bit. It reaches for the cheapest change first, because
+                FP8 cache, then FP8 for the weights as well, then 4-bit. It reaches for the cheapest change first, because
                 halving the KV cache costs no quality while dropping the weights to 4-bit does.
             </p>
             <p>
                 Getting this right took a correction. The first version compared only the weights against total
                 VRAM, so it would cheerfully print <em>"no reason to quantize"</em> next to a verdict that said
                 <em>"will not fit"</em>, because the KV cache, the thing that actually overflowed, was not
-                in the comparison. The engine now takes the cache as an input, and a test asserts the
-                recommendation can never contradict the verdict.
+                in the comparison. The engine now takes the cache as an input, and a test checks
+                that it never says "no reason to quantize" when the cache does not fit.
             </p>
 
             <h2>The Hardware Table Is the Product</h2>
@@ -369,7 +538,7 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-15/Cheat-Sheet.webp" alt="The vLLM cheat sheet listing GPU generations against bfloat16, FP8 and 4-bit float support" width="1600" height="867" loading="lazy" decoding="async">
+                <img src="./resources/project-15/Cheat-Sheet.webp" alt="The cheat sheet page in Easy-vLLM, with a table of GPU generations and what each one supports" width="1600" height="867" loading="lazy" decoding="async">
             </figure>
 
             <div class="table-container">
@@ -378,8 +547,8 @@
                         <tr>
                             <th>Generation</th>
                             <th>bfloat16</th>
-                            <th>FP8</th>
-                            <th>4-bit float</th>
+                            <th>FP8 cores</th>
+                            <th>4-bit cores</th>
                             <th>Reach for</th>
                         </tr>
                     </thead>
@@ -403,7 +572,7 @@
                             <td>Yes</td>
                             <td>No</td>
                             <td>No</td>
-                            <td>AWQ, GPTQ, compressed-tensors</td>
+                            <td>AWQ, GPTQ, compressed-tensors, or FP8 weight-only</td>
                         </tr>
                         <tr>
                             <td>Ada (4090, L40S)</td>
@@ -431,14 +600,14 @@
                             <td>Yes</td>
                             <td>Yes</td>
                             <td>No</td>
-                            <td>FP8 or Quark, <strong>not</strong> AWQ</td>
+                            <td>FP8 or Quark. AWQ runs, but slower.</td>
                         </tr>
                         <tr>
                             <td>CDNA 4 (MI355X)</td>
                             <td>Yes</td>
                             <td>Yes</td>
                             <td>Yes</td>
-                            <td>Quark, MXFP4</td>
+                            <td>FP8, MXFP4, Quark</td>
                         </tr>
                     </tbody>
                 </table>
@@ -450,11 +619,18 @@
                 is the most common way a first deployment fails, so the generator branches on vendor: NVIDIA gets
                 the usual device reservation block, AMD gets <code>/dev/kfd</code> and <code>/dev/dri</code>
                 passed through plus <code>group_add: video</code>, Intel gets the render node, and CPU gets
-                neither.
+                neither. A setup with several machines also gets <code>docker-compose.worker.yml</code>, and one
+                that needs a plugin gets a <code>Dockerfile</code>.
+            </p>
+            <p>
+                The results open on <strong>Start here</strong>, a numbered guide: check the driver, install Docker,
+                start the server, wait for it, test it, and call it from your code. The tool-call and reasoning
+                parsers are filled in for the model families vLLM documents, because the wrong one fails without
+                an error.
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-15/Generated-Files.webp" alt="The generated docker-compose.yml for an NVIDIA deployment, with the image pinned and ipc host set" width="1600" height="867" loading="lazy" decoding="async">
+                <img src="./resources/project-15/Generated-Files.webp" alt="The results page in Easy-vLLM, showing the generated docker-compose.yml" width="1600" height="867" loading="lazy" decoding="async">
             </figure>
 
             <div class="table-container">
@@ -467,20 +643,24 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>NVIDIA, CUDA 12.8+</td>
-                            <td><code>vllm/vllm-openai</code></td>
+                            <td>NVIDIA, CUDA 13 or newer</td>
+                            <td><code>vllm/vllm-openai:v0.35.0</code></td>
                         </tr>
                         <tr>
-                            <td>AMD, ROCm 6.3+</td>
-                            <td><code>vllm/vllm-openai-rocm</code></td>
+                            <td>NVIDIA, CUDA 12</td>
+                            <td><code>vllm/vllm-openai:v0.32.0-cu129</code></td>
+                        </tr>
+                        <tr>
+                            <td>AMD, ROCm 6.3+ (7.0 for MI350, 7.0.2 for Ryzen AI Max)</td>
+                            <td><code>vllm/vllm-openai-rocm:v0.35.0</code></td>
                         </tr>
                         <tr>
                             <td>Intel GPU</td>
-                            <td><code>vllm/vllm-openai-xpu</code></td>
+                            <td><code>vllm/vllm-openai-xpu:v0.35.0</code></td>
                         </tr>
                         <tr>
                             <td>No GPU</td>
-                            <td><code>vllm/vllm-openai-cpu</code></td>
+                            <td><code>vllm/vllm-openai-cpu:v0.35.0</code></td>
                         </tr>
                     </tbody>
                 </table>
@@ -488,8 +668,16 @@
 
             <p>
                 Tags are pinned rather than <code>:latest</code>, the generated README explains every choice the
-                wizard made, and the whole folder downloads as a zip written by about a hundred lines of
+                wizard made, and the whole folder downloads as a zip written by about 150 lines of
                 <code>zip.js</code>: store-only entries, no compression library, no dependency.
+            </p>
+
+            <h3>More than one machine</h3>
+            <p>
+                When a model is too big for one machine, you set the number of machines. The model is split across
+                the GPUs inside each machine (tensor parallel) and its layers are split across the machines
+                (pipeline parallel). You get one compose file for the main machine and one for the others. It uses
+                vLLM's own launcher, so there is no Ray cluster to set up.
             </p>
 
             <h2>Why I Deleted the Server</h2>
@@ -582,7 +770,7 @@
                 <div class="tech-category">
                     <h3>Domain</h3>
                     <div class="tech-list">
-                        <span class="tech-item">vLLM v0.28 CLI</span>
+                        <span class="tech-item">vLLM v0.35 CLI</span>
                         <span class="tech-item">Hugging Face Hub</span>
                         <span class="tech-item">CUDA &amp; ROCm</span>
                         <span class="tech-item">FP8 / NVFP4 / AWQ / GPTQ</span>
@@ -593,7 +781,7 @@
                     <h3>Engineering</h3>
                     <div class="tech-list">
                         <span class="tech-item">node --test</span>
-                        <span class="tech-item">99 tests, zero deps</span>
+                        <span class="tech-item">200 tests, zero deps</span>
                         <span class="tech-item">GitHub Actions</span>
                         <span class="tech-item">GitHub Pages</span>
                     </div>
@@ -644,7 +832,7 @@
                         </tr>
                         <tr>
                             <td>Tells you what to change</td>
-                            <td>Ordered fixes, one click</td>
+                            <td>Ordered fixes, many with a button</td>
                             <td>No</td>
                             <td>Prose</td>
                         </tr>
@@ -660,13 +848,16 @@
 
             <h2>What Shipped</h2>
             <ul>
-                <li>31 GPU presets across NVIDIA, AMD, Intel and CPU, from an RTX 3060 to a GB300 and an MI355X.</li>
+                <li>43 GPU presets across NVIDIA, AMD and Intel, from an RTX 2080 Ti to a GB300 and an MI355X, plus CPU-only and custom entries.</li>
                 <li>13 GPU generations with capability flags driving every recommendation and every block.</li>
                 <li>Live <code>config.json</code> fetch from the Hugging Face Hub as you type.</li>
                 <li>Exact parameter counting, including full expert counts for MoE models.</li>
-                <li>Six generated files, with vendor-correct Docker Compose.</li>
+                <li>KV cache counted per layer type and checked against vLLM startup logs.</li>
+                <li>Six generated files, with vendor-correct Docker Compose and a Start here guide.</li>
+                <li>Setups for several machines, without a Ray cluster.</li>
+                <li>Links that open a whole setup. Settings that can run code on the server, such as extra flags or trust remote code, are marked for a second look.</li>
                 <li>A cheat sheet page generated from the same data the wizard uses.</li>
-                <li>99 tests on Node's built-in runner, with no dependencies at all.</li>
+                <li>200 tests on Node's built-in runner, with no dependencies at all.</li>
             </ul>
 
             <h2>My Contribution</h2>
@@ -681,7 +872,9 @@
                 up flags the old version was still emitting that vLLM had removed: the generated command
                 would have failed at startup. The lesson was to make that class of bug testable: there is now a
                 test that turns on every option at once and asserts that a list of removed flags never appears in
-                the output. Correctness against a moving upstream has to be a fixture, not vigilance.
+                the output. Since then it has gone further. A script takes a snapshot of vLLM v0.35.0's own argument
+                parser, 345 flags in all, and a contract test checks every flag and dropdown value the app can
+                produce against it. When vLLM ships a release, one command lists what changed.
             </p>
             <p>
                 <strong>Advice that contradicts itself is worse than no advice.</strong> The recommendation
@@ -711,8 +904,7 @@
 
             <h2>What's Next</h2>
             <p>
-                A shareable-URL mode, so a configuration can be sent to a colleague as a link rather than
-                described in a message. Then throughput estimates alongside the memory ones: tokens per second is the other question people ask, and it is harder, because it depends on kernels rather
+                Throughput estimates alongside the memory ones: tokens per second is the other question people ask, and it is harder, because it depends on kernels rather
                 than arithmetic.
             </p>
             <p>

@@ -93,7 +93,7 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-09-14",
+      "dateModified": "2026-12-24",
       "keywords": [
         "LLM & RAG",
         "Python",
@@ -284,10 +284,11 @@ profile.py --&gt; detectors/ --&gt; planner.py --&gt; Recipe (YAML)
             </div>
 
             <p>
-                The profiler assigns each column a semantic type and a set of statistics. Detectors (ten families of them, all plugins) turn those statistics into typed issues with confidence
+                The profiler assigns each column a semantic type and a set of statistics. Detectors (14 are built in, in 10 families, and all of them are plugins) turn those statistics into typed issues with confidence
                 scores. The planner gates on confidence, resolves renames, and fixes the operation order. Only
-                then, and only if you asked for it, does a model see anything at all: column names, dtypes and
-                regex sketches of the value patterns, never the raw cells.
+                then, and only if you asked for it, does a model see anything at all. By default it sees column
+                names, types, statistics and value patterns, not cell values. Sample mode, which you have to
+                choose, adds a few example values.
             </p>
             <p>
                 The executor runs in four phases, in this order, because the order is what makes replay
@@ -319,7 +320,7 @@ profile.py --&gt; detectors/ --&gt; planner.py --&gt; Recipe (YAML)
                         </tr>
                         <tr>
                             <td><code>llm.py</code></td>
-                            <td>Optional plan writer: metadata only, never raw cells</td>
+                            <td>Optional plan writer: metadata by default, example values only in sample mode</td>
                         </tr>
                         <tr>
                             <td><code>executor.py</code></td>
@@ -389,7 +390,8 @@ validate:
             </div>
 
             <p>
-                And when the incoming file has quietly changed shape, the run stops instead of corrupting a
+                And when the incoming file has quietly changed shape, as <code>next_month_customers.csv</code> in the
+                repo has, the run stops instead of corrupting a
                 column. This is the feature I care about most, because it's the one that turns a cleaning script
                 into something you can leave unattended in Airflow:
             </p>
@@ -399,10 +401,10 @@ validate:
                     <span class="code-language">Console - schema drift halts the pipeline</span>
                     <button class="copy-button">Copy</button>
                 </div>
-                <pre><code>&#9888; Schema drift detected in new_customers.csv
-  - Column <span class="string">"Amt (INR)"</span> is new - 94% match to recipe column <span class="string">"amount_inr"</span>
-  - 312 values in <span class="string">"signup_date"</span> match no allowed date format (new: <span class="string">"Jan 5, 26"</span>)
-  Run `cleanframe suggest new_customers.csv --recipe customer.recipe.yaml --update`
+                <pre><code>&#9888; Schema drift detected in next_month_customers.csv
+  - Column <span class="string">"Amt (INR)"</span> is new: 82% match to <span class="string">"amount_inr"</span> for missing source <span class="string">"Amount"</span>
+  - 2 value(s) in <span class="string">"Signup Date"</span> match no allowed date format (new: <span class="string">'Jan 5, 2026'</span>)
+  Run `cleanframe suggest next_month_customers.csv --recipe customer.recipe.yaml --update`
   to review a patch.</code></pre>
             </div>
 
@@ -450,7 +452,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                 No API key, no config, one command.
             </p>
             <figure class="content-figure">
-                <img src="./resources/project-14/Quality-Report.webp" alt="CleanFrame HTML report showing a quality score of 87 and twelve detected issues with severity and confidence" width="1080" height="1160" loading="lazy" decoding="async">
+                <img src="./resources/project-14/Quality-Report.webp" alt="CleanFrame HTML report showing a quality score, a grade and the detected issues with severity and confidence" width="1080" height="1160" loading="lazy" decoding="async">
             </figure>
 
             <h3>Column profiles</h3>
@@ -465,8 +467,9 @@ dropped rows: 1 (email:valid_email)</code></pre>
 
             <h2>Where the LLM Fits</h2>
             <p>
-                CleanFrame is LLM-optional and provider-agnostic. Planning has three exposure levels, and the
-                default is the one where nothing leaves your machine. Replay, the mode you actually run in production, needs no model at all:
+                By default CleanFrame plans with local rules and calls no model. If you turn a model on, the
+                exposure setting is <code>metadata</code>, <code>sample</code> or <code>none</code>, and
+                <code>metadata</code> is the default. Replay, the mode you actually run in production, needs no model at all:
             </p>
 
             <div class="table-container">
@@ -486,13 +489,13 @@ dropped rows: 1 (email:valid_email)</code></pre>
                         </tr>
                         <tr>
                             <td><strong>Metadata</strong></td>
-                            <td>The model sees column names, dtypes and regex sketches of value patterns</td>
+                            <td>The model sees column names, types, statistics and value patterns</td>
                             <td>Metadata only</td>
                         </tr>
                         <tr>
                             <td><strong>Sample</strong></td>
-                            <td>The model sees an anonymized, shuffled sample you approve first</td>
-                            <td>The approved sample only</td>
+                            <td>The model also sees up to 5 example values per column. Emails and phone numbers are masked, and numbers and long text become patterns. Short text values are sent as they are.</td>
+                            <td>Those example values. Choosing this mode is the consent, and the run warns which columns are sent.</td>
                         </tr>
                         <tr>
                             <td><strong>Replay</strong></td>
@@ -504,11 +507,34 @@ dropped rows: 1 (email:valid_email)</code></pre>
             </div>
 
             <p>
-                Keys come from environment variables and are never stored, logged or transmitted. Any provider
+                Keys come from environment variables. CleanFrame does not store or log them, and each key is sent
+                only to its own provider. Any provider
                 that speaks OpenAI Chat Completions works out of the box: Anthropic natively, plus OpenAI,
                 OpenRouter, Groq, Together, Fireworks, DeepSeek, Mistral, Gemini, xAI and Cohere, or a local
-                Ollama or LM Studio endpoint. There's a hard cost ceiling too: <code>max_tokens_budget</code>
-                aborts planning before it gets expensive, rather than after.
+                Ollama or LM Studio endpoint. <code>max_tokens_budget</code> covers every model call in a run. It
+                lowers the answer limit to what the budget has left and refuses a call when the prompt leaves too
+                little room. The estimate can undercount, so leave some headroom.
+            </p>
+            <p>
+                Some questions have no rule. <code>BLR</code> could be a city or an airport code, and the answer
+                depends on your file. A decision model can answer that kind of question while the recipe is being
+                written:
+            </p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">Bash - ask a decision model once, while planning</span>
+                    <button class="copy-button">Copy</button>
+                </div>
+                <pre><code>cleanframe clean vendor.csv --decide typesafe/jev-latest --llm-exposure sample</code></pre>
+            </div>
+
+            <p>
+                It can propose merging two labels, treating a token as missing, or mapping a column to a schema
+                field. By default a proposal needs a probability of at least 0.9 to change data, and anything
+                lower stays a suggestion. Every answer is logged in <code>recipe.meta.decisions</code>, and the
+                accepted ones become ordinary recipe steps, so replay still makes no AI calls. Category values are
+                sent only in sample mode.
             </p>
             <p>
                 Air-gapped operation is a first-class mode, not a degraded one. That was a deliberate constraint: the teams with the messiest data are often the ones who can't send it anywhere.
@@ -539,7 +565,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                         </tr>
                         <tr>
                             <td>Category variants</td>
-                            <td><code>Bengaluru</code> / <code>Bangalore</code> / <code>BLR</code> &rarr; one canonical value</td>
+                            <td><code>Bengaluru</code> / <code>bengaluru </code> / <code>BENGALURU</code> and one-letter typos become one value. Abbreviations such as <code>BLR</code> need a mapping you supply or a decision model.</td>
                         </tr>
                         <tr>
                             <td>Emails and phones</td>
@@ -547,7 +573,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                         </tr>
                         <tr>
                             <td>Duplicates</td>
-                            <td>Exact and fuzzy matching, with reviewable merge proposals</td>
+                            <td>Exact duplicates are dropped and listed in the diff. Near duplicates and key collisions are reported with keep or drop proposals.</td>
                         </tr>
                         <tr>
                             <td>Missing values</td>
@@ -614,11 +640,79 @@ dropped rows: 1 (email:valid_email)</code></pre>
                 a usage error (<code>2</code>).
             </p>
             <p>
-                Alongside that came the scaling work: out-of-core streaming replay for larger-than-RAM CSVs,
+                Alongside that came the scaling work: streaming replay for CSV, Parquet, Feather and JSON Lines files larger than memory,
                 multi-sheet Excel workbooks cleaned into one reviewable recipe, read-time encoding and delimiter
                 sniffing pinned into the recipe so a replay reads the file exactly the way the original run did,
                 detector sampling capped at 50k values, and a diff that snapshots only the columns an op touched, so peak memory stays near the size of the input instead of double it.
             </p>
+
+            <h2>Running It Every Month</h2>
+            <p>
+                Writing the recipe is the first run. These are the parts that matter on every run after it.
+            </p>
+
+            <h3>Repairing a recipe</h3>
+            <p>
+                When a file has changed, you patch the recipe instead of starting over. You name each change you
+                accept, and nothing else is approved. Edits you made by hand stay, and no model is called:
+            </p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">Bash - accept a new column and a renamed one</span>
+                    <button class="copy-button">Copy</button>
+                </div>
+                <pre><code>cleanframe suggest march.csv --recipe orders.recipe.yaml --update \
+  --accept new_column:Discount --rename "Amount=Invoice total"</code></pre>
+            </div>
+
+            <p>
+                The patch goes to a separate file unless you pass <code>--in-place</code>. With a recipe written by
+                0.9.0 or later, the drift check also stops on a column that has gone entirely blank, and it reports
+                a higher share of blanks and new spellings.
+            </p>
+
+            <h3>Quality gates</h3>
+            <p>
+                A file can have the right columns and still be bad. Gates put limits on the finished batch: rows
+                held in quarantine, rows left at the end, values lost to parsing, and a rise in blank cells. If a
+                limit is broken, the output is not written and the command exits with code <code>4</code>:
+            </p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">Bash - check the whole batch without writing files</span>
+                    <button class="copy-button">Copy</button>
+                </div>
+                <pre><code>cleanframe apply march.csv --recipe orders.recipe.yaml --dry-run --max-quarantined 0 --max-null-increase 0.1 --json</code></pre>
+            </div>
+
+            <h3>DataFrames</h3>
+            <p>
+                You do not need files on disk. A DataFrame goes in and a DataFrame comes out, with its index, its
+                row order and the types of untouched columns kept. The input is not modified. Column names become
+                snake_case unless you pass <code>options={"rename_columns": False}</code>:
+            </p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-language">Python - save a recipe from one DataFrame, replay it on the next</span>
+                    <button class="copy-button">Copy</button>
+                </div>
+                <pre><code>import cleanframe as cf
+
+result = cf.clean(df)
+result.recipe.save(<span class="string">"orders.recipe.yaml"</span>)
+
+clean = cf.apply_recipe(next_df, <span class="string">"orders.recipe.yaml"</span>).dataframe</code></pre>
+            </div>
+
+            <h3>CI, agents and the browser</h3>
+            <ul>
+                <li><strong>GitHub Action:</strong> <code>inboxpraveen/Cleanframe/action@v0.9.0</code> replays a committed recipe on the data files in a pull request and fails the check when a file drifts or breaks a limit.</li>
+                <li><strong>MCP server:</strong> <code>pip install "cleanframe-engine[mcp]"</code> adds <code>cleanframe-mcp</code>, seven tools an AI agent can use to profile a file, suggest a recipe, replay it and check for drift. There is no LLM inside the server, and it never overwrites the input file.</li>
+                <li><strong>Playground:</strong> <a href="https://inboxpraveen.github.io/Cleanframe/" target="_blank" rel="noopener noreferrer">the browser version</a> runs the same Python package inside the page. The file you open stays in the tab.</li>
+            </ul>
 
             <h2>Tech Stack</h2>
             <div class="tech-stack">
@@ -636,7 +730,9 @@ dropped rows: 1 (email:valid_email)</code></pre>
                     <h3>Optional Extras</h3>
                     <div class="tech-list">
                         <span class="tech-item">openpyxl (Excel)</span>
-                        <span class="tech-item">pyarrow (Parquet)</span>
+                        <span class="tech-item">pyarrow (Parquet, Feather)</span>
+                        <span class="tech-item">charset-normalizer</span>
+                        <span class="tech-item">MCP SDK (agents)</span>
                         <span class="tech-item">Anthropic SDK</span>
                         <span class="tech-item">OpenAI SDK</span>
                     </div>
@@ -738,16 +834,16 @@ dropped rows: 1 (email:valid_email)</code></pre>
             <h2>What Shipped</h2>
             <div class="detail-grid">
                 <div class="detail-item">
-                    <h3>~11K</h3>
+                    <h3>~23.7K</h3>
                     <p>Lines of typed Python</p>
                 </div>
                 <div class="detail-item">
-                    <h3>336</h3>
-                    <p>Tests across 24 suites</p>
+                    <h3>880</h3>
+                    <p>Test functions in 54 files</p>
                 </div>
                 <div class="detail-item">
-                    <h3>10</h3>
-                    <p>Detector families</p>
+                    <h3>14</h3>
+                    <p>Built-in detectors in 10 families</p>
                 </div>
                 <div class="detail-item">
                     <h3>0</h3>
@@ -762,7 +858,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
                 <li>Designed the recipe format, the schema format, the source fingerprint, and the drift comparison that reads it</li>
                 <li>Built the profiler, the plugin detector system, the confidence-gating planner and the four-phase deterministic executor</li>
                 <li>Wrote the cell-level lineage and diff, the quarantine model, and the codegen that exports a recipe as a dependency-free pandas script</li>
-                <li>Built the provider-agnostic LLM layer with three exposure levels and a hard token budget</li>
+                <li>Built the provider-agnostic LLM layer with three exposure levels and a token budget</li>
                 <li>Added the scaling work: multi-sheet workbooks, out-of-core streaming replay, read-time format auto-correction</li>
                 <li>Ran the production-hardening audit and fixed the silent-corruption class of bugs it surfaced</li>
                 <li>Set up CI, mypy, ruff, CodeQL, Dependabot, the wiki sync and the PyPI release</li>
@@ -809,10 +905,15 @@ dropped rows: 1 (email:valid_email)</code></pre>
 
             <h2>What's Next</h2>
             <p>
-                <strong>MessyData-100</strong> is the piece I most want to exist: a public benchmark of a hundred
-                genuinely messy files with a leaderboard, so "this tool cleans data well" becomes a measurable
-                claim instead of a marketing one. After that, exporters for pandera, Great Expectations and dbt,
-                so a CleanFrame recipe drops into the validation stack a team already runs.
+                The benchmark I wanted first now exists. <strong>CleanBench</strong> has 60 public scenarios with
+                299 questions and 436 cells that can be fixed. With CleanFrame 0.8.0, the rules alone fixed 68 of
+                those cells and changed 16 wrongly. With <code>z-ai/glm-5.3-flash</code> answering, 375 were fixed
+                and none were changed wrongly. The leaderboard does not cover 0.9.0 yet. All eight systems
+                are on the <a href="https://github.com/inboxpraveen/Cleanframe/blob/main/bench/LEADERBOARD.md" target="_blank" rel="noopener noreferrer">leaderboard</a>.
+            </p>
+            <p>
+                Next are exporters for pandera, Great Expectations and dbt, so a CleanFrame recipe drops into the
+                validation stack a team already runs.
             </p>
             <p>
                 Then a Polars backend, and a recipe registry for teams: recipes shared the way schemas are
@@ -837,6 +938,7 @@ dropped rows: 1 (email:valid_email)</code></pre>
             <div class="resources">
                 <h3>Resources</h3>
                 <div class="resources-links">
+                    <a href="https://inboxpraveen.github.io/Cleanframe/" class="demo-button" target="_blank" rel="noopener noreferrer">Try it in your browser</a>
                     <a href="https://pypi.org/project/cleanframe-engine/" class="demo-button" target="_blank" rel="noopener noreferrer">Install from PyPI</a>
                     <a href="https://github.com/inboxpraveen/Cleanframe" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
                     <a href="https://github.com/inboxpraveen/Cleanframe/wiki" class="demo-button" target="_blank" rel="noopener noreferrer">Documentation Wiki</a>

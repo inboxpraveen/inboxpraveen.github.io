@@ -13,6 +13,8 @@
   },
   "repo": "relock",
   "repo_files": {
+   "docs/assets/cover.png": [1600, 640],
+   "docs/assets/cover-dark.png": [1600, 640, "night"],
    "docs/assets/social.png": [1280, 640]
   },
   "view": {
@@ -33,6 +35,8 @@
   },
   "repo": "ThinkLess",
   "repo_files": {
+   "docs/assets/cover.png": [1600, 640],
+   "docs/assets/cover-dark.png": [1600, 640, "night"],
    "docs/assets/social-preview.png": [1280, 640]
   }
  },
@@ -304,7 +308,7 @@
  },
  "blog-9": {
   "title": ["Why AI agents", "repeat corrected", "mistakes"],
-  "line": "Eight models, ten changed tool contracts and four ways to remember a correction.",
+  "line": "Eight models, ten changed tool contracts, and whether the correction stuck.",
   "foot": "Praveen Kumar",
   "play": [6],
   "dir": "blogs/resources/blog-9",

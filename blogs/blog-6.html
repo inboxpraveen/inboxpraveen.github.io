@@ -62,7 +62,7 @@
     {
       "@type": "BlogPosting",
       "@id": "https://inboxpraveen.github.io/blogs/blog-6.html#post",
-      "headline": "Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER, Presidio and spaCy, in 29 languages, trained on one laptop GPU",
+      "headline": "Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER and Presidio, in 29 languages, trained on one laptop GPU",
       "description": "Kavach PII 270M v3: 92.0 value-F1 against GLiNER's 59.3 and Presidio's 29.5 on the same 4,577-document held-out set, in 29 languages, trained on one 8 GB laptop GPU.",
       "author": { "@id": "https://inboxpraveen.github.io/#person" },
       "datePublished": "2026-09-23",
@@ -121,7 +121,7 @@
         <div class="page-header">
             <div class="container">
                 <a href="../all-blogs.html" class="back-button">All writing</a>
-                <h1 class="page-title">Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER, Presidio and spaCy, in 29 languages, trained on one laptop GPU</h1>
+                <h1 class="page-title">Introducing Kavach PII 270M: a 270M model that finds personal data better than GLiNER and Presidio, in 29 languages, trained on one laptop GPU</h1>
                 <div class="page-meta">
                     <div class="meta-item">
                         <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
@@ -203,7 +203,8 @@
                 The model is <strong>Kavach PII 270M</strong>, a fine-tune of Gemma-3-270M. Version 3 handles 43
                 kinds of personal data across 29 languages, it was trained in six hours on a single RTX 5060 Laptop
                 GPU with 8 GB of memory, and it runs in 196 MB as a quantised GGUF, within half a point of full
-                precision. Both the model and the quantised builds are on Hugging Face.
+                precision. The open weights on Hugging Face are version 2, with its quantised builds. Version 3 is
+                private.
             </p>
 
             <div class="table-container">
@@ -842,7 +843,8 @@
             <p>
                 For v2, Q4_K_M matched F16 exactly and was the obvious pick. For v3 it loses 1.1 points, and the
                 embedding-quantised Q5_K_M build is both 53 MB smaller and closer to full precision, so that is the
-                new recommendation. I measured this; I have not explained it, and I would rather say so than invent a
+                build I would pick for v3. The v3 builds are private, so for the public v2 weights Q4_K_M is still the
+                one to use. I measured this; I have not explained it, and I would rather say so than invent a
                 reason. Q2_K saves 15 MB over Q4_K_M and costs another 4.2 points. It is strictly a bad trade, and the
                 reason for that one is structural.
             </p>
@@ -884,8 +886,9 @@ out = model.generate(**tok(prompt, return_tensors="pt").to("cuda"),
                      max_new_tokens=1024, do_sample=False)</code></pre>
             <p>
                 It serves under vLLM and SGLang with a single command each, and under llama.cpp, Ollama or LM
-                Studio from the GGUF builds. The exact instruction string matters: the model was trained on one
-                specific prompt, with the 43-label list inside it, and paraphrasing it costs accuracy. Use greedy
+                Studio from the GGUF builds. The exact instruction string matters, and paraphrasing it costs
+                accuracy. Version 3 was trained on one specific prompt with its 43-label list inside. The public
+                version 2 weights need the 52-label prompt from their model card. Use greedy
                 decoding and allow 1,024 output tokens, because a dense bank statement can need more than 800. If an
                 output fails to parse, retry that one document with a repetition penalty of 1.1, which recovered 102
                 of 108 failures across v3's evaluation sets; applying the penalty to every request instead lowered
@@ -1006,8 +1009,9 @@ print(redact(transcript, result["spans"]))
                 with a pile of patterns, this is worth measuring against.
             </p>
             <p>
-                It is also small enough to run where the data is. 196 MB on a CPU means the text never leaves the
-                machine, which for healthcare and financial deployments is frequently the whole requirement.
+                It is also small enough to run where the data is. Version 3 runs in 196 MB on a CPU, and
+                the public version 2 has quantised builds too. The text never leaves the machine, which for healthcare
+                and financial deployments is frequently the whole requirement.
             </p>
 
             <h2>What is next</h2>

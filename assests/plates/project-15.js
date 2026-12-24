@@ -1,10 +1,10 @@
 /* Easy-vLLM: will it fit? Every block is one GiB of a Qwen3-8B deployment.
-   Weights are 15.6 GiB in bf16. The KV cache is 144 KiB a token, which is 22.5 GiB for 32 requests of 5,120 tokens. */
+   Weights are 15.3 GiB in bf16 and 8.8 GiB in FP8, where the embeddings stay 16-bit. The KV cache is 144 KiB a token, which is 22.5 GiB for 32 requests of 5,120 tokens. */
 (function () {
     const GPUS = [['RTX 4090', 24, 4, 3], ['L40S', 48, 4, 3], ['H100', 80, 5, 4]];
-    const WEIGHTS = 15.6, PER_REQUEST = 22.5 / 32;
+    const WEIGHTS = 15.3, WEIGHTS_FP8 = 8.8, PER_REQUEST = 22.5 / 32;
     const { mix, smooth } = Engrave;
-    const size = (s) => ({ w: WEIGHTS / (s.fp8w ? 2 : 1), k: s.requests * PER_REQUEST / (s.fp8 ? 2 : 1) });
+    const size = (s) => ({ w: s.fp8w ? WEIGHTS_FP8 : WEIGHTS, k: s.requests * PER_REQUEST / (s.fp8 ? 2 : 1) });
 
     Engrave.plate('project-15', {
         title: 'Blocks of model weights and KV cache dropping into a graphics card. Blocks that do not fit pile up above the rim',
@@ -43,7 +43,7 @@
         },
         note(stage) {
             const s = stage.state, { w, k } = size(s), gpu = GPUS[s.gpu], fits = w + k <= gpu[1];
-            return 'Qwen3-8B: ' + w.toFixed(1) + ' GiB of weights and ' + k.toFixed(1) + ' GiB of KV cache. ' + (fits ? 'Fits on the ' + gpu[0] + ' with ' + (gpu[1] - w - k).toFixed(1) + ' GiB left, before runtime overhead.' : 'Over by ' + (w + k - gpu[1]).toFixed(1) + ' GiB on the ' + gpu[0] + '.');
+            return 'Qwen3-8B: ' + w.toFixed(1) + ' GiB of weights and ' + k.toFixed(1) + ' GiB of KV cache. ' + (fits ? 'The blocks fit on the ' + gpu[0] + ' with ' + (gpu[1] - w - k).toFixed(1) + ' GiB left, before the runtime and the 10% vLLM leaves free.' : 'Over by ' + (w + k - gpu[1]).toFixed(1) + ' GiB on the ' + gpu[0] + '. vLLM still starts, and the requests that do not fit wait their turn.');
         },
         controls: [
             { type: 'choice', label: 'Graphics card', options: GPUS.map((x) => x[0]), value: 0, set(i, stage) { stage.state.gpu = i; } },

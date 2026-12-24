@@ -95,7 +95,9 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-10-28",
+      "dateModified": "2026-12-24",
+      "version": "2.0.0",
+      "license": "https://github.com/inboxpraveen/Audio-Fingerprint/blob/v2.0.0/LICENSE",
       "keywords": [
         "Speech & Audio",
         "Python",
@@ -260,7 +262,7 @@
                 </div>
                 <div class="detail-item">
                     <h3>Flat memory</h3>
-                    <p>Audio is decoded and fingerprinted as a stream. A 30-minute file fingerprints in about three seconds with under 40 MB of memory growth.</p>
+                    <p>Audio is decoded and fingerprinted as a stream. A 30-minute file fingerprints in about 3.5 seconds with about 40 MB of memory growth.</p>
                 </div>
             </div>
 
@@ -426,13 +428,13 @@
                 The first implementation of occurrences mode looped over every candidate offset bin and touched every
                 vote for each, so a 30-minute query against a busy track was quadratic. Two things fixed it: a cheap
                 upper bound that rules out most bins before any real work, and keeping the votes sorted by offset so
-                each candidate reads a slice instead of scanning. The same query now takes about 0.7 seconds. A test
+                each candidate reads a slice instead of scanning. The same query now takes under a second. A test
                 pins that with a five-minute loop of the same tone.
             </p>
 
             <p>
                 <strong>Memory on hour-long files</strong><br>
-                Loading a whole file, normalising it and computing one big STFT cost 1.35 GB for an hour of audio. The
+                Loading a whole file, normalising it and computing one big STFT used a reported 1.3 GB for an hour of audio. The
                 streaming version needs the STFT of chunk N+1 to see exactly the same neighbourhood as a whole-file STFT
                 would, so the extractor keeps a margin of columns on each side and only emits the ones that are final.
                 Getting that bit-identical, including the zero padding at both ends, took a while, but the test that
@@ -563,8 +565,8 @@ FREQ_MASK = DELTA_MASK = (<span class="number">1</span> << <span class="number">
             </div>
             <p>
                 The defaults (10 aligned hashes, confidence 0.02, peak ratio 12) came from running two families of
-                synthetic audio through the matcher at several signal-to-noise levels. True matches stayed above a peak
-                ratio of 15 down to 0 dB for clips of three seconds or more, and chance matches never went past about 7.
+                synthetic audio through the matcher at several signal-to-noise levels. In the tests, a
+                clean four-second clip scores a peak ratio above 15. Chance matches sit at about 3 to 9.
             </p>
 
             <h2>Installation and Setup</h2>
@@ -589,6 +591,11 @@ audiofp search call.wav --mode occurrences</code></pre>
                 ffmpeg is optional. Without it you can't decode video or M4A/AAC/WMA; everything else works. There is
                 also a Docker image and a compose file, and the deployment guide covers a reverse proxy, systemd and
                 PostgreSQL.
+            </p>
+            <p>
+                PostgreSQL needs an extra: <code>pip install -e ".[postgres]"</code>. If you change a fingerprint parameter, the
+                existing database will not open until you run <code>audiofp db reset</code>. The reset wipes the index, so the
+                recordings have to be indexed again.
             </p>
             <div class="code-block">
                 <div class="code-header">

@@ -51,6 +51,7 @@ inboxpraveen.github.io/
 ├── about.html              # Background, how I work, toolkit, contact
 ├── under-dev.html          # Placeholder for write-ups still in progress
 ├── 404.html                # Served by GitHub Pages for unknown addresses
+├── resume.html             # Redirects to the résumé PDF
 ├── index.css               # The whole design system (inks, type, components)
 ├── site.js                 # All shared behaviour, included on every page
 ├── sitemap.xml             # Generated: every page with its last commit date
@@ -66,6 +67,7 @@ inboxpraveen.github.io/
 │   ├── engrave.js          # The renderer: shapes, hatching, shadows, input
 │   ├── plates/             # One file per drawing, named after its page
 │   ├── favicon.ico
+│   ├── favicon.svg
 │   ├── portfolio.png       # Social sharing preview
 │   ├── bengaluru.webp      # Hero picture for browsers without WebGL 2
 │   ├── fonts/              # Latin WOFF2 files and their OFL licences
@@ -79,7 +81,7 @@ inboxpraveen.github.io/
 └── blogs/
     ├── blog-1.html         # One page per post, same template as a project page
     └── resources/
-        └── blog-N/         # Header image (.webp served, .png source) and figures (.svg)
+        └── blog-N/         # Cover (.webp for the page, .png for share cards) and figures (.svg)
 ```
 
 Note: `assests/` is misspelled and stays that way - the path is baked into published Open Graph URLs.
@@ -92,7 +94,7 @@ Note: `assests/` is misspelled and stays that way - the path is baked into publi
 
 **Drawings.** `assests/engrave.js` is a small WebGL 2 renderer written for this site. It turns light into line weight: a surface in shade gets thicker lines, a dark one gets a second set across the first, and nothing is ever filled with grey. At night the paper goes dark and the lines describe the light instead. One shared context draws every scene and copies the result to ordinary canvases, so a page can show 17 of them. A drawing runs only while it is on screen, and a slow machine gets fewer pixels, then half the frames, then a still picture. [How it works](projects/project-9.html) has a version you can take apart.
 
-The homepage picture for browsers without WebGL 2 was generated with OpenAI image generation. Everything else is drawn by code in this repository.
+The homepage picture for browsers without WebGL 2 was generated with OpenAI image generation. The drawings and covers are made by code in this repository. The charts come from the repositories of the articles.
 
 ## site.js
 
@@ -118,7 +120,8 @@ python tools/check_responsive.py
 4. If the domain is new, add a filter button to `.filter-chips`
 5. Add its colours to the list at the top of `index.css`, and put `data-ink="project-N"` on the card
 6. Draw it in `assests/plates/project-N.js` (see below). Until that file exists, the page shows its colours without a drawing
-7. Run `python tools/site_meta.py` to refresh the sitemap and feed. Update `llms.txt` by hand if the project belongs in the guide
+7. Add the page to `tools/covers.json` and run `python tools/covers.py project-N` to draw its header and share card. It needs Pillow and Playwright
+8. Run `python tools/site_meta.py` to refresh the sitemap and feed. Update `llms.txt` by hand if the project belongs in the guide
 
 No build step. Edit, commit, push.
 
@@ -146,11 +149,12 @@ Engrave.plate('project-N', {
 ## Adding a blog post
 
 1. Create `blogs/blog-N.html` from an existing post as the template; it uses the same `page-header`, `toc`, `content-section`, `code-block`, `content-table` and `content-figure` pieces as a project page
-2. Put the header image and figures in `blogs/resources/blog-N/`. Charts are plain SVG so they stay crisp and small; give each one a real `alt`
+2. Put the figures in `blogs/resources/blog-N/`. Charts are plain SVG so they stay crisp and small; give each one a real `alt`
 3. Add a card to the grid in `all-blogs.html` (the filter root uses `data-filter-noun="posts"`, everything else works exactly like the projects grid)
 4. If it should be featured on the landing page, update the dated links in the `#writing` section of `index.html`
 5. Add its colours and draw its plate, as for a project
-6. Run `python tools/site_meta.py` to update the sitemap and Atom feed. Add the post to `llms.txt` by hand
+6. Add the post to `tools/covers.json` and run `python tools/covers.py blog-N` to draw its cover
+7. Run `python tools/site_meta.py` to update the sitemap and Atom feed. Add the post to `llms.txt` by hand
 
 The first five articles draw on [ggml-inference-lab](https://github.com/inboxpraveen/ggml-inference-lab). Later articles cover Kavach PII, production model selection and [procedural memory in relock](blogs/blog-9.html).
 

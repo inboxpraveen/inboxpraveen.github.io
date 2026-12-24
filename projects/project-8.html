@@ -13,7 +13,7 @@
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="MoM AI: minutes of meeting from a recording">
-    <meta property="og:description" content="Upload a recording, get structured minutes. Six transcription providers including local Whisper, any OpenAI-compatible LLM, and nothing leaves your machine.">
+    <meta property="og:description" content="Upload a recording, get structured minutes. Six transcription providers including local Whisper, and any OpenAI-compatible LLM. With local models, nothing leaves your machine.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inboxpraveen.github.io/projects/project-8.html">
     <meta property="og:image" content="https://inboxpraveen.github.io/projects/resources/project-8/social-preview.png">
@@ -93,7 +93,9 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-09-14",
+      "dateModified": "2026-12-24",
+      "version": "3.0.0",
+      "license": "https://github.com/inboxpraveen/LLM-Minutes-of-Meeting/blob/main/LICENSE",
       "keywords": [
         "LLM & RAG",
         "Flask",
@@ -104,7 +106,7 @@
         "Docker"
       ],
       "codeRepository": "https://github.com/inboxpraveen/LLM-Minutes-of-Meeting",
-      "image": "https://inboxpraveen.github.io/projects/resources/project-8/Homepage.png"
+      "image": "https://inboxpraveen.github.io/projects/resources/project-8/social-preview.png"
     },
     {
       "@type": "BreadcrumbList",
@@ -171,7 +173,7 @@
                 <div class="page-meta">
                     <div class="meta-item">
                         <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
-                        <span>Released: 2026</span>
+                        <span>Version 3: September 2026</span>
                     </div>
                     <div class="meta-item">
                         <svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg>
@@ -208,7 +210,8 @@
             </p>
 
             <figure class="content-figure">
-                <img src="./resources/project-8/Homepage.webp" alt="MoM AI - Home Page" width="1600" height="861" loading="lazy" decoding="async">
+                <img src="./resources/project-8/Homepage.webp" alt="MoM AI dashboard with counts of total, completed, in progress and failed meetings above a table of recent meetings" width="1600" height="861" loading="lazy" decoding="async">
+                <figcaption>The dashboard counts meetings by state and lists the most recent ones with their status and length.</figcaption>
             </figure>
 
             <p>
@@ -266,7 +269,7 @@
                 </div>
                 <div class="detail-item">
                     <h3>Runs Without the Cloud</h3>
-                    <p>Whisper locally, an LLM on Ollama, no CDN and no telemetry. The only outbound calls are the ones you configure</p>
+                    <p>Whisper locally, an LLM on Ollama, no CDN and no telemetry. The only outbound calls are the ones you configure. Local Whisper downloads its model once, on first use</p>
                 </div>
                 <div class="detail-item">
                     <h3>Any Meeting Length</h3>
@@ -280,7 +283,7 @@
                 <li><strong>Secrets encrypted at rest</strong> using a key generated on first run and stored only on that machine</li>
                 <li><strong>Live job control</strong> with per-step progress, an activity log, and cancel or re-run on any meeting</li>
                 <li><strong>Built to be operated</strong> - liveness and readiness endpoints, Prometheus metrics, structured logs with request ids, and an admin System page showing every dependency</li>
-                <li><strong>Automatic file cleanup</strong> that deletes recordings after a configurable number of days while keeping transcripts and minutes</li>
+                <li><strong>Automatic file cleanup</strong> that deletes recordings after a configurable number of days while keeping transcripts and minutes. You can also delete the recording as soon as the minutes are written</li>
                 <li><strong>Role-based access</strong> with admin and user roles</li>
                 <li><strong>Wide format support</strong> for MP3, WAV, M4A, AAC, FLAC, OGG, Opus, WMA, MP4, MKV, MOV, WebM and AVI files</li>
             </ul>
@@ -320,22 +323,26 @@
 
             <h3>Login</h3>
             <figure class="content-figure">
-                <img src="./resources/project-8/Login.webp" alt="MoM AI - Login Page" width="1600" height="861" loading="lazy" decoding="async">
+                <img src="./resources/project-8/Login.webp" alt="MoM AI sign in page with username and password fields and a Remember me box" width="1600" height="861" loading="lazy" decoding="async">
+                <figcaption>There is no self sign-up. An administrator creates the accounts.</figcaption>
             </figure>
 
             <h3>Upload Page</h3>
             <figure class="content-figure">
-                <img src="./resources/project-8/Upload.webp" alt="MoM AI - Upload Page" width="1600" height="860" loading="lazy" decoding="async">
+                <img src="./resources/project-8/Upload.webp" alt="MoM AI upload page with an optional meeting title, a drop area listing the accepted audio and video formats, and an Upload and process button" width="1600" height="860" loading="lazy" decoding="async">
+                <figcaption>The title is optional. Processing continues in the background after the page is closed.</figcaption>
             </figure>
 
-            <h3>Meetings Dashboard</h3>
+            <h3>Meetings List</h3>
             <figure class="content-figure">
-                <img src="./resources/project-8/Meetings.webp" alt="MoM AI - Meetings Dashboard" width="1600" height="863" loading="lazy" decoding="async">
+                <img src="./resources/project-8/Meetings.webp" alt="MoM AI meetings list with a search box, filters by status, and a table showing status, length, size and upload date" width="1600" height="863" loading="lazy" decoding="async">
+                <figcaption>Meetings can be searched by title or filename and filtered by status.</figcaption>
             </figure>
 
             <h3>Meeting Outcomes</h3>
             <figure class="content-figure">
-                <img src="./resources/project-8/Meeting-Outcomes.webp" alt="MoM AI - Meeting Outcomes" width="1600" height="876" loading="lazy" decoding="async">
+                <img src="./resources/project-8/Meeting-Outcomes.webp" alt="MoM AI meeting page with the speech provider and model used, buttons to run again or delete, and a Minutes tab next to a Transcript tab" width="1600" height="876" loading="lazy" decoding="async">
+                <figcaption>The minutes can be copied or downloaded as Markdown, and the transcript as text. An activity log is at the bottom of the page.</figcaption>
             </figure>
 
             <h2>Tech Stack</h2>
@@ -343,7 +350,7 @@
                 <div class="tech-category">
                     <h3>Backend</h3>
                     <div class="tech-list">
-                        <span class="tech-item">Python 3.12+</span>
+                        <span class="tech-item">Python 3.10+</span>
                         <span class="tech-item">Flask</span>
                         <span class="tech-item">Flask-SQLAlchemy</span>
                         <span class="tech-item">Flask-Login</span>
@@ -629,6 +636,11 @@ WITH_LOCAL_WHISPER=true docker compose up --build</code></pre>
                 provider and an LLM endpoint, with a Test button on each to confirm the credentials work before you upload
                 anything.
             </p>
+            <p>
+                Data is stored in <code>%LOCALAPPDATA%\MoM-AI</code> on Windows and <code>~/.local/share/MoM-AI</code> on Linux. Set
+                <code>MOM_DATA_DIR</code> to change it. With Docker it is in the <code>app_data</code> volume. SQLite is the default.
+                Set <code>DATABASE_URL</code> to use PostgreSQL.
+            </p>
 
             <h2>Future Improvements</h2>
             <ul>
@@ -642,7 +654,7 @@ WITH_LOCAL_WHISPER=true docker compose up --build</code></pre>
 
             <h2>Closing Note</h2>
             <p>
-                MoM AI is open source and built to be useful. Whether you want to automate your own meeting notes, learn how 
+                MoM AI is open source under the MIT licence. Whether you want to automate your own meeting notes, learn how 
                 to integrate speech-to-text and LLM APIs, or just explore the codebase for ideas, you are welcome to use, 
                 fork, or improve it.
             </p>
@@ -654,6 +666,9 @@ WITH_LOCAL_WHISPER=true docker compose up --build</code></pre>
                 <h3>Resources</h3>
                 <div class="resources-links">
                     <a href="https://github.com/inboxpraveen/LLM-Minutes-of-Meeting" class="demo-button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                    <a href="https://github.com/inboxpraveen/LLM-Minutes-of-Meeting/blob/main/docs/providers.md" class="demo-button" target="_blank" rel="noopener noreferrer">Providers</a>
+                    <a href="https://github.com/inboxpraveen/LLM-Minutes-of-Meeting/blob/main/docs/configuration.md" class="demo-button" target="_blank" rel="noopener noreferrer">Configuration</a>
+                    <a href="https://github.com/inboxpraveen/LLM-Minutes-of-Meeting/blob/main/docs/operations.md" class="demo-button" target="_blank" rel="noopener noreferrer">Operations</a>
                 </div>
                 
                 <div class="tag-row">
