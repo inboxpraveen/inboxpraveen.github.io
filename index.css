@@ -563,7 +563,7 @@ html:not(.gl) .career-line { display: none; }
 .content-figure img[src$=".svg"] { filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply; }
 [data-theme="dark"] .content-figure img[src$=".svg"] { filter: none; mix-blend-mode: screen; }
 /* The old title cards, for browsers that cannot draw the opening. */
-.gl:not([data-plate="project-15"]) .content-figure:has(img[src$="Header.webp"]) { display: none; }
+.gl .content-figure:has(img[src$="Header.webp"]) { display: none; }
 @media (max-width: 699px) { .figure-svg.is-wide { --figure-min: 620px; } }
 .content-figure figcaption { margin-top: .7rem; font: 400 1.05rem/1.4 var(--display); color: var(--ink-2); }
 .expandable { display: grid; grid-template-columns: minmax(0, 1fr); }

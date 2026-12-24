@@ -1,0 +1,397 @@
+{
+ "project-16": {
+  "title": ["relock"],
+  "line": "Memory for AI agents that fixes the rule behind a mistake.",
+  "foot": "pip install relock-memory",
+  "code": true,
+  "play": [2],
+  "dir": "projects/resources/project-16",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "relock",
+  "repo_files": {
+   "docs/assets/social.png": [1280, 640]
+  },
+  "view": {
+   "at": [1.15, 1.75, 0],
+   "dist": 15.2
+  }
+ },
+ "thinkless": {
+  "title": ["ThinkLess"],
+  "line": "Answers routine agent decisions locally, and calls the LLM when it is not sure.",
+  "foot": "pip install thinkless",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/thinkless",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  },
+  "repo": "ThinkLess",
+  "repo_files": {
+   "docs/assets/social-preview.png": [1280, 640]
+  }
+ },
+ "project-15": {
+  "title": ["Easy-vLLM"],
+  "line": "Choose a model and a GPU. Get a memory estimate, a launch command and a Docker setup.",
+  "foot": "inboxpraveen/Easy-vLLM",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-15",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Easy-vLLM",
+  "repo_files": {
+   "assets/brand/banner.png": [1600, 640],
+   "assets/brand/banner-dark.png": [1600, 640, "night"],
+   "assets/brand/social-preview.png": [1280, 640]
+  }
+ },
+ "project-14": {
+  "title": ["CleanFrame"],
+  "line": "Messy spreadsheets cleaned by a saved recipe. Replays run in pandas, with no model calls.",
+  "foot": "pip install cleanframe-engine",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-14",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Cleanframe",
+  "repo_files": {
+   "docs/assets/Cover.png": [1600, 640],
+   "docs/assets/Cover-dark.png": [1600, 640, "night"],
+   "docs/assets/social-preview.png": [1280, 640]
+  },
+  "view": {
+   "at": [0.75, 0.1, 0.1],
+   "dist": 18.6
+  }
+ },
+ "project-2": {
+  "title": ["Docuvera360"],
+  "line": "Ask a question across ERP data, spreadsheets and documents. The figures are checked before they are published.",
+  "foot": "Praveen Kumar",
+  "code": false,
+  "play": [2],
+  "dir": "projects/resources/project-2",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  }
+ },
+ "project-8": {
+  "title": ["MoM AI"],
+  "line": "Recorded meetings become summaries, decisions and action items.",
+  "foot": "inboxpraveen/LLM-Minutes-of-Meeting",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-8",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "LLM-Minutes-of-Meeting",
+  "repo_files": {
+   "assets/Header.png": [1600, 640],
+   "assets/Header-dark.png": [1600, 640, "night"],
+   "assets/social-preview.png": [1280, 640]
+  },
+  "view": {
+   "at": [-1.55, 1.7, 0],
+   "dist": 16
+  }
+ },
+ "project-4": {
+  "title": ["Speech", "Annotation", "Tool"],
+  "line": "A folder of audio in, a reviewed speech dataset out.",
+  "foot": "inboxpraveen/Speech-Annotation-Tool",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-4",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Speech-Annotation-Tool",
+  "repo_files": {
+   "docs/images/banner.png": [1600, 640],
+   "docs/images/banner-dark.png": [1600, 640, "night"],
+   "docs/images/social-preview.png": [1280, 640]
+  },
+  "view": {
+   "at": [-0.6, 2.4, 0],
+   "dist": 18.8
+  }
+ },
+ "project-7": {
+  "title": ["AudioFP"],
+  "line": "Identify a clip from three seconds of audio, or find a recurring sound across thousands of calls.",
+  "foot": "inboxpraveen/Audio-Fingerprint",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-7",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Audio-Fingerprint",
+  "repo_files": {
+   "assets/Header.png": [1600, 640],
+   "assets/Header-dark.png": [1600, 640, "night"],
+   "assets/social-preview.png": [1280, 640]
+  }
+ },
+ "project-1": {
+  "title": ["contextsearch"],
+  "line": "Keyword and semantic search over your own documents. Every result shows its page and why it ranked.",
+  "foot": "inboxpraveen/Context-Search-Engine",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-1",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Context-Search-Engine",
+  "repo_files": {
+   "assets/Header.png": [1600, 640],
+   "assets/Header-dark.png": [1600, 640, "night"],
+   "assets/social-preview.png": [1280, 640]
+  }
+ },
+ "project-3": {
+  "title": ["Movie", "Recommendation", "System"],
+  "line": "Similar films by genre, keywords and plot. Fifty neighbours for each of 26,000 films.",
+  "foot": "inboxpraveen/Movie-Recommendation-System",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-3",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Movie-Recommendation-System",
+  "repo_files": {
+   "assets/images-for-readme/Header.png": [1600, 640],
+   "assets/images-for-readme/Header-dark.png": [1600, 640, "night"],
+   "assets/images-for-readme/social-preview.png": [1280, 640]
+  }
+ },
+ "project-12": {
+  "title": ["Skin Cancer", "Detection"],
+  "line": "A CNN and a residual network compared on seven HAM10000 lesion types.",
+  "foot": "Praveen Kumar",
+  "code": false,
+  "play": [6],
+  "dir": "projects/resources/project-12",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  }
+ },
+ "project-13": {
+  "title": ["Py Internals"],
+  "line": "See what Python does in memory, one line at a time.",
+  "foot": "inboxpraveen/Py-Internals",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-13",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Py-Internals",
+  "repo_files": {
+   "assets/images/banner.png": [1600, 640],
+   "assets/images/banner-dark.png": [1600, 640, "night"],
+   "assets/images/social-preview.png": [1280, 640]
+  }
+ },
+ "project-10": {
+  "title": ["FIFA Player", "Recommendation", "System"],
+  "line": "Players who play alike, found by comparing 17,600 FC 25 profiles across 35 attributes.",
+  "foot": "inboxpraveen/FIFA-Player-Recomendation",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-10",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "FIFA-Player-Recomendation",
+  "repo_files": {
+   "assets/Header.png": [1600, 640],
+   "assets/Header-dark.png": [1600, 640, "night"],
+   "assets/social-preview.png": [1280, 640]
+  }
+ },
+ "project-11": {
+  "title": ["Autoencoders", "with Keras"],
+  "line": "Compress, clean up, search and morph images with three Keras models.",
+  "foot": "inboxpraveen/Autoencoders-Decoders-using-Keras",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-11",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Autoencoders-Decoders-using-Keras",
+  "repo_files": {
+   "docs/images/banner.png": [1600, 640],
+   "docs/images/banner-dark.png": [1600, 640, "night"],
+   "docs/images/social-preview.png": [1280, 640]
+  }
+ },
+ "project-5": {
+  "title": ["ML Algorithms", "from Scratch"],
+  "line": "28 algorithms in plain NumPy, each with a runnable demo and a guide to the maths.",
+  "foot": "inboxpraveen/ML-Algorithms-from-scratch",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-5",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "ML-Algorithms-from-scratch",
+  "repo_files": {
+   "assets/banner.png": [1600, 640],
+   "assets/banner-dark.png": [1600, 640, "night"],
+   "assets/social-preview.png": [1280, 640]
+  }
+ },
+ "project-6": {
+  "title": ["HabitFlow"],
+  "line": "A habit tracker that stays on your computer. Streaks, insights and Excel export.",
+  "foot": "inboxpraveen/Daily-Tracker",
+  "code": true,
+  "play": [6],
+  "dir": "projects/resources/project-6",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900],
+   "social-preview.png": [1280, 640]
+  },
+  "repo": "Daily-Tracker",
+  "repo_files": {
+   "assets/Header.png": [1600, 640],
+   "assets/Header-dark.png": [1600, 640, "night"],
+   "assets/social-preview.png": [1280, 640]
+  }
+ },
+ "blog-9": {
+  "title": ["Why AI agents", "repeat corrected", "mistakes"],
+  "line": "Eight models, ten changed tool contracts and four ways to remember a correction.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-9",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  },
+  "overlap": 0.09,
+  "view": {
+   "dist": 19
+  }
+ },
+ "blog-8": {
+  "title": ["Which model", "should we use?"],
+  "line": "Choosing architectures, models, evals and training, from the use case to the bill.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-8",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  }
+ },
+ "blog-6": {
+  "title": ["Kavach PII", "270M"],
+  "line": "Finds personal data in 29 languages. Trained on one laptop GPU.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-6",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  }
+ },
+ "blog-5": {
+  "title": ["Who spoke", "when"],
+  "line": "Training, tuning and shipping a Kaldi speaker diarizer that runs on a CPU.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-5",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  }
+ },
+ "blog-4": {
+  "title": ["Teaching a", "small model", "Hindi"],
+  "line": "Tokenizer, continued pretraining, fine-tuning and reinforcement learning on one 8 GB laptop GPU.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-4",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  }
+ },
+ "blog-3": {
+  "title": ["Where the", "bandwidth", "line ends"],
+  "line": "How Cerebras gets to 2,000 tokens a second, worked out from public sources.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-3",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  }
+ },
+ "blog-2": {
+  "title": ["Before you", "tune anything"],
+  "line": "A field guide to inference speed and accuracy on the hardware you have.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-2",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  }
+ },
+ "blog-1": {
+  "title": ["llama.cpp on", "one laptop"],
+  "line": "Threads, backends, quantization, offload and speculative decoding, measured for speed and accuracy.",
+  "foot": "Praveen Kumar",
+  "play": [6],
+  "dir": "blogs/resources/blog-1",
+  "files": {
+   "Header.png": [1600, 900],
+   "Header.webp": [1600, 900]
+  }
+ }
+}

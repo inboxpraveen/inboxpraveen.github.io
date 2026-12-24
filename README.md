@@ -58,6 +58,8 @@ inboxpraveen.github.io/
 ├── llms.txt                # Hand-written guide to the site
 ├── robots.txt
 ├── tools/
+│   ├── covers.py            # Draws headers, share cards and README banners from the plates
+│   ├── covers.json          # What each cover says and where it is saved
 │   ├── check_responsive.py # Optional Playwright layout and touch checks
 │   └── site_meta.py        # Regenerates sitemap.xml and feed.xml from the pages
 ├── assests/
