@@ -461,7 +461,7 @@ html:not(.gl) .career-line { display: none; }
     .timeline { grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 14vw, 5rem); padding-block: 2rem 1.5rem; }
     .timeline-item { padding-right: 0; }
     .timeline-what { font-size: 1.75rem; }
-    .tool-work { padding: .25rem 0 1.6rem; }
+    .tool-work { padding: 1rem 0 1.6rem; }
 }
 .hero-description { font: 400 clamp(1.15rem, 1.5vw, 1.35rem)/1.48 var(--text); color: var(--ink-2); }
 .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
@@ -637,7 +637,7 @@ html:not(.js-ready) :is(.filter-bar, .copy-button, [data-toc]) { display: none; 
     html:has(.home-main), html:has(.about-hero) { scroll-behavior: smooth; }
     @supports (animation-timeline: view()) {
         /* Headings open along Anek's width axis as they come into view. */
-        .home-section h2, .section-heading { animation: open both linear; animation-timeline: view(); animation-range: entry 0% entry 260%; }
+        .home-section h2, .section-heading:not(.contact-band *) { animation: open both linear; animation-timeline: view(); animation-range: entry 0% entry 260%; }
         @keyframes open { from { font-stretch: 75%; } to { font-stretch: 100%; } }
     }
 }
