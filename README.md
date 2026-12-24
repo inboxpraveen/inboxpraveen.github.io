@@ -61,6 +61,9 @@ inboxpraveen.github.io/
 ├── tools/
 │   ├── covers.py            # Draws headers, share cards and README banners from the plates
 │   ├── covers.json          # What each cover says and where it is saved
+│   ├── diagrams.py          # Draws the architecture diagrams used in the project READMEs
+│   ├── diagrams.json        # Which diagram goes to which repository
+│   ├── diagrams/            # One HTML file per diagram, and their shared stylesheet
 │   ├── check_responsive.py # Optional Playwright layout and touch checks
 │   └── site_meta.py        # Regenerates sitemap.xml and feed.xml from the pages
 ├── assests/
