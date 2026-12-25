@@ -95,7 +95,7 @@
         "@id": "https://inboxpraveen.github.io/#person"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-26",
       "license": "https://github.com/inboxpraveen/Py-Internals/blob/main/LICENSE",
       "keywords": [
         "Learning Resource",
@@ -299,8 +299,8 @@
 
             <h3>The homepage</h3>
             <p>
-                The course grid remembers where you stopped, so the main button becomes "Continue Learning" when
-                you come back.
+                A five-line program runs right on the homepage, so you can try the idea before you pick a session. The
+                course remembers where you stopped, and the main button takes you to the next session when you come back.
             </p>
             <figure class="content-figure">
                 <img src="./resources/project-13/Homepage.webp" alt="Py Internals home page" width="1600" height="1000" loading="lazy" decoding="async">
@@ -312,7 +312,7 @@
                 and a sidebar that tracks where you are in the course.
             </p>
             <figure class="content-figure">
-                <img src="./resources/project-13/Session-Example.webp" alt="Session 01, Variables and Mutability, with its learning goal, a recommended path and the session list on the left" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="./resources/project-13/Session-Example.webp" alt="Session 02, Functions, Scope and the Call Stack, with its learning goal, a recommended path and the page sections on the left" width="1600" height="1000" loading="lazy" decoding="async">
             </figure>
 
             <h3>The interactive lab</h3>
@@ -321,7 +321,7 @@
                 type-colored chips, and playback that you own. Space to pause. R to reset.
             </p>
             <figure class="content-figure">
-                <img src="./resources/project-13/Interactive-Lab-Example.webp" alt="The interactive lab at step 5 of 7. The names a and b point to the same list, which now holds four numbers" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="./resources/project-13/Interactive-Lab-Example.webp" alt="The interactive lab in Session 08 at step 6 of 8. An exception is climbing the call stack, so the frame for main is marked as unwinding, next to the ValueError object on the heap" width="1600" height="1000" loading="lazy" decoding="async">
             </figure>
 
             <h2>How It Works</h2>
@@ -358,7 +358,7 @@
                         </tr>
                         <tr>
                             <td><code>PJ.Syntax</code></td>
-                            <td>Highlight Python and mark the active / already-executed lines</td>
+                            <td>Highlight Python and mark the lines a step is about</td>
                         </tr>
                         <tr>
                             <td><code>PJ.Core</code></td>
@@ -483,7 +483,7 @@
                     <h3>Design System</h3>
                     <div class="tech-list">
                         <span class="tech-item">CSS Custom Properties</span>
-                        <span class="tech-item">Self-hosted Lora + DM Sans</span>
+                        <span class="tech-item">Self-hosted Anek Latin + Newsreader</span>
                         <span class="tech-item">JetBrains Mono</span>
                         <span class="tech-item">Type-colored chips</span>
                     </div>
@@ -503,7 +503,7 @@
                         <span class="tech-item">Python + Pillow build script</span>
                         <span class="tech-item">JSON-LD, sitemap, feed, llms.txt</span>
                         <span class="tech-item">Generated share cards</span>
-                        <span class="tech-item">Node demo checker</span>
+                        <span class="tech-item">Node checks on every pull request</span>
                     </div>
                 </div>
                 <div class="tech-category">
@@ -608,8 +608,8 @@
             </p>
             <p>
                 <strong>Beautiful enough to take seriously.</strong> Learning tools default to homework gray. This 
-                one is typeset like an essay with a lab in the middle: cream paper, editorial serif titles, deep 
-                teal and amber. That is a product decision, not decoration.
+                one is typeset like an essay with a lab in the middle: yellow paper, navy ink and a night version, with 
+                color in the lab only where it means something. That is a product decision, not decoration.
             </p>
 
             <h2>What is available</h2>
@@ -628,18 +628,18 @@
                 <li>Turned a fuzzy learning problem into a specific product: visualize the object model as a course, not a tracer</li>
                 <li>Designed the domain-specific snapshot format and the engine that renders it</li>
                 <li>Built the visualizer, animator, syntax highlighter, quizzes, glossary, and progress system in vanilla JS</li>
-                <li>Created the design system: tokens for color, type, spacing, radius, shadow, and motion</li>
+                <li>Created the design system: tokens for color, type, spacing and motion, with a day set and a night set</li>
                 <li>Wrote the pedagogy as UX: empty states first, one idea per step, predict-then-reveal, glossary in reach</li>
                 <li>Authored the live sessions, demos, explanations, and quiz items</li>
                 <li>Documented the snapshot schema, component reference, and "don't leak session CSS into the shared system"</li>
                 <li>Chose the licenses (Apache-2.0 for the code, CC BY-SA 4.0 for the course content) so the course stays free to teach from and changes to the content stay shareable</li>
-                <li>Wrote the build script that generates the structured data, share cards, sitemap, feed and llms.txt, and a checker that validates every demo</li>
+                <li>Wrote the build script that generates the structured data, share cards, sitemap, feed and llms.txt, and a checker that validates every demo and every page</li>
                 <li>Made the logo, banner and architecture diagram as plain SVG, and wrote the architecture and contributing docs</li>
             </ul>
 
             <h2>Challenges &amp; Learnings</h2>
             <p>
-                <strong>Authoring is the hard part.</strong> The engine is about 1,700 lines of JavaScript in four files. The work is deciding 
+                <strong>Authoring is the hard part.</strong> The engine is about 1,600 lines of JavaScript in four files. The work is deciding 
                 what not to show. Every demo is a storyboard: empty world, one change, one sentence, one highlight. 
                 Nested lists cannot be honest arrows yet, so parent slots carry readable labels and the inner object 
                 sits on the heap beside them. That compromise is documented so future sessions do not pretend the 
@@ -655,6 +655,13 @@
                 <strong>Teaching without lying.</strong> Closures are not literally dicts. Shallow copy is not "a 
                 broken copy." <code>self</code> is not magic. The copy in the UI has to be vivid and still 
                 defensible. The implementation guide is as much an ethics document as a style guide.
+            </p>
+            <p>
+                <strong>Looking right is not the same as working.</strong> Every screen looked fine until I scripted a 
+                browser to step through all 52 demos at seven widths. On a laptop, 43 steps changed something that was 
+                off screen by the time you reached the Next button. Finishing a session in one tab could erase progress 
+                saved in another. Both are fixed, and every step now passes an automated accessibility check in the day 
+                and night colors.
             </p>
             <p>
                 <strong>Making "no build tools" feel like a product.</strong> Design tokens, motion, keyboard, 
